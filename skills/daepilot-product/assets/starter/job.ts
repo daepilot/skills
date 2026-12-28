@@ -60,6 +60,7 @@ function files(folder: string): string[] {
     .sort();
 }
 
+/** 글로 된 파일에만 맞다. PDF, 엑셀, 한글 파일은 글자를 뽑아서 견주게 바꾼다. 그대로 두면 맞는 답도 모두 의심스럽다고 나온다 */
 export function check(folder: string, { file, quote }: Item): boolean {
   if (!flat(quote)) return false;
   try {
