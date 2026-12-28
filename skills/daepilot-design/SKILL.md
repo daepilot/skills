@@ -32,7 +32,7 @@ description: 회색과 흰색만으로 애플처럼 차분한 화면을 만드�
 | `references/color.md` | 색을 고를 때, 경고색을 쓰기 전, 차트·선택 상태를 회색으로 나타낼 때, 정한 색을 넣을 때 |
 | `references/spec.md` | 글꼴, 글자 크기, 굵기, 줄 높이, 간격, 단추 높이, 둥글기, 그림자, 움직임 |
 | `references/borders.md` | 선이나 테두리를 그리기 전, 있는 화면의 선을 정리할 때 |
-| `references/sources.md` | 값이 어디서 왔는지, 무엇이 애플 공식이고 무엇이 우리가 정한 것인지 |
+| `references/sources.md` | 값이 어디서 왔는지, 무엇이 애플 공식이고 무엇이 이 스킬이 정한 것인지 |
 
 ## 보고할 때
 
