@@ -1,10 +1,8 @@
 import { app } from "./app.ts";
 import type { ConnectScreen } from "./connect-screen.ts";
 import "./connect-screen.ts";
-import type { run } from "./job.ts";
-import type { Step } from "./steps.ts";
+import type { Bridge, Line } from "./session.ts";
 
-type Line = { step?: Step; result?: Awaited<ReturnType<typeof run>>; problem?: string };
 const screen = document.querySelector<ConnectScreen>("daepilot-connect")!;
 const main = document.querySelector("main")!;
 let stop = new AbortController();
@@ -18,16 +16,27 @@ async function start(chosen = "") {
   stop.abort(); // 지켜보던 것이 있으면 그만두고 새로
   const mine = (stop = new AbortController());
   try {
-    const response = await fetch("/start", { method: "POST", body: chosen, signal: mine.signal });
-    let rest = "";
-    for await (const piece of response.body!.pipeThrough(new TextDecoderStream()) as unknown as AsyncIterable<string>) {
-      const lines = (rest + piece).split("\n");
-      rest = lines.pop()!;
-      for (const line of lines) show(JSON.parse(line) as Line);
-    }
+    await ask(chosen, mine.signal, (line) => mine === stop && show(line));
   } catch (error) {
     if (mine !== stop) return; // 새로 시작했다
     show({ step: mine.signal.aborted ? { at: "intro" } : { at: "failed", message: String(error) } });
+  }
+}
+
+/** 데스크톱이면 desktop/main.ts가, 브라우저면 serve.ts가 같은 것을 보내 준다 */
+async function ask(chosen: string, signal: AbortSignal, show: (line: Line) => void) {
+  const { desktop } = globalThis as { desktop?: Bridge };
+  if (desktop) {
+    signal.addEventListener("abort", desktop.stop);
+    await desktop.start(chosen, show);
+    return signal.throwIfAborted();
+  }
+  const response = await fetch("/start", { method: "POST", body: chosen, signal });
+  let rest = "";
+  for await (const piece of response.body!.pipeThrough(new TextDecoderStream()) as unknown as AsyncIterable<string>) {
+    const lines = (rest + piece).split("\n");
+    rest = lines.pop()!;
+    for (const line of lines) show(JSON.parse(line) as Line);
   }
 }
 

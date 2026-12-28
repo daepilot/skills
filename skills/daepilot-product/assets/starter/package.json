@@ -1,10 +1,14 @@
 {
   "name": "my-app",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "probe": "node probe.ts",
     "start": "node serve.ts",
-    "test": "node --test --test-timeout=60000 *.test.ts"
+    "test": "node --test --test-timeout=60000 *.test.ts",
+    "desktop": "node desktop/build.mjs && electron build",
+    "desktop:check": "node desktop/build.mjs && node desktop/check.mjs",
+    "installer": "node desktop/build.mjs win"
   }
 }
