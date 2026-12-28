@@ -1,9 +1,14 @@
 연결부터 첫 결과까지 되는 뼈대. 예로 든 일은 "폴더에서 아직 안 끝난 일 찾기"이고, 폴더를 읽기만 하는 모양이다.
 
-Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없어서 저장소 사본에서 빌드해 쓴다(그쪽 `docs/guide.md`의 "From an empty folder").
+Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 확인). [daepilot 저장소](https://github.com/daepilot/daepilot)를 내려받아 빌드해 쓴다. Rust가 필요하다. 저장소가 안 열리면 아직 공개 전이라 여기서부터는 할 수 없다.
 
-    npm install <daepilot 사본>/sdk
-    export DAEPILOT_BIN=<daepilot 사본의 전체 경로>/target/debug/daepilot
+    git clone https://github.com/daepilot/daepilot && cd daepilot
+    cargo build && npm --prefix sdk install && npm --prefix sdk run build
+
+그다음 이 폴더에서:
+
+    npm install <daepilot 폴더>/sdk
+    export DAEPILOT_BIN=<daepilot 폴더의 전체 경로>/target/debug/daepilot
     npm test                    # 각본대로 답하는 AI. 한도를 쓰지 않는다
     npm run probe -- <폴더>      # 이 PC의 진짜 AI. 사용자의 한도를 쓰고, 읽은 내용이 AI 회사로 간다
     npm start -- <폴더>          # 같은 것을 브라우저에서. 연결 화면부터 첫 결과까지
