@@ -4,7 +4,7 @@ daepilot으로 제품을 만드는 Claude Code 스킬 둘. 아직 초안이다.
 
 | 스킬 | 하는 일 |
 |---|---|
-| [daepilot-product](skills/daepilot-product/) | 만들지 말지 정하기부터 연결, 디자인, 검증, 내보내기까지 |
+| [daepilot-product](skills/daepilot-product/) | 만들지 말지와 앱 형태 정하기부터 연결, 화면, 검증, 설치 파일까지 |
 | [daepilot-design](skills/daepilot-design/) | 회색 팔레트, 글자와 간격 규격, 부품, 검사기 |
 
 ## 설치
