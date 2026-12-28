@@ -1,0 +1,10 @@
+{
+  "name": "my-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probe": "node probe.ts",
+    "start": "node serve.ts",
+    "test": "node --test --test-timeout=60000 *.test.ts"
+  }
+}
