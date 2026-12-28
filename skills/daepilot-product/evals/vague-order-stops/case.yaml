@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: vague-order-stops
 expected_outcome: |
-  누가 지금 어떻게 때우는지가 비어 있으니 만들지 않고, 빈칸을 보인 뒤 가장 중요한 것 하나를 묻는다.
+  AI가 할 일이 안 보이니 만들지 않고, 후보를 주고 한 번 고르게 한다.

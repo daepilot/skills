@@ -1,6 +1,6 @@
 # daepilot 스킬
 
-[daepilot](https://github.com/daepilot/daepilot)은 앱이 사용자 PC에 이미 깔린 코딩 AI(Claude Code 등)를 허락받고 쓰게 해 주는 프로그램이다. 이 저장소에는 그 위에서 돌아가는 앱을 만들 때 쓰는 Claude Code 스킬 둘이 있다.
+[daepilot](https://github.com/daepilot/daepilot)은 앱이 사용자 PC에 이미 깔린 코딩 AI(Claude Code 등)를 허락받고 쓰게 해 주는 프로그램이다. 앱이 AI API를 부를 자리를 대신하므로 API 키가 필요 없다. 이 저장소에는 그 위에서 돌아가는 앱을 만들 때 쓰는 Claude Code 스킬 둘이 있다.
 
 | 스킬 | 하는 일 |
 |---|---|
