@@ -33,6 +33,8 @@ node --test skills/daepilot-design/scripts/check.test.mjs
 
 뼈대 코드의 시험은 [starter/README.md](skills/daepilot-product/assets/starter/README.md)에 있다.
 
-## 남이 만든 것
+## 사용권
 
-`skills/daepilot-design/assets/fonts`의 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)이고 OFL-1.1이다(같은 폴더의 `LICENSE.txt`).
+[MIT](LICENSE)다. 뼈대 코드와 부품을 자기 앱에 넣어 팔아도 된다. 앱에 `LICENSE`의 글을 함께 넣으면 된다.
+
+아래는 남이 만든 것이라 따로다. `skills/daepilot-design/assets/fonts`의 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)이고 OFL-1.1이다(같은 폴더의 `LICENSE.txt`).
