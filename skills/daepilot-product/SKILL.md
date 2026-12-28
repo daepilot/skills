@@ -1,6 +1,6 @@
 ---
 name: daepilot-product
-description: daepilot(사용자 PC에 깔린 코딩 AI를 앱이 쓰게 해 주는 데몬과 SDK) 위에서 돌아가는 제품을 기획하고, 만들고, 검증한다. daepilot으로 앱·MVP·도구·서비스를 만들자고 하거나, 무엇을 만들지 아이디어를 찾거나, 기존 앱에 daepilot을 붙이거나, 만든 앱이 쓸모 있는지·slop인지 따질 때 반드시 쓴다. "내 Claude Code(Codex)로 돌아가는 앱", "@daepilot/sdk"라는 말이 나올 때도 쓴다. daepilot 데몬이나 SDK 자체를 고치는 일에는 쓰지 않는다.
+description: daepilot(사용자 PC에 깔린 코딩 AI를 앱이 쓰게 해 주는 데몬과 SDK) 위에서 돌아가는 제품을 기획하고, 만들고, 검증한다. daepilot으로 앱·MVP·도구·서비스를 만들자고 하거나, daepilot으로 무엇을 만들지 찾거나, 기존 앱에 daepilot을 붙이거나, 만든 앱이 쓸모 있는지·slop인지 따질 때 반드시 쓴다. "내 Claude Code로 돌아가는 앱", "@daepilot/sdk"라는 말이 나올 때도 쓴다. daepilot 데몬이나 SDK 자체를 고치는 일에는 쓰지 않는다.
 ---
 
 # daepilot 제품 만들기
@@ -9,7 +9,7 @@ AI와 함께 만들면 시험을 다 통과하는 앱은 금방 나온다. 그�
 
 ## 시작하기 전에
 
-daepilot은 아직 개발 중이다. 2단계부터는 daepilot 프로그램과 SDK가 있어야 하니 먼저 있는지 본다. 받는 법은 `assets/starter/README.md`에 있다. 구할 수 없으면 관문까지만 하고, 여기서부터는 daepilot이 있어야 한다고 알린다. 비슷한 이름의 다른 패키지를 대신 설치하지 않는다.
+daepilot은 아직 개발 중이다. 관문은 그냥 할 수 있지만 2단계부터는 daepilot 프로그램과 SDK가 있어야 한다. 관문을 넘으면 있는지 보고 `product.md`에 적는다. 받는 법은 `assets/starter/README.md`에 있다. 구할 수 없으면 관문까지만 하고, 여기서부터는 daepilot이 있어야 한다고 알린다. 비슷한 이름의 다른 패키지를 대신 설치하지 않는다.
 
 ## 어디까지 왔는지
 
