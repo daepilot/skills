@@ -1,0 +1,97 @@
+/* 부품. tokens.css 다음에 부른다. 투명한 테두리는 Windows 고대비 화면에서 모양이 보이게 하려는 것이다 */
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-body); word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: var(--t-title); } h2, h3 { font: var(--t-head); }
+h1, h2, h3 { text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.note { color: var(--text-2); font: var(--t-note); }
+.read { max-width: 640px; font: var(--t-read); text-wrap: pretty; }
+b, strong { font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* 묶음 */
+.card { padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); }
+.stack { display: grid; gap: var(--s-6); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-3); }
+
+/* 단추: 보통 / solid 한 화면에 하나 / plain */
+.btn { display: inline-flex; flex: none; white-space: nowrap; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--control); padding: 0 var(--s-4); border: 1px solid transparent; border-radius: var(--r-control); background: var(--fill); color: var(--text); font: var(--t-label); text-decoration: none; cursor: pointer; transition: background-color var(--move), opacity var(--move); }
+.btn:hover { background: var(--fill-press); }
+.btn.solid { background: var(--accent); color: var(--on-accent); }
+.btn.solid:hover { background: var(--accent); opacity: 0.86; }
+.btn.plain { background: none; }
+.btn.plain:hover { background: var(--fill); }
+/* 되돌릴 수 없는 일. 채우지 않는다. 옆의 취소가 채워진 단추다 */
+.btn.danger { background: none; color: var(--warn); }
+.btn.danger:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn.large { min-height: var(--control-lg); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+/* 입력 */
+.field { display: grid; align-content: start; gap: var(--s-2); }
+.field > span { font: var(--t-label); }
+.input { width: 100%; min-height: var(--control); padding: 0 var(--s-3); border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--card); color: var(--text); font: var(--t-body); }
+.input::placeholder { color: var(--text-2); opacity: 1; }
+.input[aria-invalid="true"] { border-width: 2px; border-color: var(--warn); }
+.error { display: flex; align-items: center; gap: var(--s-2); color: var(--warn); font: var(--t-tag); }
+
+/* 켜고 끄기: 색이 아니라 손잡이의 자리와 채움으로 안다 */
+.switch { appearance: none; flex: none; position: relative; width: 44px; height: 28px; margin: 0; border: 2px solid var(--edge); border-radius: 14px; background: transparent; cursor: pointer; transition: background-color var(--move); }
+.switch::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; border-radius: 8px; background: var(--edge); transition: transform var(--move); }
+.switch:checked { border-color: var(--accent); background: var(--accent); }
+.switch:checked::after { background: var(--on-accent); transform: translateX(16px); }
+
+/* 하나 고르기 */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-control); background: var(--fill); }
+.seg button { min-height: 32px; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text); font: var(--t-body); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--over-fill); font: var(--t-label); }
+
+/* 줄 목록. 구분선은 글자가 시작하는 자리(56px)부터 */
+.rows { margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); list-style: none; overflow: hidden; }
+.row { position: relative; display: flex; align-items: center; gap: var(--s-4); min-height: var(--row); padding: var(--s-3) var(--s-4); }
+.row > .icon { flex: none; width: 24px; height: 24px; }
+.row > .main { flex: 1; min-width: 0; }
+.row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: 56px; height: 1px; background: var(--line); }
+.rows.no-icon .row + .row::before { left: var(--s-4); }
+.row[aria-current="true"], .row[aria-selected="true"] { background: var(--fill); }
+.icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 표: 머리 아래 선 하나 */
+.table { width: 100%; border-collapse: collapse; }
+.table th { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); color: var(--text-2); font: var(--t-note); text-align: left; }
+.table th.num { text-align: right; }
+.table td { padding: var(--s-3); }
+.table :is(th, td):first-child { padding-left: 0; }
+.table :is(th, td):last-child { padding-right: 0; }
+
+/* 배지, 진행, 알림 */
+.tag { display: inline-block; padding: 2px var(--s-2); border-radius: 6px; background: var(--fill); font: var(--t-tag); }
+.tag.strong { background: var(--text); color: var(--on-solid); }
+.tag.warn { background: var(--warn); color: var(--on-warn); }
+.bar { height: 4px; border-radius: 2px; background: var(--fill); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+.error .icon { flex: none; width: 20px; height: 20px; }
+.notice { display: flex; align-items: flex-start; gap: var(--s-4); padding: var(--s-4); border: 1px solid transparent; border-radius: var(--r-card); background: var(--fill); }
+.notice .icon { flex: none; width: 24px; height: 24px; }
+.notice.warn .icon { color: var(--warn); }
+.notice > div { flex: 1; min-width: 0; }
+.notice .btn { background: var(--over-fill); }
+.empty { display: grid; justify-items: center; gap: var(--s-4); padding: var(--s-12) var(--s-6); text-align: center; }
+
+/* 떠 있는 것 */
+.dialog { width: min(400px, calc(100vw - 32px)); padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-dialog); background: var(--raised); color: var(--text); box-shadow: var(--shadow); }
+.dialog::backdrop { background: var(--scrim); }
+.dialog .actions { margin-top: var(--s-6); }
+/* 방금 한 일과 되돌리기 */
+.toast { position: fixed; bottom: var(--s-6); left: 50%; display: flex; align-items: center; gap: var(--s-4); width: max-content; max-width: calc(100vw - 32px); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); transform: translateX(-50%); border: 1px solid transparent; border-radius: var(--r-card); background: var(--raised); color: var(--text); box-shadow: var(--shadow); }
+
+/* 좁은 화면: 줄의 단추는 글자 아래로 내려간다 */
+@media (max-width: 480px) {
+  .notice:has(> .btn) { flex-wrap: wrap; }
+  .notice > div { flex-basis: calc(100% - 40px); }
+  .notice > .btn { margin-left: 40px; }
+  .row:has(> .actions) { flex-wrap: wrap; }
+  .row > .actions { flex-basis: 100%; justify-content: flex-start; padding-left: 40px; }
+}

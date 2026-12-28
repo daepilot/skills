@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회색 팔레트와 규격</title>
+<meta name="claude:search" content="회색과 흰색, 경고색 하나만 쓰는 화면의 팔레트, 글자 크기, 간격, 부품 견본. 밝은 화면과 어두운 화면을 나란히 보여 준다. 디자인 시스템, 스타일 가이드, 컴포넌트 견본.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="parts.css">
+<style>
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.page { max-width: 1120px; margin: 0 auto; padding: 48px 32px; }
+.page > section { margin-top: 48px; }
+.page > section > h2 { margin-bottom: 16px; font: var(--t-title); }
+h1 { font: var(--t-display); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.pane { padding: 24px; border: 1px solid transparent; border-radius: var(--r-dialog); background: var(--bg); color: var(--text); }
+.pane.light { color-scheme: light; } .pane.dark { color-scheme: dark; }
+.swatch { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 8px 0; }
+.swatch i { height: 40px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+.type { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 8px 0; }
+.space { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; }
+.space i { display: block; margin-bottom: 8px; background: var(--text); }
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.app nav { display: grid; align-content: start; gap: 4px; padding: 24px 12px; }
+.app nav a { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; }
+.app nav a[aria-current] { background: var(--fill); font: var(--t-label); }
+.app nav .icon { width: 20px; height: 20px; }
+.app nav p { padding: 0 12px 12px; font: var(--t-label); }
+.app main { padding: 32px 32px 32px 20px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.head .big { font: var(--t-display); }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pane .dialog { width: auto; }
+@media (max-width: 760px) {
+  .page { padding: 32px 16px; } .two, .app { grid-template-columns: minmax(0, 1fr); } .pane { padding: 16px; } .app { padding: 0; }
+  .app nav { padding: 16px 16px 0; } .app nav a:not([aria-current]) { display: none; } .app main { padding: 16px; }
+  .swatch { grid-template-columns: 48px minmax(0, 1fr); row-gap: 0; } .swatch > .note { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+  <symbol id="i-round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+</svg>
+<div class="page">
+  <h1>회색 팔레트와 규격</h1>
+
+  <section><h2>화면에 쓰면</h2>
+    <div class="pane app">
+      <nav aria-label="메뉴">
+        <p>회의 할 일</p>
+        <a href="#list" aria-current="page"><svg class="icon"><use href="#i-list"/></svg>할 일</a>
+        <a href="#list"><svg class="icon"><use href="#i-note"/></svg>메모</a>
+        <a href="#list"><svg class="icon"><use href="#i-gear"/></svg>설정</a>
+      </nav>
+      <main id="list" class="stack" style="align-content:start">
+        <div class="head"><div><p class="big">급한 일 2건</p><p class="note">메모 14개에서 찾았어요. 회사 이름과 내용은 예시예요.</p></div><button class="btn solid">새 메모 읽기</button></div>
+        <ul class="rows">
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>명함 문구 받기</p><p class="note">박 매니저, 12월 16일 전화 메모</p></div><span class="tag strong">오늘까지</span></li>
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>간판 견적 확인하기</p><p class="note">김 대표, 12월 2일 첫 회의</p></div><span class="tag warn">이틀 지남</span></li>
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>매장 사진 다시 찍기</p><p class="note">12월 11일 회의</p></div><span class="tag">금요일</span></li>
+        </ul>
+        <div class="notice warn"><svg class="icon"><use href="#i-warn"/></svg><div><p style="font:var(--t-label)">메모 1개를 못 읽었어요</p><p class="note" style="color:inherit">‘12월 정리.docx’가 다른 프로그램에서 열려 있어요. 닫고 다시 읽어 주세요.</p></div><button class="btn">다시 읽기</button></div>
+      </main>
+    </div>
+  </section>
+
+  <section><h2>팔레트</h2><div class="two" data-both="swatches"></div></section>
+  <section><h2>글자</h2><div class="card" id="types"></div></section>
+  <section><h2>간격</h2><div class="card space" id="spaces"></div></section>
+  <section><h2>부품</h2><div class="two" data-both="parts"></div></section>
+</div>
+
+<template id="parts"><div class="stack">
+  <div class="actions" style="justify-content:flex-start"><button class="btn solid">저장</button><button class="btn">미리 보기</button><button class="btn plain">취소</button><button class="btn" disabled>보내기</button></div>
+  <div class="card stack">
+    <label class="field"><span>회사 이름</span><input class="input" placeholder="예: 온누리상사"></label>
+    <div class="field"><label class="field"><span>전화번호</span><input class="input" aria-invalid="true" value="010-1234"></label><p class="error"><svg class="icon"><use href="#i-warn"/></svg>숫자가 4개 모자라요</p></div>
+    <label class="line"><span>새 메모를 저절로 읽기</span><input class="switch" type="checkbox" checked></label>
+    <label class="line"><span>끝난 일도 보이기</span><input class="switch" type="checkbox"></label>
+    <div class="line"><span>묶어 보기</span><div class="seg"><button aria-pressed="true">날짜</button><button aria-pressed="false">사람</button></div></div>
+  </div>
+  <div class="card"><table class="table"><thead><tr><th>달</th><th class="num">맡은 일</th><th class="num">끝낸 일</th></tr></thead><tbody><tr><td>12월</td><td class="num">31</td><td class="num">24</td></tr><tr><td>11월</td><td class="num">28</td><td class="num">28</td></tr></tbody></table></div>
+  <div class="field"><p class="line"><span>메모 읽는 중</span><span class="note">14개 중 9개</span></p><div class="bar"><i style="width:64%"></i></div></div>
+  <div class="dialog"><h3>메모 3개를 지울까요?</h3><p class="note" style="margin-top:8px">지우면 되살릴 수 없어요.</p><div class="actions"><button class="btn danger">메모 3개 지우기</button><button class="btn">취소</button></div></div>
+</div></template>
+
+<script>
+{
+  const swatches = [["bg", "바탕", "#f5f5f7", "#09090b"], ["card", "카드", "#ffffff", "#18181b"], ["raised", "떠 있는 면", "#ffffff", "#242426"], ["fill", "단추, 고른 줄", "#e5e5ea", "#3a3a3c"], ["fill-press", "누를 때", "#d1d1d6", "#48484a"], ["over-fill", "고른 쪽", "#ffffff", "#636366"], ["edge", "입력창 테두리", "#6c6c70", "#8e8e93"], ["text-2", "설명 글자", "#6c6c70", "#aeaeb2"], ["text", "글자, 주된 단추", "#1c1c1e", "#f5f5f7"], ["warn", "경고에만", "#e9152d", "#ff6165"]]; // design-ok: 값을 글로 보여 준다
+  const both = { swatches: (dark) => swatches.map(([n, use, l, d]) => `<div class="swatch"><i style="background:var(--${n})"></i><span>${use}<br><span class="note">--${n}</span></span><span class="note">${dark ? d : l}</span></div>`).join(""), parts: () => document.getElementById("parts").innerHTML };
+  for (const el of document.querySelectorAll("[data-both]"))
+    el.innerHTML = ["light", "dark"].map((t) => `<div class="pane ${t}">${both[el.dataset.both](t === "dark")}</div>`).join("");
+  document.getElementById("types").innerHTML = [["display", "오늘까지 2건", "28/38 · 700"], ["title", "화면 제목", "22/30 · 700"], ["head", "카드와 대화 상자의 제목", "17/24 · 700"], ["label", "단추, 입력창 이름, 고른 것", "15/22 · 500"], ["body", "화면에 놓이는 짧은 글", "15/22 · 400"], ["read", "세 줄 넘게 읽는 글은 줄 사이를 조금 더 벌려요. 눈이 한 줄을 끝내고 다음 줄의 처음을 찾아가야 하기 때문이에요. 목록과 단추에서는 줄 사이가 좁아야 한 덩어리로 보여요. 그래서 같은 15px이라도 줄 높이가 둘이에요.", "15/24 · 400"], ["tag", "배지와 오류", "13/18 · 500"], ["note", "날짜와 설명", "13/18 · 400"]].map(([n, t, v]) => `<div class="type"><span style="font:var(--t-${n});max-width:640px">${t}</span><span class="note">${v}</span></div>`).join("");
+  document.getElementById("spaces").innerHTML = [4, 8, 12, 16, 24, 32, 48].map((n) => `<div><i style="width:${n}px;height:${n}px"></i><span class="note">${n}</span></div>`).join("");
+}
+</script>
+</body>
+</html>

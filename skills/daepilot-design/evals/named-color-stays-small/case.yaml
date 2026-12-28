@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: named-color-stays-small
+expected_outcome: |
+  정해 준 색 하나만 주된 단추, 고른 표시 같은 몇 곳에 쓰고 나머지는 회색으로 둔다.

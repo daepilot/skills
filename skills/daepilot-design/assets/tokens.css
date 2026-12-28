@@ -1,0 +1,67 @@
+/* 회색과 경고색 하나. 값의 출처는 references/sources.md, 쓰는 자리는 references/color.md */
+/* 글꼴 파일은 fonts 폴더째 옮긴다. 사용권(LICENSE.txt)도 함께 */
+@font-face { font-family: "Pretendard Variable"; src: url("fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; font-display: swap; }
+:root {
+  color-scheme: light dark; /* 한쪽만 보이게 하려면 light 또는 dark */
+
+  /* 면: 뒤에서 앞으로 */
+  --bg: light-dark(#f5f5f7, #09090b);         /* 바탕 */
+  --card: light-dark(#ffffff, #18181b);       /* 내용이 놓이는 면 */
+  --raised: light-dark(#ffffff, #242426);     /* 대화 상자, 메뉴 */
+  --fill: light-dark(#e5e5ea, #3a3a3c);       /* 보통 단추, 배지, 고른 줄 */
+  --fill-press: light-dark(#d1d1d6, #48484a); /* 마우스를 올리거나 누를 때 */
+  --over-fill: light-dark(#ffffff, #636366);  /* fill 위에 올라온 것: 하나 고르기에서 고른 쪽 */
+
+  /* 글자 */
+  --text: light-dark(#1c1c1e, #f5f5f7);
+  --text-2: light-dark(#6c6c70, #aeaeb2);     /* 설명. bg, card, raised 위에서만 */
+
+  /* 가장 중요한 하나 */
+  --solid: var(--text);
+  --on-solid: light-dark(#ffffff, #1c1c1e);
+
+  /* 선 */
+  --line: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08)); /* 남은 구분선 */
+  --edge: light-dark(#6c6c70, #8e8e93);       /* 입력창 테두리, 꺼진 스위치 */
+
+  /* 경고: 오류, 실패, 기한 지남, 되돌릴 수 없는 지우기에만. 글자로는 card와 raised 위에서만 */
+  --warn: light-dark(#e9152d, #ff6165);
+  --on-warn: light-dark(#ffffff, #1c1c1e);
+
+  /* 사용자가 색을 정했을 때만 바꾼다 */
+  --accent: var(--solid);
+  --on-accent: var(--on-solid);
+
+  /* 차트: 말하려는 것 하나만 진하게 */
+  --chart-1: var(--accent);
+  --chart-2: light-dark(#8e8e93, #8e8e93);
+  --chart-3: light-dark(#c7c7cc, #48484a);
+
+  /* 글자: 굵기 크기/줄 높이. 굵기는 셋뿐이다. 700 제목, 500 누르는 것과 이름표, 400 나머지 */
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --t-display: 700 1.75rem/2.375rem var(--font);  /* 28/38 */
+  --t-title: 700 1.375rem/1.875rem var(--font);   /* 22/30 */
+  --t-head: 700 1.0625rem/1.5rem var(--font);     /* 17/24 */
+  --t-body: 400 0.9375rem/1.375rem var(--font);   /* 15/22 화면의 짧은 글 */
+  --t-label: 500 0.9375rem/1.375rem var(--font);  /* 15/22 단추, 입력창 이름, 고른 것 */
+  --t-read: 400 0.9375rem/1.5rem var(--font);     /* 15/24 세 줄 넘게 읽는 글 */
+  --t-note: 400 0.8125rem/1.125rem var(--font);   /* 13/18 설명, 날짜 */
+  --t-tag: 500 0.8125rem/1.125rem var(--font);    /* 13/18 배지, 오류 */
+
+  /* 간격 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+
+  /* 크기, 둥글기 */
+  --control: 36px; --control-lg: 44px; --row: 48px;
+  --r-control: 8px; --r-card: 12px; --r-dialog: 16px;
+
+  --scrim: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.6)); /* 대화 상자 뒤 */
+  --shadow: 0 16px 48px rgb(0 0 0 / 0.2); /* 떠 있는 것(대화 상자, 메뉴)에만 */
+  --move: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-contrast: more) {
+  :root { --text-2: var(--text); --line: var(--edge); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --move: 0ms; }
+}
