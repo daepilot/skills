@@ -51,6 +51,16 @@ function show({ step, result, problem }: Line) {
     const list = document.createElement("ul");
     for (const { what, file, quote } of result.good) list.append(Object.assign(document.createElement("li"), { textContent: `${what} (${file}: ${quote})` }));
     main.replaceChildren(result.good.length ? list : "안 끝난 일을 찾지 못했어요.");
-    if (result.doubtful.length) main.append(`근거를 원문에서 못 찾아 뺀 것 ${result.doubtful.length}개`);
+    more(`근거를 원문에서 못 찾은 것 ${result.doubtful.length}개`, result.doubtful.map(({ what, file }) => `${what} (${file})`));
+    more(`읽지 않은 파일 ${result.unread.length}개`, result.unread);
   }
+}
+
+/** 못 믿을 것과 빠뜨린 것도 숨기지 않는다. 안 보이면 다 읽고 다 맞은 줄 안다 */
+function more(title: string, lines: string[]) {
+  if (!lines.length) return;
+  const box = document.createElement("details");
+  box.append(Object.assign(document.createElement("summary"), { textContent: title }));
+  box.append(...lines.map((line) => Object.assign(document.createElement("p"), { textContent: line })));
+  main.append(box);
 }

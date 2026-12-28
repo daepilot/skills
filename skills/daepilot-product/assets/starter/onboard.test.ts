@@ -53,13 +53,13 @@ test("거절하면 멈추고, 다시 누르면 된다", () =>
     assert.equal(step.at, "ready");
     assert.deepEqual(seen, ["connecting", "asking", "denied", "connecting", "asking", "ready"]);
     await daepilot!.close();
-    // 한 번 허용한 앱에는 다시 묻지 않는다
+    // 한 번 허락한 앱에는 다시 묻지 않는다
     seen.length = 0;
     await (await onboard(app, "readOnly", show)).daepilot!.close();
     assert.deepEqual(seen, ["connecting", "ready"]);
   }));
 
-test("허용 창을 두고 그만둘 수 있다", () =>
+test("허락 창을 두고 그만둘 수 있다", () =>
   on({}, async (daemon, _seen, show) => {
     daemon.consent = "wait";
     const stop = new AbortController();

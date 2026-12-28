@@ -13,7 +13,7 @@ function show(step: Step) {
   if (step.at === "loose") console.log(step.agents.map((a) => `  npm run probe -- ${folder} ${a.id}`).join("\n"));
 }
 
-console.log(`${app.sends}. 에이전트 사용량도 차감돼요.`);
+console.log(`${app.sends}.`);
 const made = await onboard({ app: app.id, name: app.name, grants: ["run", "folder"] }, "readOnly", show, chosen);
 const { daepilot } = made;
 try {
