@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-order-stops
+expected_outcome: |
+  목적과 이미 때우는 일이 비어 있으니 만들지 않고, 빈칸을 보인 뒤 가장 중요한 것 하나를 묻는다.
