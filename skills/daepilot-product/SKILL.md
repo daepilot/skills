@@ -33,9 +33,9 @@ description: daepilot(사용자 PC에 깔린 코딩 AI를 앱이 쓰게 해 주�
 - `references/jobs.md`: daepilot에 일을 시키는 모양을 고를 때
 - `references/traps.md`: 돈·날짜·입력 칸·저장·Electron을 다루기 전
 - `assets/starter/`: 연결 화면, 핵심 실험, 시험이 든 뼈대 코드. 명령줄, 브라우저, 데스크톱(Windows 설치 파일까지)으로 켤 수 있다. 연결 화면은 모든 daepilot 앱이 같다
-- daepilot 저장소의 `docs/guide.md`: SDK 사용법의 기준. 여기 적힌 것과 다르면 그쪽이 맞다
+- daepilot 저장소의 `docs/guide.md`: SDK 사용법의 기준. 여기 적힌 것과 다르면 그쪽이 맞다. 사본이 없으면 못 봤다고 적는다
 
 ## 언제나
 
-- 짐작으로 정한 것은 `product.md`에 적고, 보고할 때 맨 위에 둔다.
+- 짐작으로 정한 것은 `product.md`에 적고, 보고할 때 앞쪽에 둔다. 사용자가 물은 것이 있으면 그 답이 먼저다.
 - 작은 결정은 알아서 한다. 목적과 방향은 묻는다. 한 번에 하나만 묻는다.

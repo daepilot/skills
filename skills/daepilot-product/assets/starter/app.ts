@@ -1,4 +1,4 @@
-/** 제품마다 바꾸는 것은 여기와 job.ts다. 연결 화면의 나머지 말과 모양은 모든 daepilot 앱이 같다 */
+/** 제품의 이름표. 하는 일은 job.ts에 있고, 답의 모양을 바꾸면 job.test.ts, page.ts, desktop/check.mjs도 맞춘다. 연결 화면의 나머지 말과 모양은 모든 daepilot 앱이 같다 */
 export const app = {
   id: "my-app",
   name: "My App",
