@@ -1,8 +1,8 @@
 연결부터 첫 결과까지 되는 뼈대. 예로 든 일은 "폴더에서 아직 안 끝난 일 찾기"이고, 폴더를 읽기만 하는 모양이다.
 
-Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 확인). [daepilot 저장소](https://github.com/daepilot/daepilot)를 내려받아 빌드해 쓴다. Rust가 필요하다. 저장소가 안 열리면 아직 공개 전이라 여기서부터는 할 수 없다.
+Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 확인). [daepilot 저장소](https://github.com/daepilot/daepilot)를 내려받아 빌드해 쓴다. Rust가 필요하다. 뼈대가 쓰는 기능과 설명서(`docs/guide.md`)는 아직 `dev/next` 가지에만 있다.
 
-    git clone https://github.com/daepilot/daepilot && cd daepilot
+    git clone -b dev/next https://github.com/daepilot/daepilot && cd daepilot
     cargo build && npm --prefix sdk install && npm --prefix sdk run build
 
 그다음 이 폴더에서:
@@ -16,7 +16,7 @@ Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 �
 `cargo build --release`로 빌드했으면 `debug` 대신 `release`다. PowerShell에서는 `$env:DAEPILOT_BIN = "...\daepilot.exe"`.
 
 - `app.ts`: 앱의 이름과, 밖으로 나가는 것 한 줄. 연결 화면이 이것을 보인다.
-- `onboard.ts`, `steps.ts`, `connect-screen.ts`: 연결의 자리, 말, 화면. 모든 daepilot 앱이 같으므로 고치지 않는다.
+- `onboard.ts`, `steps.ts`, `connect-screen.ts`: 연결의 자리, 말, 화면. 모든 daepilot 앱이 같은 화면을 쓴다(까닭은 `steps/3-connect.md`).
 - `session.ts`: 연결부터 첫 결과까지 잇는다. 어느 껍데기로 켜든 같다.
 - `page.ts`, `index.html`: 창 안쪽. `serve.ts`가 브라우저로, `desktop/`이 데스크톱 창으로 연다.
 - `job.ts`: 프롬프트와 답의 모양을 바꾼다. `check`(근거가 원문에 있는가)와 `unread`(안 읽은 파일)는 남긴다.
