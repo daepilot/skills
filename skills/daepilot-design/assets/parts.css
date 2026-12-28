@@ -9,7 +9,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .note { color: var(--text-2); font: var(--t-note); }
 .read { max-width: 640px; font: var(--t-read); text-wrap: pretty; }
 b, strong { font-weight: 500; }
-.num { font-variant-numeric: tabular-nums; text-align: right; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
 /* 묶음 */
 .card { padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); }
@@ -49,13 +49,20 @@ b, strong { font-weight: 500; }
 .seg button[aria-pressed="true"] { background: var(--over-fill); font: var(--t-label); }
 
 /* 줄 목록. 구분선은 글자가 시작하는 자리(56px)부터 */
-.rows { margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); list-style: none; overflow: hidden; }
+.rows { margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); background-clip: padding-box; list-style: none; overflow: hidden; }
 .row { position: relative; display: flex; align-items: center; gap: var(--s-4); min-height: var(--row); padding: var(--s-3) var(--s-4); }
 .row > .icon { flex: none; width: 24px; height: 24px; }
 .row > .main { flex: 1; min-width: 0; }
 .row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: 56px; height: 1px; background: var(--line); }
 .rows.no-icon .row + .row::before { left: var(--s-4); }
-.row[aria-current="true"], .row[aria-selected="true"] { background: var(--fill); }
+/* 누르는 줄: <button class="row">. 고른 줄은 바탕이 --fill이라 그 위의 설명과 배지도 바꾼다 */
+button.row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.row:where(:hover) { background: var(--line); }
+button.row:hover .note { color: var(--text); }
+button.row:focus-visible { outline-offset: -2px; }
+.row:is([aria-current="true"], [aria-selected="true"]) { background: var(--fill); }
+.row:is([aria-current="true"], [aria-selected="true"]) .note { color: var(--text); }
+.row:is([aria-current="true"], [aria-selected="true"]) .tag:not(.strong, .warn) { background: var(--over-fill); }
 .icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 표: 머리 아래 선 하나 */
