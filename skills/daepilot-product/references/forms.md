@@ -1,34 +1,34 @@
-# 앱 형태 고르기
+# Choosing the app form
 
-**"그 일이 어디서 벌어지나?"**로 고른다. 파일과 프로그램이 있는 자리에서 멀수록 쓰기 번거롭다. 만들기 익숙하다는 이유로 고르지 않는다.
+Choose by asking **"Where does the work happen?"** The farther the app is from the files and programs it needs, the more trouble it is to use. Don't choose a form because you are used to building it.
 
-| 그 일이 벌어지는 자리 | 형태 | 뼈대 |
+| Where the work happens | Form | Starter |
 |---|---|---|
-| 이미 Claude Code나 Codex 안 | **앱이 아니다.** 스킬이나 명령 하나면 된다. daepilot도 필요 없다고 말한다 | 없음 |
-| 터미널 | 명령줄 도구 | `probe.ts`가 그것이다 |
-| Node가 있는 PC에서, 창 하나로 되는 일 | 브라우저로 여는 페이지 | `serve.ts` |
-| PC에서 파일과 다른 프로그램을 오가며. 또는 받아서 설치만 하고 쓸 앱 | 설치하는 데스크톱 앱 | `desktop/` |
-| 이미 쓰는 편집기 안 | 그 편집기의 확장 | 없음 |
+| Already inside Claude Code or Codex | **Not an app.** A skill or a command is enough. Say that daepilot isn't needed either | None |
+| In a terminal | Command-line tool | `probe.ts` is one |
+| On a computer that has Node, when a single window is enough | Page opened in the browser | `serve.ts` |
+| On a computer, going back and forth between files and other programs. Or an app that people should only have to download and install | Installed desktop app | `desktop/` |
+| Inside an editor the user already works in | Extension for that editor | None |
 
-아래 둘은 혼자 서지 못한다. 위의 형태에 붙인다.
+The two below don't stand alone. Add them to one of the forms above.
 
-| 자리 | 붙이는 것 | 볼 곳 |
+| Where | What to add | Where to look |
 |---|---|---|
-| 아무도 안 볼 때 (정한 시각, 파일이 생겼을 때) | daepilot 확장 기능 | `guide.md`의 "An extension" |
-| 밖에서 휴대폰으로 | 휴대폰 연결 | `guide.md`의 "The app on a phone", `examples/phone` |
+| When nobody is watching (at a set time, when a file appears) | daepilot extension | "An extension" in `guide.md` |
+| Away from the computer, on a phone | Phone connection | "The app on a phone" in `guide.md`, and `examples/phone` |
 
-- **그 일이 거의 휴대폰에서만 벌어지면** daepilot과 잘 안 맞는다. 휴대폰은 켜져 있는 PC에 붙는 것이라서다. 그래도 만든다면 데스크톱 앱으로 권하고, PC에서 쓰는 앱이 된다고 알린다.
-- **하나만 고른다.** 붙이는 것은 한 바퀴가 돈 다음이다.
-- 둘이 비슷하면 설치할 것이 적은 쪽이다. 다만 앱을 켤 PC에 Node가 없으면 명령줄과 브라우저는 안 된다. 모르면 데스크톱으로 권하고 짐작이라고 적는다.
-- **주소만 알면 아무나 들어오는 웹서비스는 안 된다.** daepilot은 쓰는 사람 PC의 AI를 쓴다. 남의 웹사이트에서 부르는 것은 데몬이 막는다. 웹서비스를 원하면 안 되는 까닭을 말하고 맞는 형태를 권한다. 꼭 웹이어야 한다면 daepilot으로 만들 일이 아니다.
+- **If the work happens almost only on a phone**, daepilot is a poor fit, because the phone connects to a computer that has to be on. If the user still wants it built, recommend a desktop app and say that it will be an app used on the computer.
+- **Choose only one.** Additions come after one full loop works.
+- If two forms are close, take the one with less to install. But if the computer that will run the app has no Node, the command line and the browser won't work. If you don't know, recommend desktop and write down that it is an assumption.
+- **A web service that anyone with the address can open won't work.** daepilot uses the AI on the computer of the person using the app. The daemon refuses calls that come from someone else's website. If the user wants a web service, say why it can't be done and recommend a form that fits. If it really has to be on the web, it isn't something to build with daepilot.
 
-## 형태마다 걸리는 것
+## What to watch for in each form
 
-| 형태 | 걸리는 것 | 이 스킬에서 확인된 범위 |
+| Form | Watch for | Checked with this skill |
 |---|---|---|
-| 명령줄 도구 | 허락 창에 앱이 아니라 Node의 경로가 뜬다. daepilot은 앱을 프로그램 경로로 알아보므로 같은 Node로 도는 다른 스크립트와 가르지 못한다. 남에게 줄 앱에는 맞지 않는다 | 리눅스에서 |
-| 브라우저 페이지 | `127.0.0.1`에만 열고 Host와 Origin을 확인한다. 빼면 아무 사이트나 사용자의 AI를 쓴다 | 리눅스에서 |
-| 데스크톱 앱 | 설치 파일이 110MB쯤 된다. 서명하지 않으면 Windows가 처음에 경고한다. 설치하는 자리가 바뀌면 허락을 다시 묻는다 | 창과 묶은 앱은 리눅스에서. Windows 설치 파일은 만들기만 했다 |
-| 편집기 확장 | 허락은 프로그램의 경로로 기억한다. 편집기 안에서는 다른 확장도 같은 경로일 수 있으니 먼저 확인한다 | 안 해 봤다 |
-| 확장 기능 | PC가 꺼지면 멈춘다. 사용자 PC에 Node가 있거나, 따로 도는 프로그램으로 묶어야 한다 | 이 스킬로는 안 해 봤다 |
-| 휴대폰 | 공용 중계 서버가 없다. Tailscale이나 같은 네트워크, 직접 돌리는 relay가 있어야 하고 PC가 켜져 있어야 한다 | 이 스킬로는 안 해 봤다 |
+| Command-line tool | The consent dialog shows the path of Node, not of the app. daepilot recognizes an app by the path of its program, so it can't tell the app from another script that runs on the same Node. Not suited to an app you give to others | On Linux |
+| Browser page | Listen only on `127.0.0.1` and check Host and Origin. Without that, any site can use the user's AI | On Linux |
+| Desktop app | The installer is about 110 MB. If it isn't signed, Windows warns the first time. If the install location changes, the user is asked for consent again | The window and the packaged app, on Linux. The Windows installer has only been built |
+| Editor extension | Consent is remembered by the path of the program. Inside an editor, other extensions may have the same path, so check that first | Not tried |
+| daepilot extension | It stops when the computer is off. It needs Node on the user's computer, or it has to be bundled into a program that runs by itself | Not tried with this skill |
+| Phone | There is no public relay server. It needs Tailscale, the same network, or a relay you run yourself, and the computer has to be on | Not tried with this skill |

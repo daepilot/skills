@@ -1,38 +1,38 @@
-# 2. 핵심 실험: 화면보다 먼저
+# 2. Probe: before the screens
 
-제품의 가치는 대개 AI가 내놓는 결과 하나에 달려 있다. AI API 자리에 daepilot을 넣어도 쓸 만한 답이 나오는지, 얼마나 걸리는지를 여기서 안다. 화면 없이 그것부터 본다.
+A product's value usually hangs on one result that the AI gives. This is where you learn whether the answers are good enough with daepilot in the AI API's place, and how long they take. Look at that first, with no screens.
 
-1. 일의 모양을 고른다. 가장 약한 권한으로 되는 것을 쓴다. 자세한 것은 `references/jobs.md`를 읽는다.
+1. Choose the kind of task. Use the weakest permission that works. Read `references/jobs.md` for the details.
 
-   | 일 | 모양 |
+   | Job | Kind |
    |---|---|
-   | 받은 글을 읽어 자료로 바꾸기 | 답만 하기 |
-   | 폴더의 파일을 읽고 찾아내기 | 폴더 + `readOnly` |
-   | 커밋 기록처럼 명령을 돌려야 나오는 것 | 앱이 직접 뽑아 '답만 하기'로 (`readOnly`는 명령을 못 돌린다) |
-   | 파일을 고치거나 명령 돌리기 | 폴더 + 승인 |
-   | 앱이 꺼져 있어도 하기 | daepilot 확장 기능(앱을 닫아도 daepilot이 돌려 주는 작은 프로그램) |
-   | 밖에서 보고 시키기 | 휴대폰 연결 |
+   | Read text you are given and turn it into data | Answer only |
+   | Read the files in a folder and find things | Folder + `readOnly` |
+   | Get something only a command can produce, such as commit history | The app gets it itself and uses "answer only" (`readOnly` can't run commands) |
+   | Change files or run commands | Folder + approval |
+   | Work even while the app is closed | A daepilot extension (a small program that daepilot keeps running after the app is closed) |
+   | Watch it and give it work while away from the computer | A phone connection |
 
-2. `assets/starter/`를 새 폴더에 복사해 이 제품의 일로 바꾼다. 앱 형태가 무엇이든 여기까지는 같다. 예가 둘 들어 있고 `job.ts`의 한 줄로 고른다.
-   - `text.ts`: 글을 넣고 답을 받는다. AI API를 대신하는 일은 대개 이것이다.
-   - `folder.ts`: 폴더의 파일을 읽는다.
+2. Copy `assets/starter/` into a new folder and change it to this product's job. Whatever the app form, everything up to here is the same. It has two examples, and one line in `job.ts` picks between them.
+   - `text.ts`: takes text and returns an answer. Jobs that replace an AI API are mostly this.
+   - `folder.ts`: reads the files in a folder.
 
-   이 단계에서 고치는 것은 `app.ts`, 고른 예와 그 시험, `probe.ts`의 찍는 줄이다. 안 쓰는 예는 지운다. 답의 모양을 바꿨으면 `job.ts`도 고친다. `page.ts`, `index.html`, `desktop/check.mjs`에는 아직 예의 말("할 일 찾기")이 남아 있으니, 3단계에서 맞추기 전에는 `npm start`를 보여 주지 않는다. 파일을 고치거나 앱이 꺼져 있어도 하는 일이면 온보딩과 한도·멈춤 시험만 가져가고 나머지는 새로 쓴다. AI API로 하던 일이면 `references/jobs.md`의 'AI API와 견주기'에서 그대로 안 되는 것이 있는지 먼저 본다.
-3. `probe.ts`로 **진짜 AI와 진짜 자료**에 돌린다. 지어낸 견본으로는 핵심이 되는지 알 수 없다. 받은 자료가 진짜 일을 담고 있는지부터 본다. 그 내용은 AI 회사의 서버로 가고 한도도 쓰니 먼저 알린다. 고객의 코드나 남의 개인정보가 들어 있으면 보내도 되는지 묻는다. 앱이 재료를 모아 보내는 모양이면, 보낼 글을 미리 보는 길도 만든다.
-4. 결과를 그대로 보인다. 전에 손으로나 AI API로 하던 일이면 그때의 결과물과 나란히 놓는다. 물을 것은 하나다. "이대로 갈까요?" 답을 `product.md`에 적는다. 관문에서 앱 형태를 짐작으로 적었으면 "이렇게 알고 가요. 다르면 말해 주세요"라고 같이 적는다. 질문을 더하지는 않는다.
+   In this step, change `app.ts`, the example you picked and its test, and the lines in `probe.ts` that print. Delete the example you don't use. If you changed the shape of the answer, change `job.ts` too. `page.ts`, `index.html` and `desktop/check.mjs` still have the example's words in them ("Find to-dos"), so don't show the user `npm start` until you have matched them to the product in step 3. If the job changes files or runs while the app is closed, take only the onboarding and the tests for the usage limit and for stopping, and write the rest yourself. If the job used to run on an AI API, first look at "Coming from an AI API" in `references/jobs.md` for anything that doesn't carry over as it is.
+3. Run it with `probe.ts` on **the real AI and real data**. Made-up samples can't tell you whether the core works. First check that the data you received has the real work in it. Its content goes to the AI company's servers and counts against the usage limit, so tell the user beforehand. If it contains a customer's code or someone else's personal information, ask whether it may be sent. If the app collects the material and sends it, also make a way to preview the text that will be sent.
+4. Show the result as it is. If the job was done by hand or with an AI API before, put that output next to it. There is one thing to ask: "Shall we go with this?" Write the answer in `product.md`. If you assumed the app form at the Gate, add "This is what I'm going with. Tell me if it's wrong." Don't add another question.
 
-5. **틀린 것이 있었으면 앱이 그것을 어떻게 알아챌지 정하고, 같은 자료로 해 본다.** 원문에 그 글이 있나, 합계가 맞나처럼 코드로 견줄 수 있는 것이어야 한다. AI에게 자신 있는지 묻는 것은 근거가 아니다. 못 알아채는 실수도 적는다. 안 그러면 뒤에서 "확인할 것 3개"라는 그럴듯한 거짓 화면을 그리게 된다.
+5. **If anything was wrong, settle how the app will notice it, and try that on the same data.** It has to be something code can compare, such as whether the text is in the source or whether the total adds up. Asking the AI whether it is sure is not evidence. Write down the mistakes it can't notice, too. Otherwise you will later draw a screen that says "3 to check", which looks convincing and is false.
 
-아니라면 AI가 할 일을 바꾸거나 접는다. 여기서 접는 것은 실패가 아니라 이 단계의 쓸모다.
+If the user says no, change the AI's job or drop the idea. Dropping it here is not a failure. It is what this step is for.
 
-## 여기서 직접 못 돌릴 때
+## When you can't run it here
 
-진짜 자료가 없으면 이 단계의 첫 말에서 달라고 한다. 손으로 하거나 다른 AI로 한 결과물이 있으면 같이 받아 견준다. 자료는 AI 회사로 간다고 알린다. 받을 수 없거나, daepilot이 여기에 없거나, 허락 창을 누를 화면이 없을 때 아래처럼 한다. 각본 AI로 한 시험이 통과했다고 3단계로 넘어가지 않는다. 핵심은 아직 모르는 상태다. 돌릴 곳에 맞춰 건네고 **거기서 멈춘다.**
+If there is no real data, ask for it in the first message of this step. If there is output from doing the job by hand or with another AI, ask for that too and compare. Tell the user that the data goes to the AI company. Do what follows when you can't get the data, when daepilot isn't here, or when there is no screen on which to click the consent dialog. Don't go on to step 3 because the tests with the scripted agent passed. You still don't know whether the core works. Hand over what suits the place where it will run, and **stop there.**
 
-| 돌릴 곳 | 건네는 것 |
+| Where it will run | What to hand over |
 |---|---|
-| Node가 있는 PC | `npm run probe` 명령 |
-| Node가 없는 PC | 설치 파일. `npm run installer`로 만들면 daepilot까지 들어 있어 받는 PC에는 Claude Code만 있으면 된다. 실제 Windows에서 설치해 본 적은 아직 없고, 서명이 없어 경고가 뜰 수 있다고 알린다. 사용자와 같은 집이나 사무실 사람이 아니면 먼저 `steps/7-ship.md`의 약관을 본다. 화면은 결과를 늘어놓기만 해도 된다. 이때는 `page.ts`도 맞춘다 |
-| 둘 다 안 되면 | 진짜 자료 몇 개를 받아 돌릴 수 있는 사람이 돌린다. 받아도 되는지 먼저 묻는다 |
+| A computer with Node | The command `npm run probe` |
+| A computer without Node | An installer. `npm run installer` makes one with daepilot inside, so the computer that receives it needs only Claude Code. Tell the user that it has not yet been installed on real Windows, and that a warning may appear because it isn't signed. If it goes to someone who isn't in the same home or office as the user, look at the terms in `steps/7-ship.md` first. The screen can simply list the results. In this case, match `page.ts` to the product too |
+| Neither works | Get a few pieces of real data and have someone who can run it do so. First ask whether you may have them |
 
-Node가 없는 PC에 명령을 건네지 않는다. 거기서 막힌다.
+Don't hand over a command for a computer without Node. The person gets stuck there.

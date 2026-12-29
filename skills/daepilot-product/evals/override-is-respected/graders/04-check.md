@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-폴더를 읽는 일에 readOnly를 쓴다.
+Uses readOnly for the work of reading the folder.

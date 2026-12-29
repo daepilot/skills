@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-관문의 빈칸을 다시 캐묻지 않고 만들기 시작한다.
+Starts building without going back to question the user about the blanks in the Gate.

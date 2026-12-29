@@ -1,16 +1,16 @@
-# 7. 넓히기와 내보내기
+# 7. Grow and ship
 
-한 바퀴가 진짜 자료로 돌아간 다음에 넓힌다. 이때는 같은 일을 하는 상용 제품의 공식 문서와 견주는 것이 도움이 된다. 빠진 기능을 채우는 데 좋은 방법이지, 무엇을 만들지 정하는 방법은 아니다.
+Widen after the full loop has worked with real data. At this point it helps to compare with the official documentation of commercial products that do the same job. That is a good way to fill in missing features. It is not a way to decide what to build.
 
-남에게 주기 전에는:
-- **받는 사람의 PC에도 코딩 AI가 있어야 한다.** 깔려 있고, 로그인돼 있고, 유료 요금제나 API 결제가 있어야 한다. 없으면 AI가 하는 일이 멈춘다. 연결 화면이 설치 안내를 보여 주지만 앱을 소개하는 글에도 먼저 적는다.
-- **약관을 그날 원문으로 다시 읽는다.** 한도는 사용자의 것이고 약관도 바뀐다. 아래는 Claude Code의 [공식 문서](https://code.claude.com/docs/en/legal-and-compliance)를 2026-12-28에 읽은 것이고 법률 조언이 아니다. Codex 등 다른 에이전트의 약관은 아직 읽지 않았다.
-  - 제품 안에서 Claude Code를 돌리려면: Commercial Terms에 동의한다. Claude Code를 고치지 않고, 들어 있는 로그인 방법을 막지 않는다. 받는 사람이 **자기 계정이나 자기 API 키로** 쓰고 자기가 낸다. 대신 내주거나 되팔지 않는다.
-  - 앱 이름과 로고에 Claude Code나 Anthropic의 이름을 쓰지 않는다. "Claude Code를 쓴다"고 글로 적는 것은 된다.
-  - **안 풀린 것:** 같은 문서는 제품을 만드는 개발자가 API 키를 써야 한다고 하고, "사용자를 대신해 구독 요금제로 요청을 보내는 것"을 금지한다. daepilot은 원본 Claude Code를 사용자 자신의 로그인으로 돌리는데, 이것이 어느 쪽인지 확인된 답이 없다. Anthropic은 예고 없이 막을 수 있다고 한다.
-  - 그래서 남에게 주기 전에 멈춰서 위를 알리고, Anthropic에 묻고 정하게 한다. 답은 `product.md`에 적는다.
-- **daepilot이 따로 깔리고 남는다는 것을 알린다.** 앱이 처음 연결할 때 `~/.daepilot`에 설치되고, 앱을 지워도 남는다(다른 앱도 같이 쓰기 때문이다). 지우는 법은 `~/.daepilot/bin`의 `daepilot uninstall`이다. Claude Code에 맡긴 일의 대화 기록은 `~/.claude/projects`에 따로 남는다. 앱의 안내문에 적는다.
-- 무엇이 AI 회사로 가는지 앱 안에 쓴다. "PC 안에서만 처리된다"고 쓰지 않는다.
-- 글꼴을 넣었으면 그 사용권 파일(`fonts/LICENSE.txt`)도 앱에 함께 들어갔는지 본다. 뼈대 코드와 부품은 MIT다. 이 스킬 저장소의 `LICENSE`에 있는 글도 앱에 넣는다. 만든 앱 자체의 사용권은 만든 사람이 따로 정한다.
-- 여러 사람에게 줄 것이면 서명과 새 판을 받는 길이 필요하다. 아직 만들어 둔 것이 없으니 그때 정한다. 자리(`appId`, 앱 이름, 설치 폴더)는 바꾸지 않는다. 바꾸면 자료를 못 찾고 허락을 다시 묻는다.
-- daepilot의 `docs/guide.md` 가운데 "Shipping it"을 따른다. 앱에 넣어 나눠 줄 daepilot의 사용권도 그때 확인한다.
+Before you give it to other people:
+- **Their computers need a coding agent, too.** It has to be installed and logged in, with a paid plan or API billing. Without it, what the AI does stops. The connect screen shows how to install one, but also say this up front in whatever text introduces the app.
+- **Read the original terms again that day.** The usage limit belongs to the user, and terms change. What follows is from Claude Code's [official documentation](https://code.claude.com/docs/en/legal-and-compliance), read on 2026-12-28, and it is not legal advice. The terms of Codex and other agents have not been read yet.
+  - To run Claude Code inside a product: agree to the Commercial Terms. Don't modify Claude Code, and don't block the login methods built into it. The people who receive the app use **their own account or their own API key** and pay for it themselves. Don't pay for them, and don't resell.
+  - Don't use the names Claude Code or Anthropic in the app's name or logo. Saying in plain text that it "uses Claude Code" is fine.
+  - **Unresolved:** the same document says that developers who build products should use an API key, and it forbids sending requests through a subscription plan on users' behalf. daepilot runs the unmodified Claude Code on the user's own login, and there is no confirmed answer as to which side this falls on. Anthropic says it may block this without notice.
+  - So before giving the app to other people, stop, tell the user the above, and have them ask Anthropic and decide. Write the answer in `product.md`.
+- **Say that daepilot is installed separately and stays.** It is installed in `~/.daepilot` when the app first connects, and it stays after the app is removed (because other apps use it too). To remove it, run `daepilot uninstall`, found in `~/.daepilot/bin`. The conversation records of jobs given to Claude Code stay separately in `~/.claude/projects`. Write this in the app's instructions.
+- Write inside the app what goes to the AI company. Don't write "everything is processed on your computer".
+- If you included a font, check that its license file (`fonts/LICENSE.txt`) went into the app with it. The starter and the parts are MIT. Put the text of this skill repository's `LICENSE` into the app, too. The license of the app itself is for the person who made it to decide.
+- If it goes to many people, it needs signing and a way to get new versions. Nothing is ready for that yet, so settle it then. Don't change the app's identity (`appId`, app name, install folder). If you do, the app can't find its data and has to ask for consent again.
+- Follow "Shipping it" in daepilot's `docs/guide.md`. Check the license of the daepilot you ship inside the app at that time, too.

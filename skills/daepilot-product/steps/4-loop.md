@@ -1,11 +1,11 @@
-# 4. 한 바퀴: 작지만 끝까지
+# 4. One full loop: small, but all the way through
 
-"MVP"는 기능 하나짜리 도구가 아니고, 기능을 다 갖춘 장부도 아니다. **일이 생긴 순간에서 시작해, 그 일이 끝난 상태까지 앱 안에서 가는 한 바퀴**다. 그 바퀴에 필요 없는 메뉴는 만들지 않는다.
+An "MVP" is not a tool with a single feature, and it is not a record-keeping app with every feature either. It is **one full loop: it starts at the moment the work comes up and goes, inside the app, to the state where that work is finished**. Don't make menus that the loop doesn't need.
 
-- **연결한 다음의 첫 화면은 AI가 해 둔 일이다.** 빈 장부와 'AI로 읽기' 단추가 먼저 보이면 사람이 일하고 AI가 거드는 앱이 된다. AI가 먼저 해 두고, 사람은 확인하고 승인하게 한다.
-- **AI의 결과와 저장된 자료를 구분한다.** 되돌리기 어려운 것은 사람이 확인한 뒤에 바뀌게 한다. 확인 화면에는 근거를 같이 보인다.
-- **AI가 틀렸을 때 고치는 길**을 한 바퀴 안에 넣는다. 모르는 것은 비워 두고 표시한다. 조용히 채운 값이 가장 위험하다.
-- **일하는 동안의 상태도 화면이다.** 줄 서는 중, 읽는 중, 멈춤, 한도를 다 씀, 끊김. 연결할 때의 상태는 3단계에서 만든 것을 쓴다.
-- **연결이 풀리면 온보딩의 그 자리로 돌아간다.** 로그인이 풀렸는데 "오류가 났어요"만 보이면 거기서 끝난다.
+- **The first screen after connecting is work the AI has already done.** If people first see an empty list of records and a "Read with AI" button, it becomes an app where the person works and the AI helps. Have the AI do it first, and let the person check and approve.
+- **Keep the AI's results apart from the saved data.** Anything hard to undo should change only after a person has checked it. Show the evidence on the screen where they check.
+- Put **a way to correct the AI when it is wrong** inside the loop. Leave what it doesn't know blank, and mark it. A value filled in silently is the most dangerous.
+- **The states while the work is running are screens, too.** Waiting in line, reading, stopped, usage limit reached, disconnected. For the steps of connecting, use what you made in step 3.
+- **When the connection is lost, go back to that step of the onboarding.** If someone has been logged out and all they see is "Something went wrong", they stop there.
 
-만드는 동안 걸리기 쉬운 것은 `references/traps.md`에 있다. 돈·날짜·입력 칸·Electron을 다루기 전에 읽는다.
+The things that commonly go wrong while building are in `references/traps.md`. Read it before you handle money, dates, input fields or Electron.

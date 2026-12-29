@@ -1,47 +1,47 @@
-# 5. 화면
+# 5. Screens
 
-색과 규격은 `daepilot-design` 스킬에 있다. 여기서는 **무엇을 어디에 놓을지**를 정한다. 다 지켜도 좋은 화면이라는 보장은 없으니, 이것으로 디자인이 끝났다고 말하지 않는다.
+Colors and measurements are in the `daepilot-design` skill. Here you settle **what goes where**. Following all of this doesn't guarantee a good screen, so don't claim that it finishes the design.
 
-## 배치: 실제 제품 셋을 보고 정한다
+## Layout: settle it by looking at three real products
 
-머릿속에서 꺼낸 배치는 왼쪽 메뉴 + 찾기 + '오늘' + 목록으로 모인다. 색만 다른 같은 앱이 된다. 그래서 그리기 전에 본다.
+A layout out of your head ends up as a left menu + search + "Today" + a list. You get the same app in different colors. So look before you draw.
 
-1. **이 사람이 이 순간에 정하는 것**을 한 문장으로 쓴다.
-2. **같은 일을 하는 실제 제품 셋**을 고른다. 사용자가 지금 쓰는 것이 있으면 넣는다. 같은 일을 하는 것이 없으면 **같은 움직임**을 하는 것을 고른다(AI가 찾은 것을 하나씩 확인한다면 메일함이나 코드 리뷰).
-3. **그 화면을 눈으로 본다.** 공식 도움말, 앱스토어, 제품 소개, 공식 저장소의 README와 문서에 있는 화면 사진을 내려받아 열어 본다. 그림은 `refs/`에 두고 저장소에는 올리지 않는다. 기억이나 검색 요약, 글로 된 설명으로 대신하지 않는다. 못 본 것은 못 봤다고 적고 다른 제품으로 바꾼다. 셋을 다 못 채우면 채운 만큼만 근거라고 적는다. 막힌 곳이 많으면 공개 저장소의 제품으로 쏠린다. 그 사람이 쓰는 제품이 하나도 없으면 그렇게 적고, 쓰는 화면을 찍어 달라고 할 수 있는지 본다.
-4. `product.md`에 적는다: 제품과 그림 주소, 가장 넓은 것과 가장 큰 글, 처음 보이는 순서, 주된 단추의 자리, 우리 일에 없어서 뺄 것.
-5. **셋이 같으면 따른다.** 사용자가 이미 몸에 익힌 것이다. **갈리면** 1의 문장에 맞는 쪽을 고르고 까닭을 한 줄 적는다.
+1. Write **what this person decides at this moment** in one sentence.
+2. Pick **three real products that do the same job**. If the user already uses one, include it. If nothing does the same job, pick products where people make **the same moves** (if they check what the AI found one by one, a mailbox or code review).
+3. **Look at those screens with your own eyes.** Download and open the screenshots in official help pages, app stores, product pages, and the README and docs of official repositories. Keep the pictures in `refs/` and don't commit them to the repository. Don't let memory, search summaries or written descriptions stand in for them. If you couldn't see one, write that you couldn't, and swap in another product. If you can't get all three, write that your evidence is only as many as you got. When many places are blocked, the picks drift toward products with public repositories. If none of them is a product that person uses, write that down, and see whether you can ask for a screenshot of what they do use.
+4. Write in `product.md`: the products and the addresses of the pictures, the widest thing and the largest text, the order things are first seen in, where the main button is, and what to leave out because our job doesn't have it.
+5. **If all three agree, follow them.** It is what the user is already used to. **If they differ**, choose the one that fits the sentence from 1, and write the reason in one line.
 
-가져오는 것은 배치와 순서뿐이다. 로고, 그림, 글, 색은 가져오지 않는다. 화면이 많은 제품을 봤다고 그 메뉴를 다 만들지 않는다. 4단계의 한 바퀴에 필요한 것만 그린다.
+Take only the layout and the order. Don't take logos, pictures, text or colors. Having looked at a product with many screens, don't build all of its menus. Draw only what the full loop in step 4 needs.
 
-## 그리면서
+## While you draw
 
-- **화면에 쓰는 판단에는 근거가 있어야 한다.** "확인할 것 3개"라고 그리기 전에 앱이 그 셋을 무엇으로 아는지 본다. 2단계에서 정하지 않았으면 돌아가서 정한다. 견주지 못한 것을 "맞음"이라고 쓰지 않는다.
-- **견본 자료가 지어낸 티가 나면 화면의 문제가 안 보인다.** 2단계에서 나온 진짜 결과를 넣고 그린다.
-- **글을 덜어 낸다.** 칸을 맞추려고 "나가는 것", "드는 것"처럼 아무도 안 쓰는 말을 지어내기 쉽다. 화면을 보고 뜻이 통하면 설명을 지운다. 지우면 막히거나 속게 되는 말만 남긴다.
-- **말을 지어내지 않는다.** 같은 일을 하는 실제 제품이 그 자리에서 쓰는 말을 먼저 찾는다. 본 것이 외국어뿐이면 한국 제품의 도움말에서 말만 따로 찾고, 못 찾아 지은 말은 지었다고 보고한다. 같은 것은 앱 안에서도, daepilot의 허락 창에서도 같은 말로 부른다.
-- **색과 규격은 `daepilot-design` 스킬을 부른다.** 화면을 그리기 전에 부르고, 그 스킬의 `tokens.css`와 `parts.css`로 그리고, 검사기가 0이 될 때까지 고친다. 사용자가 색을 말하지 않았으면 채도 있는 색은 경고색 하나뿐이다. 스킬이 없으면 없다고 알리고 회색과 흰색, 경고에만 빨강을 쓴다.
+- **Any judgment you put on the screen needs evidence.** Before you draw "3 to check", look at what the app knows those three by. If you didn't settle it in step 2, go back and settle it. Don't write "Correct" on something that wasn't compared.
+- **When sample data looks made up, you can't see what is wrong with the screen.** Draw with the real results from step 2 in place.
+- **Cut the text.** It is easy to make up words nobody uses, such as "Outgoing" and "Consumed", just to fill the slots. Look at the screen, and if it makes sense, delete the explanation. Keep only the words that people would be stuck or misled without.
+- **Don't make up terms.** First look for the word that real products doing the same job use in that place. If everything you looked at is in a language other than the app's, look up just the words in the help pages of products in the app's language. If you couldn't find one and made up a word, report that you did. Call the same thing by the same word everywhere, inside the app and in daepilot's consent dialog.
+- **For colors and measurements, call the `daepilot-design` skill.** Call it before you draw the screens, draw with its `tokens.css` and `parts.css`, and keep fixing until its checker is at 0. If the user hasn't named a color, the only saturated color is the warning color. If the skill isn't there, say so, and use gray and white, with red only for warnings.
 
-## 다듬기: unslop
+## Polish: unslop
 
-[unslop](https://github.com/heydamir/unslop)(Damir Sokolovsky, @heydamir, CC BY 4.0)은 AI 티가 나는 화면을 찾아 고치는 남의 스킬이다. 내용을 여기에 베끼지 않고, 있는 것을 불러 쓴다.
+[unslop](https://github.com/heydamir/unslop) (Damir Sokolovsky, @heydamir, CC BY 4.0) is someone else's skill that finds and fixes screens that look AI-made. Don't copy its content here. Call the one that is installed.
 
-**언제:** 진짜 결과가 들어간 화면이 한 바퀴 돌아간 뒤 한 번. 아직 안 돌아가는 화면이나 쓸모가 확인 안 된 제품에는 쓰지 않는다. 다듬는다고 쓸모가 생기지는 않는다.
+**When:** once, after a screen with real results in it has gone through one full loop. Don't use it on a screen that doesn't work yet, or on a product not yet confirmed to be useful. Polish doesn't make a product useful.
 
-1. 스킬 목록에 `unslop`이 있으면 Skill 도구로 부른다. 한국어 화면이면 그 안의 `references/cjk.md`도 읽게 한다. 이름이 같은 글쓰기용 스킬도 있으므로, 화면을 고치는 스킬인지 설명을 본다.
-2. 없으면 대신 설치하지 않는다. 사용자에게 이 명령을 알려 주고, 그동안 이 파일과 `daepilot-design`으로 할 수 있는 것을 한다. 안 썼으면 안 썼다고 보고한다.
+1. If `unslop` is in the skill list, call it with the Skill tool. If the screens are in Chinese, Japanese or Korean, have it read its `references/cjk.md` too. There is also a writing skill with the same name, so read the description to see that this is the one that fixes screens.
+2. If it isn't there, don't install it for the user. Give them this command, and meanwhile do what you can with this file and `daepilot-design`. If you didn't use it, report that you didn't.
    `claude plugin install unslop --marketplace heydamir/unslop`
-3. unslop은 고치기 전에 찾은 문제와 방향 다섯 줄을 보여 주고 멈춘다. 그 다섯 줄을 사용자에게 묻고, 정해지면 `product.md`에 적는다.
-4. 고친 뒤 `daepilot-design`의 검사기를 다시 돌리고 테두리 7규칙을 대조한다.
+3. Before it fixes anything, unslop shows the problems it found and five lines of direction, and stops. Ask the user about those five lines. Once they are settled, write them in `product.md`.
+4. After the fixes, run the checker of `daepilot-design` again and compare the screens against its 7 border rules.
 
-**부딪치면 이쪽을 따른다**
+**Where the two conflict, follow this side**
 
-| unslop | 여기서는 |
+| unslop | Here |
 |---|---|
-| 카드, 단추, 판에 옅은 테두리(hairline) | 두르지 않는다. 배경 차이로 나눈다 |
-| 강조색을 고르고, 한두 곳에 풍부한 색을 준다 | 사용자가 정한 색이 없으면 회색과 경고색뿐이다. 눈에 띄는 한 곳은 크기와 밝기로 만든다 |
-| 바탕과 카드 색, 글꼴, 크기를 방향에 맞춰 고른다 | `daepilot-design`의 값. 제품에 이미 정한 것이 있으면 그것 |
-| 뜻 없는 견본을 그럴듯한 자료로 바꾼다 | 2단계에서 나온 진짜 결과를 넣는다 |
-| 화면마다 다른 개성을 준다 | 연결 화면(`<daepilot-connect>`)은 뺀다. 모든 daepilot 앱에서 같아야 한다 |
+| Faint borders (hairlines) on cards, buttons and panels | None. Separate them by background |
+| Pick an accent color, and put rich color in one or two places | If the user hasn't chosen a color, there is only gray and the warning color. Make the one place that stands out with size and lightness |
+| Choose the background and card colors, fonts and sizes to fit the direction | The values in `daepilot-design`. If the product has its own already, those |
+| Replace meaningless samples with plausible data | Put in the real results from step 2 |
+| Give each screen a character of its own | Leave out the connect screen (`<daepilot-connect>`). It has to be the same in every daepilot app |
 
-그림 생성은 돈이 들 수 있으므로 사용자가 그러자고 할 때만 한다. 전후 영상도 사용자가 원할 때만 만든다.
+Generating images can cost money, so do it only when the user says to. Make before-and-after videos, too, only when the user wants them.

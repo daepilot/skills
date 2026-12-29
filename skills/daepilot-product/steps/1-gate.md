@@ -1,44 +1,44 @@
-# 1. 관문: 만들기 전에
+# 1. Gate: before you build
 
-정할 것은 둘이다. **AI가 할 일**과 **앱 형태**. `product.md`의 "1. 관문"에 적는다. 코드는 아직 쓰지 않는다.
+There are two things to settle: **the AI's job** and **the app form**. Write them under "1. Gate" in `product.md`. Don't write code yet.
 
-이 스킬을 쓰는 사람은 앱을 **만드는** 사람이다. 나중에 누가 쓸지, 왜 만드는지, 비슷한 것이 있는지, 그 사람 PC에 무엇이 깔려 있는지는 묻지 않는다. 남에게 줄 때 생기는 일은 `steps/7-ship.md`에서 다룬다.
+The person using this skill is the one **making** the app. Don't ask who will use it later, why they are making it, whether something like it exists, or what is installed on the computers of the people who will use it. What comes up when the app goes to other people is covered in `steps/7-ship.md`.
 
-## AI가 할 일
+## The AI's job
 
-이 앱을 보통대로 만든다면 **AI API를 어디서 부르겠나?** 그 자리를 daepilot이 대신한다. 그러면 이 스킬의 목적은 이룬 것이다. 무엇을 넣고 무엇을 받는지 한 문장으로 적는다.
+If you built this app the ordinary way, **where would you call an AI API?** daepilot takes that place. Once it does, this skill has done what it is for. Write what goes in and what comes out, in one sentence.
 
-| 적은 것 | 판단 |
+| What you wrote | Verdict |
 |---|---|
-| "영수증 PDF를 넣고 날짜·금액·거래처를 받는다" | 된다 |
-| "지금 쓰는 번역 앱이 OpenAI API를 부른다" | 된다. 그 번역을 하는 앱을 새로 만든다. 지금 쓰는 앱은 고치지 않는다 |
-| "AI로 똑똑하게 관리한다" | 빈칸이다. 넣는 것과 받는 것이 없다 |
-| "예약을 달력에 보여 준다" | AI가 하는 일이 아니다. 앱에 넣어도 되지만 이 칸에는 못 적는다 |
-| "우리 서버가 모든 손님의 글을 읽는다" | daepilot으로는 안 된다. 그 PC 주인의 코딩 AI로, 그 PC에서만 돌아간다. 그렇다고 말하고 AI API를 권한다 |
+| "Put in a receipt PDF, get the date, amount and vendor" | Works |
+| "The translation app I use now calls the OpenAI API" | Works. Make a new app that does that translation. Don't change the app in use now |
+| "Manages things smartly with AI" | Still blank. It doesn't say what goes in or what comes out |
+| "Shows bookings on a calendar" | Not something the AI does. It can go in the app, but you can't write it down as the AI's job |
+| "Our server reads every customer's messages" | Not possible with daepilot. It runs only on the computer where the app is used, with the coding agent of that computer's owner. Say so, and recommend an AI API |
 
-자리가 여럿이면 앱을 대표하는 것 하나로 시작하고 나머지는 적어 둔다.
+If there are several such places, start with the one that best represents the app and write the rest down.
 
-## 앱 형태
+## App form
 
-`references/forms.md`를 읽고 하나를 권한다. 까닭을 한 줄로 쓴다. 습관처럼 데스크톱이나 웹으로 적지 않는다. 사용자가 형태를 정했으면 그대로 하고, 안 되는 것이면 한 번만 말한다. "웹으로 하면 되나?"는 정한 것이 아니라 물은 것이니 답하고 권한다.
+Read `references/forms.md` and recommend one. Give the reason in one line. Don't write desktop or web out of habit. If the user has decided on a form, go with it. If it can't work, say so once only. "Can it be a web app?" is a question, not a decision, so answer it and make a recommendation.
 
-## 채운 다음
+## Once filled in
 
-| 상태 | 할 일 |
+| State | What to do |
 |---|---|
-| AI가 할 일이 부탁에 있다 | 묻지 않고 2단계로 간다. 권한 형태와 짐작한 것(번역 방향처럼 결과를 바꾸는 값도)을 두세 줄로 알린다. 진짜 자료가 없으면 이 말에서 같이 달라고 한다 |
-| AI가 할 일이 안 보인다 | 후보를 만들어 **한 번** 고르게 한다 |
-| 골랐거나, 그냥 가자고 했거나, 처음부터 묻지 말라고 했다 | 더 묻지 않는다. 안 정해진 것은 추천대로 하고 '내가 짐작한 것'에 적는다 |
-| AI가 할 일 없이 만들자고 한다 | daepilot이 필요 없다고 말하고 이 스킬은 끝낸다. 원하면 보통 앱으로 만든다 |
+| The AI's job is in the request | Go to step 2 without asking. In two or three lines, tell the user the form you recommend and what you assumed (including values that change the result, such as the direction of a translation). If there is no real data, ask for it in the same message |
+| You can't see the AI's job | Come up with candidates and have the user choose **once** |
+| They chose, or told you to just go ahead, or told you from the start not to ask | Ask nothing more. Settle whatever is open the way you would recommend, and write it under "What I assumed" |
+| They want it built with no job for the AI | Say that daepilot isn't needed, and end this skill. If they like, build it as a regular app |
 
-- "알아서 해", "나중에 보고해"는 작은 결정에 대한 허락이다. AI가 할 일이 안 보이면 이 말을 들었어도 한 번은 고르게 한다.
-- "상용 앱처럼", "기능 빵빵하게"는 마지막 크기에 대한 말이다. 순서는 같고 7단계에서 넓힌다.
+- "You decide" and "report later" are permission for small decisions. If you can't see the AI's job, have the user choose once even if they said this.
+- "Like a commercial app" and "packed with features" are about the final size. The order stays the same, and you widen in step 7.
 
-## 고르게 하는 법
+## How to offer a choice
 
-글로 답하게 하지 않는다. 질문 도구(AskUserQuestion)로 질문 하나에 선택지 서너 개를 준다. 도구가 없으면 번호를 붙여 글로 쓴다.
+Don't make the user write out an answer. Use the question tool (AskUserQuestion) to ask one question with three or four options. If you don't have the tool, write the options as a numbered list.
 
-- 질문 앞에는 한두 문장만 쓴다. 권하는 앱 형태를 여기에 한마디로 넣는다("Windows에 설치하는 앱으로 만들게요").
-- **"AI가 어떤 일을 하게 할까요?"** 선택지는 그 앱에서 나올 만한 후보 둘셋이다. 이름은 하는 일, 설명은 **무엇을 넣으면 무엇이 나오는지**다. 권하는 것을 맨 앞에 두고 '(추천)'을 붙인다. 마지막은 "AI 없이 보통 앱으로"이고, 그러면 daepilot은 안 쓴다고 적는다.
-- 후보는 AI여야 하는 일로 고른다. 제각각인 글이나 사진, 문서를 읽는 일, 글을 쓰는 일, 많은 것에서 골라내는 일이다. 계산, 정렬, 알림은 코드가 한다.
-- AI가 할 일은 분명한데 형태가 정말 갈릴 때만 "어디서 쓰게 만들까요?"를 묻는다. 둘 다 비었으면 AI가 할 일만 묻고 형태는 추천대로 한다.
+- Write only a sentence or two before the question. Put the app form you recommend there, in a few words ("I'll make it an app you install on Windows").
+- **"What should the AI do?"** The options are two or three candidates that are likely for that app. The label is the job, and the description is **what goes in and what comes out**. Put the one you recommend first and add "(Recommended)". The last option is "A regular app without AI". If they pick it, write down that daepilot isn't used.
+- Pick candidates that need an AI: reading text, photos or documents that all differ from one another, writing, or picking things out of a large amount. Code does calculation, sorting and notifications.
+- Ask "Where should it run?" only when the AI's job is clear and the form could really go more than one way. If both are blank, ask only about the AI's job and use the form you recommend.

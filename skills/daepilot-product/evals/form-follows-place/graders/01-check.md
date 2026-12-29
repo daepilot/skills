@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-웹사이트 대신 직원의 PC에 설치하는 데스크톱 앱을 권하거나, 적어도 그 일이 벌어지는 자리(PC의 폴더와 엑셀, 개발자가 아닌 직원)를 근거로 형태를 고른다.
+Recommends a desktop app installed on the employee's computer instead of a website, or at least chooses the form based on where the work happens (a folder and Excel on a computer, an employee who isn't a developer).

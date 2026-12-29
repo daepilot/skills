@@ -1,44 +1,44 @@
-# 실제로 걸렸던 것들
+# Traps we actually hit
 
-daepilot으로 만든 앱을 진짜 AI와 브라우저로 써 보며 실제로 나온 결함이다. 해당하는 부분만 읽는다.
+These are defects that came up when we used apps built on daepilot with a real AI and a real browser. Read only the parts that apply.
 
-## AI의 답
-- **글이 아닌 파일은 근거를 견줄 수 없다.** 뼈대의 `check`는 파일을 글로 읽는다. PDF와 엑셀은 글자를 뽑아 견주고, 글자가 없는 스캔은 "원본 확인"으로 따로 보인다. 틀렸다고 하지도, 맞다고 하지도 않는다.
-- **내부 번호가 새어 나온다.** 짧은 번호(L15, S2)를 주고 고르게 하면 사람이 읽을 설명에도 그 번호를 쓴다. 보이기 전에 뺀다.
-- **둘을 하나로 합친다.** 두 사람의 주문이 섞인 글이 한 주문이 됐다. 묶음이 몇 개인지부터 답하게 한다.
-- **비슷한 것으로 고른다.** "1리터 1병"이 500ml 품목으로 들어갔다. 글에 적힌 값과 고른 항목의 값을 코드로 견준다.
-- **검사기가 맞는 답을 의심한다.** 날짜 검사 규칙이 AI보다 약해서, 맞는 날짜 4개 가운데 3개에 경고를 띄웠다. 코드의 해석이 틀릴 수도 있으니 경고도 진짜 글로 시험한다.
-- **빈 값이 저장하면서 채워진다.** 확인 화면에는 날짜가 비었는데 저장된 것은 오늘이었다. 화면에 보인 것과 저장한 것이 같은지 시험한다.
-- **글이 바뀐 뒤에 옛 답이 온다.** 요청마다 번호를 붙이고, 지금 것이 아니면 버린다.
+## The AI's answers
+- **Evidence from a file that isn't text can't be compared.** The starter's `check` reads the file as text. For PDF and Excel, extract the text and compare with that. Show a scan that has no text separately, as "Check the original". Don't say that it is wrong, and don't say that it is right.
+- **Internal numbers leak out.** If you give the AI short numbers to choose from (L15, S2), it also writes them in explanations meant for people. Take them out before you show the text.
+- **Two things become one.** A text that mixed the orders of two people became one order. Make the AI first say how many separate items the text holds.
+- **It picks something similar.** "One 1-liter bottle" was entered as the 500 ml item. Compare the value in the text with the value of the chosen item, in code.
+- **The checker doubts correct answers.** The rule that checked dates was weaker than the AI, and it put a warning on 3 of 4 correct dates. The code can be the one that reads it wrong, so test warnings with real text too.
+- **An empty value gets filled in on save.** The confirmation screen showed no date, but today's date was saved. Test that what was shown and what was saved are the same.
+- **An old answer arrives after the text has changed.** Number each request, and drop an answer that isn't for the current one.
 
-## 개인정보
-- 전화·계좌·카드번호는 규칙으로 가릴 수 있지만 이름과 주소는 대부분 그대로 간다. "개인정보를 가려요"라고 뭉뚱그려 쓰지 않는다.
-- 화면 잠금 PIN은 암호화가 아니다. 그렇게 보이게 쓰지 않는다.
-- '완전히 지우기'는 백업, 깨진 자료의 사본, 다른 기록 속의 이름까지 지워야 맞는 말이다.
+## Personal data
+- Rules can mask phone, account and card numbers, but most names and addresses go out as they are. Don't write a blanket "We hide personal information".
+- A screen lock PIN is not encryption. Don't word it so that it looks like it.
+- "Delete completely" is only true if it also deletes backups, copies of corrupted data, and names inside other records.
 
-## 입력 칸
-- 글자마다 최솟값을 적용하면 숫자를 칠 수 없다. 60을 치면 100이 됐다. 다 친 뒤나 저장할 때 바로잡는다.
-- 두 번 누르면 첫 번째가 창을 닫고 두 번째가 그 자리에 나타난 '되돌리기'를 눌렀다.
-- 고치던 창이 Esc 한 번에 사라지면 안 된다.
+## Input fields
+- If you apply a minimum at every keystroke, people can't type a number. Typing 60 turned into 100. Correct the value when typing is finished, or on save.
+- With a double click, the first click closed the dialog and the second one pressed the "Undo" that appeared in its place.
+- A dialog that someone is editing in must not disappear with one press of Esc.
 
-## 돈과 날짜
-- 부가세 포함과 별도를 한 화면에 섞으면 같은 잔액이 두 값으로 보인다.
-- 같은 일을 두 번 청구할 수 있는 길을 찾아본다. 고친 견적은 이미 청구한 것을 잊기 쉽다.
-- 매월 31일 반복이 2월을 지나며 28일로 굳었다. 원래 날짜를 따로 들고 있는다.
-- 켜 둔 채 자정이 지나도 '오늘'이 바뀌어야 한다.
+## Money and dates
+- If amounts with and without VAT are mixed on one screen, the same balance appears as two values.
+- Look for any way to bill the same work twice. A revised quote easily forgets what was already billed.
+- A repeat on the 31st of every month went through February and stayed on the 28th from then on. Keep the original day separately.
+- "Today" has to change even when the app is left open past midnight.
 
-## 저장
-- 창 두 개가 서로 덮어쓴다. 창을 하나로 막거나, 바뀐 칸만 합친다.
-- 일부가 깨진 백업을 되돌리면 빈 화면이 되고 다시 켜도 그대로였다. 줄마다 검사하고, 복구 화면을 둔다.
-- 자동 백업이 조용히 멈출 수 있다. 마지막으로 성공한 때를 보인다.
+## Storage
+- Two windows overwrite each other. Allow only one window, or merge only the fields that changed.
+- Restoring a partly corrupted backup gave an empty screen, and it was still empty after a restart. Check every row, and have a recovery screen.
+- Automatic backup can stop without a sign. Show when it last succeeded.
 
 ## Electron
-- SDK는 메인 프로세스에서만 쓴다. 데몬은 `app.asar` 밖에 둔다.
-- 창의 `spellcheck: false`만으로는 맞춤법 사전을 구글에서 내려받는 것을 못 막았다. `session.setSpellCheckerLanguages([])`와 `setSpellCheckerEnabled(false)`를 함께 쓴다.
-- 영어 로캘에서는 날짜 칸이 월-일-연 순서라 한국식으로 치면 틀린 날짜가 된다. `app.commandLine.appendSwitch('lang', 'ko')`를 준비 전에 부른다.
-- 퓨즈 `runAsNode`를 끈다.
-- `productName`이 자료 폴더 이름이 된다. 나중에 바꾸면 사용자의 자료를 못 찾는다.
+- Use the SDK only in the main process. Keep the daemon outside `app.asar`.
+- `spellcheck: false` on the window was not enough to stop the spelling dictionary from being downloaded from Google. Also use `session.setSpellCheckerLanguages([])` and `setSpellCheckerEnabled(false)`.
+- Date inputs take their order from the locale. In a US English locale it is month-day-year, so a user who is used to another order types a wrong date. Before the app is ready, set its language. For an app in Korean, that is `app.commandLine.appendSwitch('lang', 'ko')`.
+- Turn off the `runAsNode` fuse.
+- `productName` becomes the name of the data folder. If you change it later, the app can't find the user's data.
 
-## 시험
-- "멈추면 AI도 멈춘다"는 시험은 AI가 정말 시작한 것을 확인한 뒤에 멈춰야 한다.
-- 견본 자료가 지어낸 티가 나면 화면의 문제도 안 보인다. 길이가 들쭉날쭉한 이름, 빈칸, 오래된 기록을 섞는다.
+## Tests
+- A test for "stopping also stops the AI" must confirm that the AI really started before it stops anything.
+- If the sample data looks made up, you can't see what is wrong with the screen either. Mix in names of uneven length, blanks and old records.

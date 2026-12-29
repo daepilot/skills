@@ -1,22 +1,22 @@
-# 6. 검증과 보고
+# 6. Check and report
 
-**잘 돌아가는가**와 **맞는 것인가**는 다른 질문이다. 앞의 것을 수백 번 통과해도 뒤의 것은 모른다. 보고할 때 섞지 않는다.
+**Does it work** and **is it the right thing** are different questions. Passing the first one hundreds of times tells you nothing about the second. Don't mix them when you report.
 
-돌아가는가:
-- `startTestDaemon`으로 온보딩의 모든 자리와 한도·멈춤까지 돌린다.
-- 진짜 AI로 지저분한 진짜 글을 넣는다. 각본대로 답하는 AI는 각본만큼만 틀린다.
-- 입력 칸은 한 글자씩 쳐 본다. 값을 한 번에 넣는 시험은 사람이 겪는 고장을 못 본다.
-- 아래의 받아 쓸 것을 실제로 쓸 운영체제에서 연다. 못 했으면 "안 해 봤다"고 쓴다.
+Does it work:
+- With `startTestDaemon`, run every step of the onboarding, and the usage limit and stopping as well.
+- Put messy real text into the real AI. A scripted agent is only as wrong as its script.
+- Type into the input fields one character at a time. A test that sets the value all at once can't see the failures people run into.
+- Open what people receive (below) on the operating system it will really be used on. If you couldn't, write "not tried".
 
-받아 쓸 것:
-- 형태에 맞게 **개발 도구 없이 켤 수 있는 것**까지 만든다. 데스크톱은 Windows 설치 파일(`npm run installer`), 명령줄과 브라우저는 명령 하나와 README다. 개발 폴더를 열어 보여 주는 것은 준 것이 아니다.
-- 설치해서 열고, 연결하고, 첫 결과를 보고, 지운 뒤 자료가 남는지까지 본다.
-- 서명과 자동 업데이트는 이 스킬이 아직 다루지 않는다. Windows가 처음 열 때 경고할 수 있다는 것과, 새 판은 설치 파일을 다시 받아야 한다는 것을 알린다.
-- 남에게 줄 것이면 주기 전에 `steps/7-ship.md`의 약관 항목부터 본다.
+What people receive:
+- Go as far as making **something that starts without developer tools**, in whatever way suits the form. For the desktop, that is a Windows installer (`npm run installer`). For the command line and the browser, it is one command and a README. Opening the development folder and showing it is not delivering it.
+- Install it, open it, connect, see the first result, then uninstall it and check whether the data is still there.
+- This skill doesn't cover signing and automatic updates yet. Tell the user that Windows may show a warning the first time it is opened, and that a new version means downloading the installer again.
+- If it is for other people, go through the terms in `steps/7-ship.md` before you give it to them.
 
-맞는 것인가:
-- 사용자가 진짜 자료로 한 바퀴를 돌게 한다. 막힌 곳과 다시 쓰겠는지를 듣는다. 아직 못 했으면 이 칸은 비어 있는 것이다. 시험 개수로 채우지 않는다.
+Is it the right thing:
+- Have the user do one full loop with real data. Listen for where they got stuck and whether they would use it again. If they haven't done it yet, this slot is empty. Don't fill it with how many tests passed.
 
-## 보고
+## The report
 
-사용자가 물은 것에 답한 다음, 맨 앞에 **내가 마음대로 정한 것**을 쓴다. 다음에 된 것, 안 해 본 것을 쓴다. 정한 것 가운데 AI가 할 일이나 앱 형태에 닿는 것이 있으면, 보고가 아니라 만들기 전에 물었어야 할 것이다.
+Answer what the user asked first. Then, ahead of everything else, write **what I decided on my own**. After that, write what is done and what hasn't been tried. If anything you decided touches the AI's job or the app form, you should have asked about it before building, not reported it afterwards.

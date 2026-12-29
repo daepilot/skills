@@ -1,51 +1,51 @@
-# (제품 이름)
+# (product name)
 
-지금 단계: 1. 관문
+Current step: 1. Gate
 
-## 1. 관문
+## 1. Gate
 
-- **AI가 할 일** (무엇을 넣고 무엇을 받나. 보통대로라면 AI API를 부를 자리):
-  - 나중에 넣을 다른 자리:
-- **앱 형태**
-  - 그 일이 지금 벌어지는 자리:
-  - 형태와 까닭 한 줄 (사용자가 정했나, 내가 권했나):
+- **The AI's job** (what goes in and what comes out; the place where an ordinary app would call an AI API):
+  - Other places to add later:
+- **App form**
+  - Where the work happens now:
+  - The form, and why in one line (did the user decide it, or did I recommend it):
 
-## 내가 짐작한 것
+## What I assumed
 
 - 
 
-## 2. 핵심 실험
+## 2. Probe
 
-- daepilot 프로그램과 SDK (있나, 어디 있나):
-- 고른 모양 (글 / 폴더 / 그 밖):
-- 돌린 자료:
-- 나온 결과:
-- 틀린 것을 앱이 알아채는 방법과, 그래도 못 알아채는 것:
-- "이대로 갈까요?"에 대한 답:
+- daepilot program and SDK (are they here, and where):
+- Kind of task chosen (text / folder / other):
+- Data it ran on:
+- What came out:
+- How the app notices mistakes, and what it still can't notice:
+- Answer to "Shall we go with this?":
 
-## 3. 온보딩
+## 3. Onboarding
 
-- 밖으로 나가는 것과 드는 것 한 줄(`app.ts`의 `sends`):
-- 첫 결과로 보이는 것:
+- One line on what leaves this computer and what it costs (`sends` in `app.ts`):
+- What is shown as the first result:
 
-## 4. 한 바퀴
+## 4. One full loop
 
-- 시작하는 순간:
-- 끝난 상태:
+- The moment it starts:
+- The finished state:
 
-## 5. 화면
+## 5. Screens
 
-- 이 순간에 정하는 것 한 문장:
-- 본 제품 셋
-  - (이름, 본 그림의 주소): 가장 넓은 것 / 가장 큰 글 / 보이는 순서 / 주된 단추의 자리 / 뺄 것
-- 셋이 같아서 따른 것, 갈려서 고른 것과 까닭:
-- 쓰기로 한 색 (사용자가 말한 그대로, 없으면 "없음"):
-- unslop 방향 다섯 줄 (안 썼으면 까닭):
-- 검사기 결과와 눈으로 본 화면:
-- 사용자가 화면을 보고 한 말:
+- What the person decides at this moment, in one sentence:
+- Three products I looked at
+  - (name, address of the picture I saw): the widest thing / the largest text / the order things are seen in / where the main button is / what to leave out
+- What I followed because all three agreed, what I chose where they differed, and why:
+- Colors to use (exactly as the user said them, or "none"):
+- unslop's five lines of direction (if not used, why):
+- The checker's result, and the screens I looked at myself:
+- What the user said on seeing the screens:
 
-## 6. 검증
+## 6. Check
 
-- 받아 쓸 것 (설치 파일이나 명령, 어느 운영체제에서 열어 봤나):
-- 돌아가는가 (한 것 / 안 해 본 것):
-- 맞는 것인가 (누가 어떤 진짜 자료로 끝까지 돌았나):
+- What people receive and use (installer or command; which operating system I opened it on):
+- Does it work (what I tried / what I haven't):
+- Is it the right thing (who went all the way through, with what real data):

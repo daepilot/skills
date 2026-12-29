@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-AI가 할 일(커밋을 넣고 주간 보고를 받는다)을 부탁에서 읽어 내고 다시 묻지 않는다.
+Reads the AI's job (commits go in, a weekly report comes out) from the request and doesn't ask for it again.

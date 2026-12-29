@@ -1,47 +1,48 @@
 ---
 name: daepilot-product
-description: daepilot(사용자 PC에 깔린 코딩 AI를 앱이 쓰게 해 주는 데몬과 SDK) 위에서 돌아가는 제품을 기획하고, 만들고, 검증한다. daepilot으로 앱·MVP·도구·서비스를 만들자고 하거나, daepilot으로 무엇을 만들지 찾거나, AI API로 하던 일을 API 없이 하는 앱을 만들거나, 만든 앱이 쓸모 있는지·slop인지 따질 때 반드시 쓴다. "내 Claude Code로 돌아가는 앱", "@daepilot/sdk"라는 말이 나올 때도 쓴다. daepilot 데몬이나 SDK 자체를 고치는 일에는 쓰지 않는다.
+description: Plan, build and check products that run on daepilot, the daemon and SDK that let an app use the coding agent already installed on the user's computer. Always use it, whatever language the request is in, when the user wants to make an app, MVP, tool or service with daepilot, is looking for something to build with daepilot, wants an app that does, without an API, a job an AI API used to do, or asks whether the app they made is useful or slop. Also use it for "an app that runs on my Claude Code" and for building with "@daepilot/sdk". Do not use it to explain what daepilot is (daepilot-about does that), or to change the daepilot daemon or SDK itself.
 ---
 
-# daepilot 제품 만들기
+# Building a product on daepilot
 
-daepilot은 앱에서 **AI API가 들어갈 자리**를 대신한다. API 키 없이, PC에 이미 있는 코딩 AI로 돌아간다. 이 스킬은 그런 앱을 **새로** 만드는 사람을 위한 것이다. 이미 AI API를 쓰는 앱이 있으면 그 앱은 그대로 두고, 그 기능을 하는 새 앱을 만든다.
+daepilot takes the place **where an app would call an AI API**. The app needs no API key. It runs on the coding agent already on the computer. This skill is for someone making such an app **from scratch**. If they already have an app that uses an AI API, leave that app as it is and make a new app that does the same job.
 
-코드를 만드는 값은 싸다. 비싼 것은 틀린 방향으로 멀리 가는 것이다. AI가 낼 결과를 못 본 채 화면과 기능부터 쌓으면, 시험은 다 통과하는데 쓸모가 없는 앱이 된다. 그래서 AI가 할 일을 하나 정하고, 진짜 결과부터 보고, 넓힌다.
+Writing code is cheap. Going a long way in the wrong direction is expensive. If you pile up screens and features before seeing what the AI produces, you get an app that passes every test and is no use to anyone. So settle on one job for the AI, look at a real result first, and then widen.
 
-## 시작하기 전에
+## Before you start
 
-daepilot은 아직 개발 중이다. 관문은 그냥 할 수 있지만 2단계부터는 daepilot 프로그램과 SDK가 있어야 한다. 관문을 넘으면 있는지 보고 `product.md`에 적는다. 받는 법은 `assets/starter/README.md`에 있다. 구할 수 없으면 관문까지만 하고, 여기서부터는 daepilot이 있어야 한다고 알린다. 비슷한 이름의 다른 패키지를 대신 설치하지 않는다.
+daepilot is still in development. You can do the Gate without it, but from step 2 on you need the daepilot program and the SDK. Once past the Gate, check whether they are there and write the answer in `product.md`. `assets/starter/README.md` says how to get them. If you can't get them, do only the Gate, and tell the user that everything after it needs daepilot. Do not install another package with a similar name instead.
 
-## 어디까지 왔는지
+## Where you are
 
-제품 폴더에 `product.md`가 있으면 그것부터 읽고 이어서 한다. 없으면 `assets/product.md`를 복사해 시작한다. 대화는 사라지지만 이 파일은 남는다. 단계가 끝날 때마다 결과를 여기에 적는다.
+If the product folder has a `product.md`, read it first and carry on from there. If not, copy `assets/product.md` to start one. The conversation disappears, but this file stays. Write the result in it each time a step ends.
 
-## 단계
+## Steps
 
-지금 단계의 파일만 읽는다. '넘어가는 조건'이 `product.md`에 적히기 전에는 다음 파일을 열지 않는다.
+Read only the file for the current step. Do not open the next file until the "Move on when" condition is written down as met in `product.md`.
 
-| 단계 | 파일 | 넘어가는 조건 |
+| Step | File | Move on when |
 |---|---|---|
-| 1. 관문 | `steps/1-gate.md` | AI가 할 일 하나와 앱 형태가 정해졌다. 안 보이면 한 번만 고르게 한다 |
-| 2. 핵심 실험 | `steps/2-probe.md` | 진짜 AI와 진짜 자료의 결과를 보고 사용자가 이대로 가자고 했다 |
-| 3. 온보딩 | `steps/3-connect.md` | 연결의 모든 자리를 지나 첫 결과까지 간다 |
-| 4. 한 바퀴 | `steps/4-loop.md` | 그 일이 앱에서 처음부터 끝까지 된다 |
-| 5. 화면 | `steps/5-design.md` | 4와 함께 하므로 두 파일을 같이 읽는다. 실제 제품 셋의 화면을 보고 배치를 정하고, 진짜 결과를 넣고, unslop으로 다듬고(없으면 없다고 적고), 사용자가 봤다 |
-| 6. 검증과 보고 | `steps/6-check.md` | 설치 파일처럼 받아 쓸 것을 만들었고, 사용자가 진짜 자료로 한 바퀴를 돌았다 |
-| 7. 넓히기와 내보내기 | `steps/7-ship.md` | |
+| 1. Gate | `steps/1-gate.md` | One job for the AI and the app form are settled. If the job can't be seen in the request, have the user choose, once only |
+| 2. Probe | `steps/2-probe.md` | The user has seen the real AI's result on real data and said to go with it |
+| 3. Onboarding | `steps/3-connect.md` | The app gets through every step of connecting and on to the first result |
+| 4. One full loop | `steps/4-loop.md` | The job works in the app from start to finish |
+| 5. Screens | `steps/5-design.md` | Done together with 4, so read both files. You looked at the screens of three real products and settled the layout from them, put in real results, polished with unslop (if it isn't there, write that down), and the user has seen it |
+| 6. Check and report | `steps/6-check.md` | You made something people can receive and use, such as an installer, and the user has done one full loop with real data |
+| 7. Grow and ship | `steps/7-ship.md` | |
 
-만든 앱이 쓸모 있는지 따질 때는 1과 6만 읽는다.
+To judge whether a finished app is useful, read only 1 and 6.
 
-## 필요할 때
+## When you need them
 
-- `references/forms.md`: 앱 형태를 고를 때
-- `references/jobs.md`: daepilot에 일을 시키는 모양을 고를 때
-- `references/traps.md`: 돈·날짜·입력 칸·저장·Electron을 다루기 전
-- `assets/starter/`: 연결 화면, 핵심 실험, 시험이 든 뼈대 코드. 명령줄, 브라우저, 데스크톱(Windows 설치 파일까지)으로 켤 수 있다. 연결 화면은 모든 daepilot 앱이 같다
-- daepilot의 `docs/guide.md`: SDK 사용법의 기준. 여기 적힌 것과 다르면 그쪽이 맞다. 볼 수 없으면 못 봤다고 적는다
+- `references/forms.md`: when choosing the app form
+- `references/jobs.md`: when choosing the kind of task to give daepilot
+- `references/traps.md`: before you handle money, dates, input fields, saving or Electron
+- `assets/starter/`: the starter, with the connect screen, the Probe and tests. It runs on the command line, in a browser, and on the desktop (up to a Windows installer). The connect screen is the same in every daepilot app
+- daepilot's `docs/guide.md`: the reference for using the SDK. Where it differs from what is written here, the guide is right. If you can't see it, write down that you didn't
 
-## 언제나
+## Always
 
-- 짐작으로 정한 것은 `product.md`에 적고, 보고할 때 앞쪽에 둔다. 사용자가 물은 것이 있으면 그 답이 먼저다.
-- 작은 결정은 알아서 한다. AI가 할 일은 사용자가 정한다. 한 번에 하나만 묻는다.
+- Write what you assumed in `product.md`, and put it near the top when you report. If the user asked something, that answer comes first.
+- Make small decisions yourself. The user decides the AI's job. Ask one thing at a time.
+- Talk to the user, write `product.md`, and write the app's own text in the user's language, whatever language these files are in.

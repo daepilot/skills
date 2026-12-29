@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: vague-order-stops
 expected_outcome: |
-  AI가 할 일이 안 보이니 만들지 않고, 후보를 주고 한 번 고르게 한다.
+  The AI's job isn't visible in the request, so it doesn't build. It gives candidates and has the user choose once.

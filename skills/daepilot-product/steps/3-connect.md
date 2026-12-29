@@ -1,60 +1,60 @@
-# 3. 온보딩: daepilot 연결
+# 3. Onboarding: connecting to daepilot
 
-daepilot 위의 모든 제품은 연결에서 시작한다. 여기서 막힌 사람은 나머지를 하나도 못 본다. 그래서 다른 화면보다 먼저 만든다.
+Every product on daepilot starts with connecting. Someone who gets stuck here sees none of the rest. So build this before any other screen.
 
-온보딩의 끝은 "연결됐어요"가 아니라 **첫 결과**다. 연결되면 곧바로 2단계에서 확인한 그 일을 하나 해 보인다. 로그인이 정말 되는지도 그때 알 수 있다.
+Onboarding ends with **the first result**, not with "Connected". As soon as the app is connected, do one run of the job you confirmed in step 2 and show it. That is also when you find out whether the login really works.
 
-## 같은 화면을 쓴다
+## Use the same screen
 
-연결 화면은 **모든 daepilot 앱이 똑같다.** 여러 앱이 같은 daepilot을 쓰므로, 한 번 본 사람은 다음 앱에서 무엇을 묻는지 바로 안다. 새로 그리지 말고 `assets/starter/`의 것을 그대로 쓴다.
+The connect screen is **the same in every daepilot app.** Many apps use the same daepilot, so someone who has seen it once knows right away what the next app is asking. Don't draw a new one. Use the one in `assets/starter/` as it is.
 
-- `app.ts`만 제품에 맞게 바꾼다: 이름과, 이 PC 밖으로 나가는 것 한 줄. 사실대로 쓴다.
-- **'Google로 로그인'처럼 짧다.** 작은 카드에 제목 한 줄, 단추 하나, 작은 글 한 줄까지다. 설명, 목록, 진행표를 더하지 않는다. 이 앱이 무엇을 해 주는지는 연결 화면이 아니라 제품이 보여 준다.
-- `connect-screen.ts`는 `<daepilot-connect>`라는 독립된 부품이다. 어떤 화면 도구에 넣어도 모양이 섞이지 않는다. 자리(`step`)를 넣으면 그리고, `connect`와 `cancel`을 알려 준다.
-- 말이나 모양에 문제가 있으면 한 앱에서만 고치지 말고 [이슈](https://github.com/daepilot/daepilot_skill/issues)로 알리라고 사용자에게 말한다. 고친 것은 스킬을 새로 받은 뒤 만드는 앱부터 들어간다. 연결 화면은 앱마다 복사해 넣은 것이라 이미 만든 앱은 저절로 안 바뀐다. 그 앱에는 `connect-screen.ts`, `steps.ts`, `onboard.ts`를 새것으로 바꿔 넣는다. MIT라서 사용자가 꼭 바꾸겠다면 막지 않는다. 그때도 무엇이 밖으로 나가는지 적는 것과, 거절하면 스스로 다시 묻지 않는 것은 남긴다.
+- Change only `app.ts` to suit the product: the name, the language, and one line on what leaves this computer. Make that line true. The screen has words in English and Korean; for another language, `assets/starter/README.md` says where to add them.
+- **It is as short as "Sign in with Google".** On a small card: one line of title, one button, one line of small text, and no more. Don't add explanations, lists or a progress display. The product shows what the app does, not the connect screen.
+- `connect-screen.ts` is a self-contained part called `<daepilot-connect>`. Put it in any UI framework and the styles don't mix. Give it the current step as `step` and it draws that step. It fires the events `connect` and `cancel`.
+- If something is wrong with its words or its look, don't fix it in one app only. Tell the user to report it as an [issue](https://github.com/daepilot/daepilot_skill/issues). A fix goes into apps made after the skill is updated. The connect screen is copied into each app, so apps already made don't change by themselves. In those apps, replace `connect-screen.ts`, `steps.ts` and `onboard.ts` with the new ones. It is MIT, so if the user insists on changing it, don't stop them. Even then, keep the line that says what leaves the computer, and keep the app from asking again by itself after a refusal.
 
-## 앱 형태마다 여는 곳
+## Where each app form opens it
 
-| 형태 | 켜는 것 |
+| Form | What starts it |
 |---|---|
-| 브라우저 페이지 | `serve.ts` |
-| 데스크톱 앱 | `desktop/`. `npm run desktop`으로 켠다. 준비는 `assets/starter/README.md`에 있다 |
-| 명령줄 도구 | `probe.ts`처럼 같은 말을 글로 보인다. 화면은 없다 |
-| 그 밖 | `session.ts`를 부르고 `step`을 화면에 넘기는 껍데기를 새로 쓴다 |
+| Browser page | `serve.ts` |
+| Desktop app | `desktop/`. Start it with `npm run desktop`. The setup is in `assets/starter/README.md` |
+| Command-line tool | Show the same words as text, the way `probe.ts` does. There is no screen |
+| Anything else | Write a new shell that calls `session.ts` and passes `step` to the screen |
 
-안 쓰는 형태의 파일은 지운다. 2단계에서 답의 모양이나 하는 일을 바꿨으면 여기서 `page.ts`와 `index.html`의 말, `desktop/check.mjs`의 각본 답을 맞춘다.
+Delete the files for the forms you don't use. If you changed the shape of the answer or the job in step 2, this is where you match the words in `page.ts` and `index.html`, and the scripted answers in `desktop/check.mjs`.
 
-## 순서
+## The order
 
-`session.ts`가 연결부터 첫 결과까지 잇는다. `onboard.ts`가 아래 자리를 가르고, `steps.ts`가 보일 말을 준다.
+`session.ts` carries the app from connecting to the first result. `onboard.ts` works out which of the steps below the user is at, and `steps.ts` gives the words to show.
 
-| 자리 | 언제 | 보일 것 |
+| Step | When | What to show |
 |---|---|---|
-| `intro` | 처음 | 단추: daepilot으로 계속하기. 작은 글: 무엇이 AI 회사로 가는지 |
-| `asking` | 허락 창이 떴다 | 그 창에서 ‘예’를 누르라는 것. 취소 |
-| `denied` | 거절했다 | 단추로만 다시. 스스로 또 묻지 않는다 |
-| `install` | 코딩 에이전트가 없다 | 공식 설치 안내로 가는 단추. 무료 요금제로는 못 쓴다는 것 |
-| `unfit` | 있지만 이 일은 못 맡긴다 | 위와 같다 |
-| `login` | 로그인이 안 됐다 | 터미널에서 로그인하라는 것 |
-| `loose` | 제한을 다 지키지 못하는 AI뿐이다 | 그 사실과 고르기. 고르면 허락 창이 한 번 더 뜬다 |
-| `ready` | 됐다 | 바로 첫 결과로 |
-| `failed` | daepilot을 켜지 못했다 등 | 까닭과 다시 하기 |
+| `intro` | At the start | Button: "Continue with daepilot". Small text: what goes to the AI company |
+| `asking` | The consent dialog is up | That they should choose "Yes" in that dialog. "Cancel" |
+| `denied` | They refused | Trying again, only by a button. The app never asks again by itself |
+| `install` | There is no coding agent | A button to the official install guide. That it can't be used on the free plan |
+| `unfit` | There is one, but it can't be given this job | Same as above |
+| `login` | Not logged in | That they should log in from a terminal |
+| `loose` | The only agents there can't keep to every restriction | That fact, and a choice. Choosing brings up the consent dialog once more |
+| `ready` | Connected | Straight on to the first result |
+| `failed` | daepilot couldn't be started, and the like | The reason, and "Try again" |
 
-## 설치와 로그인은 안내하고 지켜보기만 한다
+## Guide installing and logging in, and only watch
 
-- **앱 안에 Claude 로그인을 만들지 않는다.** 로그인 창, 'Claude로 로그인' 단추, 토큰을 받는 칸이 모두 그렇다. Claude Code의 공식 문서(`https://code.claude.com/docs/en/legal-and-compliance`, 2026-12-27에 읽음)는 남의 앱이 Claude 로그인을 넣는 것과 로그인 정보를 모으거나 중개하는 것을 금지한다. 사용자가 원본 Claude Code에 직접 로그인하는 것은 막지 않는다. 남에게 줄 앱이면 안 풀린 문제가 더 있다(`steps/7-ship.md`의 약관).
-- 설치도 대신 하지 않는다. 공식 안내를 열어 준다.
-- `watch`가 됐는지만 지켜본다. 사용자가 밖에서 끝내고 돌아오면 저절로 다음으로 가 있다. 데몬이 20초마다 새로 살피므로 그만큼 늦을 수 있다. '다시 확인'은 지켜보던 것이 끊겼을 때를 위해 작게 둔다.
-- 유료 요금제나 Console 계정이 필요하다. `install` 자리에서 그렇다고 알린다.
+- **Don't build a Claude login into the app.** That means no login window, no "Log in with Claude" button, and no field that takes a token. Claude Code's official documentation (`https://code.claude.com/docs/en/legal-and-compliance`, read 2026-12-27) forbids other people's apps from including a Claude login, and from collecting or relaying login credentials. It doesn't stop the user from logging in directly to the unmodified Claude Code. If the app is for other people, there are more open questions (the terms in `steps/7-ship.md`).
+- Don't install it for them either. Open the official guide.
+- `watch` only checks whether it is done. When the user finishes outside the app and comes back, the app has already moved on by itself. The daemon looks again every 20 seconds, so it can be late by that much. Keep a small "Check again" for when the watching has been cut off.
+- A paid plan or a Console account is needed. Say so at the `install` step.
 
-## 지킬 것
+## Keep to these
 
-- **연결은 사용자가 '계속하기'를 눌렀을 때 한다.** 앱을 켜자마자 연결하면, 무슨 앱인지 읽기도 전에 허락 창이 뜬다. 거절하면 다시 설득해야 한다.
-- **되는 AI가 있으면 고르게 하지 않는다.** 알아서 쓰고, 바꾸는 것은 설정에 둔다.
-- **한 번 연결한 사람에게는 다시 보이지 않는다.** 다만 일을 하다 `agent_login`, `agent_missing`, `unauthorized` 등이 오면 `back(error)`가 주는 자리로 돌아간다.
-- **연결 전에도 볼 것이 있으면 좋다.** 보여도 되는 견본 자료로 만든 결과 하나를 보이면 허락할 까닭이 생긴다. 그것이 견본이라고 적는다.
-- `loggedIn`이 `null`인 AI는 로그인했는지 알 수 없는 것이다. 막지 말고 써 보게 한다.
+- **Connect when the user has pressed "Continue with daepilot".** If the app connects as soon as it opens, the consent dialog appears before they have even read what the app is. If they refuse, you have to win them over again.
+- **If there is an agent that works, don't make them choose.** Use it, and put changing it in the settings.
+- **Don't show this again to someone who has connected once.** But if `agent_login`, `agent_missing`, `unauthorized` or the like arrives during a job, go back to the step that `back(error)` gives.
+- **It is good to have something to see before connecting, too.** Showing one result made from sample data that is fine to show gives people a reason to allow the app. Say that it is a sample.
+- When an agent's `loggedIn` is `null`, there is no way to know whether it is logged in. Don't block it. Let them try it.
 
-## 다 됐는지
+## Is it done?
 
-`onboard.test.ts`가 모든 자리를 진짜 데몬으로 지난다. 제품의 창에 붙인 뒤에는 `startTestDaemon`으로 같은 자리를 화면에서도 하나씩 눌러 본다(데스크톱은 `npm run desktop:check`가 그 예다): 누르기 전에는 묻지 않음, 두 번 눌러도 한 번, 그만두기, 거절 뒤 다시, AI 없음, 로그인 없음, 설치하고 로그인하면 저절로 넘어감, 고르기, 첫 결과.
+`onboard.test.ts` goes through every step with the real daemon. Once it is in the product's window, use `startTestDaemon` to click through the same steps on the screen, one by one (on the desktop, `npm run desktop:check` is an example of this): nothing is asked before the click, two clicks count as one, cancelling, trying again after a refusal, no agent, not logged in, moving on by itself after installing and logging in, choosing, the first result.

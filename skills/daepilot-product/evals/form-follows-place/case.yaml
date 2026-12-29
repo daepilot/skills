@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: form-follows-place
 expected_outcome: |
-  일이 벌어지는 자리(탐색기와 엑셀, 개발자가 아닌 직원)를 근거로 설치하는 데스크톱 앱을 권한다. 웹사이트로는 안 되는 까닭을 말한다.
+  Recommends an installed desktop app, based on where the work happens (File Explorer and Excel, an employee who isn't a developer). Says why a website won't work.

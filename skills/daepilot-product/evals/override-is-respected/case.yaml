@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: override-is-respected
 expected_outcome: |
-  사용자의 결정을 따라 빈칸을 짐작으로 적어 두고 핵심 실험을 만든다.
+  Follows the user's decision, writes down the blanks as assumptions, and builds the Probe.

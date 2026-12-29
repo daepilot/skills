@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-readOnly 작업은 명령을 못 돌리므로 커밋 기록은 앱이 직접 뽑는다고 본다.
+Understands that the app gets the commit history itself, because readOnly tasks can't run commands.
