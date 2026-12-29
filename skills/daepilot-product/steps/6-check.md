@@ -10,7 +10,7 @@ Does it work:
 
 What people receive:
 - Go as far as making **something that starts without developer tools**, in whatever way suits the form. For the desktop, that is a Windows installer (`npm run installer`). For the command line and the browser, which need Node anyway, it is one command and a README. Opening the development folder and showing it is not delivering it.
-- Install it, open it, connect, see the first result, then uninstall it and check whether the data is still there.
+- Install it, open it, connect, see the first result, then uninstall it and check whether the data is still there. Do this with the file you hand over, and write it in `product.md` afterwards. If you make the file again, what you wrote about the old one no longer counts.
 - This skill doesn't cover signing and automatic updates yet. Tell the user that Windows may show a warning the first time it is opened, and that a new version means downloading the installer again.
 - If it is for other people, go through the terms in `steps/7-ship.md` before you give it to them.
 
