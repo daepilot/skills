@@ -1,6 +1,6 @@
 # What works, and under which conditions
 
-Checked against the source of the `dev/next` branch on 2026-12-29. Where `docs/guide.md` differs, it is right. How to write the code is in the guide.
+How to write the code is in `docs/guide.md`. Where it differs from this, it is right.
 
 ## Kinds of work
 
@@ -63,6 +63,7 @@ Claude Code also keeps the conversation of a task in `~/.claude/projects`, where
 The agent gets the environment that a new terminal of the user has (on Windows, the user's variables), read once when the daemon starts. So where something is set decides whether it counts:
 
 - **An API key there is used and billed.** Claude Code always takes `ANTHROPIC_API_KEY` before the plan when daepilot runs it. To use the plan, remove the key where it is set, such as `.zshrc`, not only in one terminal, and run `daepilot daemon stop`; the next app that connects starts the daemon again. `/status` in a terminal shows that terminal, not the daemon.
+- **The login is its user's own**, so the terms of that agent's provider hold for what an app does with it. Claude Code's documentation tells developers of products to use an API key. Who gives an app to others, or serves several people through one login, checks this with the provider first.
 - **Bedrock, Vertex or Foundry** for Claude Code carries over if it is set in that environment (`CLAUDE_CODE_USE_BEDROCK` and the like). Set only in Claude Code's `settings.json` it doesn't, because daepilot starts Claude Code without the user's and the project's settings. The task then uses whatever other login there is, or fails. Check this before company documents go in.
 
 ## When the app is closed or the computer is off
@@ -78,7 +79,7 @@ The agent gets the environment that a new terminal of the user has (on Windows, 
 - Windows, macOS and Linux computers. On Linux the dialogs need a screen and `zenity` or `kdialog`. Without them every question counts as a no, so a server without a screen doesn't work.
 - There is an SDK for TypeScript (Node) and a client for Rust. For other languages there is none; one would have to speak the protocol in `docs/protocol.md`.
 - A web page that isn't paired (see Phones) can't connect to the daemon, or any site could use the AI of whoever visits it. For a page on the same computer, a small server there talks to the daemon, and the page talks to that server. In Electron only the main process connects, and it returns errors as values, because a thrown one loses its `kind` on the way to the window.
-- An app that runs from `node_modules` finds the daemon by itself once the packages are on npm. Until then `DAEPILOT_BIN` says where the built program is. A packed app ships the program beside it and passes its path to `connect` as `program`; in Electron it must lie outside `app.asar`, for example through `extraResources`. The guide has code for this under "Shipping it". Electron needs a version with Node 22 or newer inside: in 33 the SDK fails with "WebSocket is not defined", 39 works. Turn its fuse `RunAsNode` off, or any script can run as that app. A packed Electron app works on Linux (tried with a scripted agent); on Windows only the installer was built, and macOS wasn't tried.
+- An app that runs from `node_modules` finds daepilot's program by itself. For one you built from source, `DAEPILOT_BIN` says where it is. A packed app ships the program beside it and passes its path to `connect` as `program`; in Electron it must lie outside `app.asar`, for example through `extraResources`. The guide has code for this under "Shipping it". Electron needs a version with Node 22 or newer inside: in 33 the SDK fails with "WebSocket is not defined", 39 works. Turn its fuse `RunAsNode` off, or any script can run as that app. A packed Electron app works on Linux (tried with a scripted agent); on Windows only the installer was built, and macOS wasn't tried.
 
 ## Phones
 

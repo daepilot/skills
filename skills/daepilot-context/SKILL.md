@@ -1,6 +1,6 @@
 ---
 name: daepilot-context
-description: Explains what daepilot is, what it can and can't do, and what people mean when they mention it. It is a new program, and guessing from the name goes wrong. Use it before answering whenever a conversation, code or document mentions daepilot or "@daepilot/sdk" and the answer depends on knowing it - questions such as "what is daepilot", "couldn't we just do this with daepilot?" or "does it work with Codex?", comparisons with AI APIs, and passing mentions during other work, in any language. Planning or building an app on daepilot belongs to daepilot-product, its screens to daepilot-design.
+description: Explains what daepilot is, what it can and can't do, and what people mean when they mention it. Guessing from the name goes wrong. Use it before answering whenever a conversation, code or document mentions daepilot or "@daepilot/sdk" and the answer depends on knowing it - questions such as "what is daepilot", "couldn't we just do this with daepilot?" or "does it work with Codex?", comparisons with AI APIs, and passing mentions during other work, in any language. Planning or building an app on daepilot belongs to daepilot-product, its screens to daepilot-design.
 ---
 
 # What daepilot is
@@ -14,7 +14,7 @@ description: Explains what daepilot is, what it can and can't do, and what peopl
 - The **daemon** runs in the background, one per user account, shared by all of that user's apps. It asks the user for consent, queues the work and runs the agent.
 - The **coding agent** does the answering, on the user's own account and usage limit.
 
-So every computer that uses the app has **two programs besides it: the coding agent, installed and logged in by its user, and daepilot**, which the app brings along. The model itself isn't there: the prompt and whatever files the agent reads go to its model provider.
+So every computer that uses the app has **two programs besides it: the coding agent, installed and logged in by its user, and daepilot**. The app brings daepilot along, one program for each operating system and processor, and `connect` installs it, so that people have only the agent to set up. The model itself isn't there: the prompt and whatever files the agent reads go to its model provider.
 
 Think of a printer. An app doesn't contain one; it hands the page to the one connected to the computer. Pages from all apps wait in one queue, the ink belongs to the owner, without a printer nothing comes out, and models differ in what they can do.
 
@@ -56,11 +56,8 @@ Answer what was asked in the first sentence, then add only the one or two condit
 | "As a phone app" | Not on the phone alone. It pairs with an app on a computer that is on, and uses the agent there |
 | "Does it work with Codex?" | Text in, answer out: yes (if the user has a global AGENTS.md for Codex, on the same terms as folder work). Work in a folder: yes, if the app picks Codex by name with `loose: true` and the user agrees once more in a dialog. A folder task that is *enforced* to be read-only: no |
 | "I only use it inside Claude Code" | Then there is no app, and no need for daepilot. A skill or a command does it |
-| "`npm install daepilot`" | Not on npm yet, and the package will be `@daepilot/sdk`. See below |
+| "`npm install daepilot`" | The package is called `@daepilot/sdk` |
 
-## Status (checked 2026-12-29)
+## Where the rest is
 
-- In development; names and behavior can change. Clone the `dev/next` branch of the [repository](https://github.com/daepilot/daepilot) and build it with Rust and Node 22.18 or newer; "From an empty folder" in the guide has the commands. `main` lacks the guide and some of what is described here. Don't install a similarly named package instead.
-- **Only the developer builds it.** An app brings the daemon's program along and `connect` installs it, so the people who use the app need just a coding agent that is logged in. It takes one build for each operating system and processor.
-- It has no license yet. Whether apps built on it may be given to others is open too: Claude Code's documentation tells developers of products to use an API key and forbids sending requests through a subscription on users' behalf. daepilot runs the unmodified Claude Code on the user's own login, and which side that falls on isn't confirmed. Before an app goes to other people, its developer should ask Anthropic, and read the terms of the other agents.
-- The source of truth is [docs/guide.md](https://github.com/daepilot/daepilot/blob/dev/next/docs/guide.md). Where it differs from this, it is right. If you couldn't open it, say so; if the answer is nowhere, say you don't know.
+How to set it up and write the code is in [docs/guide.md](https://github.com/daepilot/daepilot/blob/dev/next/docs/guide.md). Where the guide differs from this, it is right. If you couldn't open it, say so; if the answer is nowhere, say you don't know.

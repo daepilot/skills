@@ -1,6 +1,6 @@
 # Words
 
-What words in a conversation or in code mean in daepilot. Checked 2026-12-29.
+What words in a conversation or in code mean in daepilot.
 
 | Word | Meaning |
 |---|---|
