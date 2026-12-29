@@ -1,6 +1,6 @@
 # Spec
 
-px means CSS px. All spacing is a multiple of 4 (line height is not included).
+px means CSS px. All spacing between things is a multiple of 4 (line height is not included). Inside a small part, such as a badge or a segmented control, 1 and 2 are fine.
 
 ## Text
 
@@ -32,6 +32,7 @@ Pick the size, and the weight and line height come with it. Use the whole token,
 Pretendard, and only that. Copy the whole `assets/fonts` folder next to `tokens.css` (2MB, works without the internet). Without it, Windows falls back to Segoe UI, and to Malgun Gothic for Korean. Neither has a 500, so buttons and body text end up the same weight.
 
 - The license is OFL-1.1. You can ship the font in an app you sell, but include `LICENSE.txt` with it. Removing characters to shrink the file makes it a modified font, which can't use the name Pretendard, so use the file as it is.
+- It has Latin, Cyrillic, Greek, Korean and Japanese kana. For other scripts (Chinese characters, Arabic, Devanagari, Thai) the computer's own font is used.
 - If the user asked for a single file, the font can't go in. Tell them the screen will use the fonts on the computer it is viewed on.
 - Don't bundle Apple's SF fonts as files or serve them as web fonts.
 
@@ -63,7 +64,7 @@ Inner spacing is always smaller than outer spacing. That is what makes groups vi
 
 ## Corners, shadow, motion
 
-- 8 for buttons and inputs, 12 for cards, 16 for dialogs. When they nest, the inner radius is the outer one minus the gap between them (at least 4).
+- 8 for buttons and inputs, 12 for cards, 16 for dialogs, 6 for badges. When they nest, the inner radius is the outer one minus the gap between them (at least 4).
 - Shadows only on things that float (dialogs, menus). Cards have none.
 - Motion is 150ms, and only for color, opacity, and position. Motion that repeats by itself is only for when the person is really waiting.
 - Don't imitate blurred glass (Liquid Glass). The system draws it on Apple devices. Copied in CSS, it looks fake and runs slowly.

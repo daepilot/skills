@@ -55,7 +55,7 @@ The background `#f5f5f7`. Several places list it as the background color of appl
 - Body text at 15px. Apple uses 17 on iOS and 13 on macOS. 15 was set between them with Korean text on Windows in mind.
 - What the weights mean (700 headings, 500 things you press, 400 the rest). Four combinations were drawn on the same screen, and this one was picked. Group headings are 700 instead of Apple's 600 to keep the weights to three.
 - Button 36, row 48, spacing steps, corner radius, shadow, motion time, screen widths.
-- The chroma limit of 0.015 (OKLCH). Measured, Apple's grays are below 0.008, the most saturated zinc is 0.014, and iPhone blue is 0.2.
+- The chroma limit of 0.015 (OKLCH). Measured, Apple's grays are below 0.008, the most saturated zinc is 0.0146, and iPhone blue is 0.2.
 
 ## Not used
 

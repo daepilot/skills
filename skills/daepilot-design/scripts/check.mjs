@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const KINDS = new Set([".css", ".scss", ".less", ".html", ".htm", ".svg", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte"]);
 const SKIP = new Set(["node_modules", "dist", "build", "out", "release", "coverage", ".git", ".next"]);
-/** Above this it is a color, not a gray. Apple's grays are below 0.008, zinc is below 0.014, iPhone blue is 0.2 */
+/** Above this it is a color, not a gray. Apple's grays are below 0.008, zinc is below 0.0147, iPhone blue is 0.2 */
 export const MAX_CHROMA = 0.015;
 /** The only color that needs no choosing. Only on the line that defines --warn */
 const WARN = new Set(["#e9152d", "#ff6165"]);

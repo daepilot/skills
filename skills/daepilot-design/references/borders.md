@@ -10,7 +10,7 @@ Read this when you draw a screen and when you clean up the lines on an existing 
 4. **The lines that remain are 8% opaque.** 1px, `rgba(255,255,255,0.08)`. They are guides, not walls.
 5. **Indent row dividers by 56px.** A divider starts not at the left edge of the row but past the icon, where the text starts, and runs to the right edge.
 6. **Tables get horizontal lines only.** Remove the vertical lines and the outline, and keep just one horizontal line under the header. The aligned columns show the structure.
-7. **Borders are only for state.** Use them only for focus and selection. Badges and labels use a filled background.
+7. **Borders are only for state.** Use them only for focus, and for selection where a background fill (what the parts use) can't show it. Badges and labels use a filled background.
    - Exception: inputs (search, text fields) keep their border. In dark mode use zinc-500 (`#71717a`) or a color with more contrast, and in light mode `#767676` or a color with more contrast, so that it passes 3:1 against the background.
    - If the background fill alone sets an input apart, its border can be faint. 3:1 applies when the border is the only cue for recognizing it.
 
