@@ -59,5 +59,6 @@ Answer what was asked, briefly, and add only the one or two conditions that touc
 ## Status (checked 2026-12-29)
 
 - In development; names and behavior can change. Clone the `dev/next` branch of the [repository](https://github.com/daepilot/daepilot) and build it with Rust and Node 22.18 or newer; "From an empty folder" in the guide has the commands. `main` lacks the guide and some of what is described here. Don't install a similarly named package instead.
+- **Only the developer builds it.** An app brings the daemon's program along and `connect` installs it, so the people who use the app need just a coding agent that is logged in. It takes one build for each operating system and processor.
 - It has no license yet, and whether apps built on it may be given to others is an open question with the agents' terms (`steps/7-ship.md` in `daepilot-product`).
 - The source of truth is [docs/guide.md](https://github.com/daepilot/daepilot/blob/dev/next/docs/guide.md). Where it differs from this, it is right. If you couldn't open it, say so; if the answer is nowhere, say you don't know.
