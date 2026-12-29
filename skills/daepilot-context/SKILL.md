@@ -44,7 +44,7 @@ Every one of these has conditions, and they differ by agent. Before you say whet
 
 ## When someone says
 
-Answer what was asked, briefly, and add only the one or two conditions that touch their plan. Don't recite this file.
+Answer what was asked in the first sentence, then add only the one or two conditions that touch their plan. People ask about daepilot in the middle of something else, so keep it to about 100 words, without headings, unless they ask for code, a comparison or details; what you leave out they can ask for. Say a condition once in a conversation, not in every reply. If you show code, say what it leaves out. Explain a word such as grant or loose when you first use it. Don't recite this file. If it matters where something is from, say it is from the daepilot skill, not from "my notes".
 
 | They say | What it means, what to answer |
 |---|---|
