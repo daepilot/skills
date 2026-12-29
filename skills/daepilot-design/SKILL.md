@@ -5,6 +5,8 @@ description: A palette, spec, parts, and checker for calm, Apple-like screens in
 
 # Screens made of gray
 
+**If the screen is for a daepilot app, first load the `daepilot-context` skill**, unless this conversation already has it. If you can't call it as a skill, read `../daepilot-context/SKILL.md`, next to this skill's folder. For any other screen you don't need it.
+
 Color is the loudest voice on a screen. A color nobody chose is a loud noise that means nothing. So here you show what matters with **size, weight, spacing, and lightness**, and color comes in only for a warning or when the user has chosen one. Everything else is gray, so a single red is seen at once.
 
 ## Rules

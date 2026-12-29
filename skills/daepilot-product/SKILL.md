@@ -5,7 +5,9 @@ description: Plan, build and check products that run on daepilot, the daemon and
 
 # Building a product on daepilot
 
-daepilot takes the place **where an app would call an AI API**. The app needs no API key. It runs on the coding agent already on the computer. This skill is for someone making such an app **from scratch**. If they already have an app that uses an AI API, leave that app as it is and make a new app that does the same job.
+**First load the `daepilot-context` skill**, unless this conversation already has it. It says what daepilot is, what it can do and what it can't, and everything here builds on that. If you can't call it as a skill, read `../daepilot-context/SKILL.md`, next to this skill's folder.
+
+daepilot takes the place **where an app would call an AI API**. This skill is for someone making such an app **from scratch**. If they already have an app that uses an AI API, leave that app as it is and make a new app that does the same job.
 
 Writing code is cheap. Going a long way in the wrong direction is expensive. If you pile up screens and features before seeing what the AI produces, you get an app that passes every test and is no use to anyone. So settle on one job for the AI, look at a real result first, and then widen.
 
