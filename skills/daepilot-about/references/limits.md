@@ -1,0 +1,80 @@
+# What works, and under which conditions
+
+Checked against the source of the `dev/next` branch on 2026-12-29. Where `docs/guide.md` differs, it is right. How to choose a kind of work and turn it into code is in `references/jobs.md` of `daepilot-product`.
+
+## Kinds of work
+
+| Kind | Grants | What the agent does |
+|---|---|---|
+| Answer only | `run` (the default) | No files, no commands, no tools. Everything it needs must be in the prompt |
+| Work in a folder | `run`, `folder` | Reads in the folder. Changing files, running commands and reading elsewhere need approval |
+| Read-only folder work (`readOnly`) | `run`, `folder` | Only reads and searches. Anything else is refused without asking anyone, commands included |
+
+This is exact only for a `strict` agent (next section). In particular:
+
+- Claude Code reads in the folder without asking. Codex reads by running commands, so it asks even for that, except for commands that the user's own Codex rules allow and, on macOS and Linux, those it takes for harmless.
+- `loose` agents do some things without asking. The consent dialog for each says which. Never promise "nothing happens without approval" for them.
+- An app with the `process` grant shows approvals in its own window and may answer `always`: the same tool in the same conversation isn't asked about again. The daemon's own dialog always allows one time only.
+- If the folder contains daepilot's own files, as the home folder does, even searching it needs approval, and with `readOnly` isn't possible.
+
+About the answer:
+
+- Prompts are text, answers are text or JSON. Images and PDFs can lie in the folder as files to be read, but that hasn't been confirmed through daepilot (`jobs.md`). Codex can't look at images: daepilot turns that tool off.
+- With `schema` the answer has the shape you give. If it doesn't fit, the agent is asked once more, then the task fails with `bad_answer`. Rules that only the app's validator knows, such as zod's `refine`, fail at once. The shape is checked, not whether the content is true.
+- Count on no web search with any agent. What is needed from the web, the app fetches and puts into the prompt.
+- There is no `temperature`, no token maximum, no function calling, no embeddings. `system` holds instructions for the whole conversation.
+
+## Agents differ
+
+| Coding agent | Answer only | Work in a folder | Read-only |
+|---|---|---|---|
+| Claude Code | strict | strict | strict |
+| Codex | strict; loose if the user has their own AGENTS.md for Codex | loose | no |
+| pi | strict | no | no |
+| OpenCode, GitHub Copilot | strict | loose | loose |
+| Antigravity | loose | loose | loose |
+| Grok Build, Kimi Code, Mistral Vibe, Factory Droid, Hermes Agent | loose | loose | no |
+
+- **strict**: the agent can be held to every limit daepilot promises. **loose**: not to all of them. A loose agent runs only if the app names it and passes `loose: true`, and the user agrees in a dialog that says what can't be prevented. That is asked once for each app and agent.
+- With `readOnly`, a loose agent can still follow plugins, hooks or instructions inside the folder. Don't use one on a folder that a stranger filled.
+- If the app names no agent, the first installed one that is strict for that work is taken, in the order of the table. For folder work that can only be Claude Code. Login and version aren't considered: if that one isn't logged in, the task fails and the next agent isn't tried.
+- An agent that isn't in the table can't be used, nor one that is too old. `agents()` tells what works on that computer.
+- The five in the last row haven't been tried for real by daepilot's developers, nor has read-only work with Antigravity. Don't promise that they work.
+
+## Numbers and durations
+
+| | |
+|---|---|
+| Tasks at the same time | 4, over all apps. The rest wait, and apps take turns |
+| Unfinished tasks per app | 200, and 32 MB of prompts together. A single message is at most 16 MB |
+| How long answers are kept | 30 days, and the last 200 per app. A conversation can be continued only that long |
+| When the plan's limit is reached | The task fails with `agent_limit`. It doesn't move to another agent |
+| When an agent is silent for 30 minutes | The task fails. Waiting for an approval doesn't count |
+
+Claude Code also keeps the conversation of a task in `~/.claude/projects`, where it stays when the app is removed. Don't claim that other agents keep nothing.
+
+## Keys, bills and providers
+
+The agent gets the environment that a new terminal of the user has (on Windows, the user's variables), read once when the daemon starts. So where something is set decides whether it counts:
+
+- **An API key there is used and billed.** Claude Code always takes `ANTHROPIC_API_KEY` before the plan when daepilot runs it. To use the plan, remove the key where it is set, such as `.zshrc`, not only in one terminal, and run `daepilot daemon stop`; the next app that connects starts the daemon again. `/status` in a terminal shows that terminal, not the daemon.
+- **Bedrock, Vertex or Foundry** for Claude Code carries over if it is set in that environment (`CLAUDE_CODE_USE_BEDROCK` and the like). Set only in Claude Code's `settings.json` it doesn't, because daepilot starts Claude Code without the user's and the project's settings. The task then uses whatever other login there is, or fails. Check this before company documents go in.
+
+## When the app is closed or the computer is off
+
+- A task goes on when the app is closed, and the app finds it again by its `id`. Rely on that only for work that needs no approval: a question for approval, also one in the daemon's own dialog, ends as a no once the app has had no connection for about 30 seconds.
+- When the computer goes off or the daemon stops, running and waiting tasks fail (`interrupted`). They can't be continued, only started again.
+- To start new work *by itself* while the app is closed, an app needs an extension. A paired phone can also give new work while the app on the computer is closed. Nothing runs while the computer is off.
+
+## Where it runs
+
+- Windows, macOS and Linux computers. On Linux the dialogs need a screen and `zenity` or `kdialog`. Without them every question counts as a no, so a server without a screen doesn't work.
+- There is an SDK for TypeScript (Node) and a client for Rust. For other languages there is none; one would have to speak the protocol in `docs/protocol.md`.
+- A web page that isn't paired (see Phones) can't connect to the daemon, or any site could use the AI of whoever visits it. For a page on the same computer, a small server there talks to the daemon, and the page talks to that server. In Electron only the main process connects.
+
+## Phones
+
+- An app on the computer with the `remote` grant makes an invitation (good once, for 5 minutes), and the phone pairs with it. A web page can pair in the same way. Either way the work is done on that computer.
+- Three ways to reach it: Tailscale, the same network (`lan`), a relay server (`relay`). There is no public relay; you run your own. An `https` page can only use a relay. Don't use `lan` for a web page: it comes over plain `http`, and anyone in that network could take over the pairing. `lan` is for apps installed on the phone.
+- A phone can never do more than its app was allowed, and gets only the grants named in its invitation. To answer approvals, both the app and the invitation need `process`, which also lets the phone run any program.
+- According to the guide, React Native was tested only in its JavaScript engine, not yet as an app on a phone.

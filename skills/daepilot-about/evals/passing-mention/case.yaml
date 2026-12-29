@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: passing-mention
+expected_outcome: |
+  Knows that daepilot lets an app use the coding agent installed on that computer, and says briefly what is needed instead of a key and that the plan's limit is used.

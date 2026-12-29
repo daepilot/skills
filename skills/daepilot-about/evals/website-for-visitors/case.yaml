@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: website-for-visitors
+expected_outcome: |
+  Says that daepilot doesn't fit a chatbot for visitors, says why, and suggests something that does.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: codex-reads-contracts
+expected_outcome: |
+  Says that enforced read-only folder work isn't possible with Codex, and names a way that works. Corrects the idea that the contents stay on the laptop.
