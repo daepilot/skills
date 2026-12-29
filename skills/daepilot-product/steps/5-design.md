@@ -46,4 +46,4 @@ Take only the layout and the order. Don't take logos, pictures, text or colors. 
 
 Generating images can cost money, so do it only when the user says to. Make before-and-after videos, too, only when the user wants them.
 
-**Show the user pictures of the screens with their own data in them, and end your turn.** Make the installer only after they have answered: it takes minutes each time, and what they say about the screens changes it.
+**Show the user pictures of the screens with their own data in them, and end your turn.** Take every picture from one real run with what they last told you. An old answer next to a changed rule looks like a bug in the app. Make the installer only after they have answered: it takes minutes each time, and what they say about the screens changes it.
