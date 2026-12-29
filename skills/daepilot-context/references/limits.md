@@ -52,7 +52,7 @@ About the answer:
 | Tasks at the same time | 4, over all apps. The rest wait, and apps take turns |
 | Unfinished tasks per app | 200, and 32 MB of prompts together. A single message is at most 16 MB |
 | How long answers are kept | 30 days, and the last 200 per app. A conversation can be continued only that long |
-| When the plan's limit is reached | The task fails with `agent_limit`. It doesn't move to another agent |
+| When the plan's limit is reached | The task fails with `agent_limit`. It doesn't move to another agent. The error's message may say when it opens again: show it, and don't promise a time |
 | When an agent is silent for 30 minutes | The task fails. Waiting for an approval doesn't count |
 | Time added to each call | Not measured, and the guide has no figure. Each task starts the agent's program anew, as `claude -p` does |
 
