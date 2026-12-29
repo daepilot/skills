@@ -36,8 +36,8 @@ function fromHsl(h, s, l) {
 export function* colors(line) {
   for (const [text, hex] of line.matchAll(/(?<![\w&/.-]|url\(["']?|href=["']|(?:\$|querySelector|querySelectorAll|closest|matches)\(["'`])#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w(-]|\s*[{>+~]|[.:[]|\s+[.#\w-]+\s*\{)/gi)) {
     const full = hex.length < 6 ? [...hex].map((c) => c + c).join("") : hex;
-    // Numbers like #123: three or four digits with no letters count as a color only where a value goes
-    if (/^\d{3,4}$/.test(hex) && !new RegExp(`[:"'(,\\s]\\s*${text}\\s*[;"'),}]`).test(line)) continue;
+    // Numbers like #123: three or four digits with no letters count as a color only where a value goes, not in "(#123)" or "see #123,"
+    if (/^\d{3,4}$/.test(hex) && !new RegExp(`(?:[:"',]|\\w\\()\\s*${text}\\s*[;"'),}]|\\s${text}\\s*[;"'}]`).test(line)) continue;
     yield [text, chroma(...[0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255))];
   }
   for (const [text, kind, inside] of line.matchAll(/\b(rgba?|hsla?|oklch|lch|oklab|lab)\(([^()]*)\)/gi)) {
@@ -58,6 +58,7 @@ export function check(text, allow = []) {
   const ok = new Set(allow.map((a) => a.trim().toLowerCase()));
   text.split("\n").forEach((line, i) => {
     if (line.includes("design-ok:")) return;
+    line = line.replace(/\/\*.*?\*\/|<!--.*?-->|(?<=^|\s)\/\/ .*$/g, ""); // a comment draws nothing
     const add = (what, why) => found.push([i + 1, what, why]);
     for (const [c, much] of colors(line)) {
       if (much <= MAX_CHROMA || ok.has(c.toLowerCase())) continue;

@@ -7,11 +7,11 @@ const what = (text, allow) => check(text, allow).map(([, w]) => w);
 const tokens = readFileSync(new URL("../assets/tokens.css", import.meta.url), "utf8");
 
 test("catches colors", () => {
-  for (const bad of ["color: #0a84ff;", "fill: #f00", "background: rgb(255 59 48)", "background: rgba(0,122,255,.1)", "color: hsl(210 100% 50%)", "color: oklch(0.6 0.2 250)", "border: 1px solid tomato;", '<b style="color:red">', "className=\"bg-blue-500\"", "{ color: 'green' }", "#fdf6e3;", "Done ✅", "a { color: #add }", "a{color:#fdd}", "#1e293b;"])
+  for (const bad of ["color: #0a84ff;", "fill: #f00", "background: rgb(255 59 48)", "background: rgba(0,122,255,.1)", "color: hsl(210 100% 50%)", "color: oklch(0.6 0.2 250)", "border: 1px solid tomato;", '<b style="color:red">', "className=\"bg-blue-500\"", "{ color: 'green' }", "#fdf6e3;", "Done ✅", "a { color: #add }", "color: #900;", "border: 1px solid #900;", "fill=\"#900\"", "box-shadow: inset 0 1px #900; // a line", "a{color:#fdd}", "#1e293b;"])
     assert.equal(what(bad).length, 1, bad);
 });
 test("leaves grays alone", () => {
-  for (const ok of ["color: #1c1c1e;", "#f5f5f7", "#71717a", "rgb(0 0 0 / 0.08)", "background: rgba(255,255,255,.08)", "hsl(0 0% 50%)", "white", "bg-zinc-900", "Fix: issue #123 again", "&#8217;", "https://a.b/#fade", "const hundred = 'red wine'", "url(#facade)", '<a href="#decade">', "this.#add(x)", '$("#add")', "document.querySelector('#decade')", "#add { gap: 4px }", "#add:hover { gap: 4px }", "#face .btn { gap: 4px }", "#add(x) {"])
+  for (const ok of ["color: #1c1c1e;", "#f5f5f7", "#71717a", "rgb(0 0 0 / 0.08)", "background: rgba(255,255,255,.08)", "hsl(0 0% 50%)", "white", "bg-zinc-900", "Fix: issue #123 again", "Fixed a bug (#123)", "see #123, then", "/* outline: gold standard */", "x(); // was color: #0a84ff;", "&#8217;", "https://a.b/#fade", "const hundred = 'red wine'", "url(#facade)", '<a href="#decade">', "this.#add(x)", '$("#add")', "document.querySelector('#decade')", "#add { gap: 4px }", "#add:hover { gap: 4px }", "#face .btn { gap: 4px }", "#add(x) {"])
     assert.deepEqual(what(ok), [], ok);
 });
 test("leaves chosen colors and lines with a reason alone", () => {
