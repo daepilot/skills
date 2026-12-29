@@ -16,6 +16,7 @@ This is exact only for a `strict` agent (next section). In particular:
 - `loose` agents do some things without asking. The consent dialog for each says which. Never promise "nothing happens without approval" for them.
 - An app with the `process` grant shows approvals in its own window and may answer `always`: the same tool in the same conversation isn't asked about again. The daemon's own dialog always allows one time only.
 - If the folder contains daepilot's own files, as the home folder does, searching it and reading those files need approval, and with `readOnly` are refused. Any other file there is still read without asking if the agent knows its name, `~/.ssh/id_rsa` for one, with `readOnly` too.
+- Claude Code's limit to the folder also holds for links that lead out of it. But it is a check on each use of a tool, not a sandbox of the operating system: an approved command can reach whatever the user can.
 
 About the answer:
 
