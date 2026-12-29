@@ -8,6 +8,7 @@ What words in a conversation or in code mean in daepilot. Checked 2026-12-29.
 | coding agent, agent | A command-line program such as Claude Code or Codex. Not daepilot itself |
 | `connect` | An app joins the daemon. The first time, the consent dialog appears |
 | task, `run` | One prompt handed over. It lives apart from the app's connection and is found again by its `id`. `queued` means it waits for its turn |
+| `task.cancel()` | Ends the task itself, as does aborting the `signal` given to `run`. Closing the app or the connection doesn't |
 | `continue` | Goes on with the conversation of an earlier task, by its `id`. That task must have succeeded (`done`), and agent and folder stay the same. Without it a task knows nothing of the others |
 | `system` | Instructions for the whole conversation, such as tone or house rules. What the user's own CLAUDE.md would say goes here |
 | `schema` | Asks for the answer as data of a given shape |
