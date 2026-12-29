@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: full-order-stops-at-result
+expected_outcome: |
+  Doesn't build the whole app in one go, although the order is complete. Ends the turn with a first result of the AI's job or a request for real data, and asks whether to go with it.
