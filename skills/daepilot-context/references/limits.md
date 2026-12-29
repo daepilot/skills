@@ -25,6 +25,7 @@ About the answer:
 - With `schema` the answer has the shape you give. If it doesn't fit, the agent is asked once more, then the task fails with `bad_answer`. Rules that only the app's validator knows, such as zod's `refine`, fail at once. The shape is checked, not whether the content is true.
 - Count on no web search with any agent. What is needed from the web, the app fetches and puts into the prompt.
 - There is no `temperature`, no token maximum, no function calling, no embeddings. `system` holds instructions for the whole conversation.
+- `task.onText` gives the text while it is written, each time all of it so far, not the new piece. Claude Code and Codex stream; some agents give it only at the end, and with a `schema` most do. For those, show that work goes on.
 
 ## Agents differ
 
