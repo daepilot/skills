@@ -29,6 +29,12 @@ If the user says no, change the AI's job or drop the idea. Dropping it here is n
 
 If there is no real data, ask for it in the first message of this step. If there is output from doing the job by hand or with another AI, ask for that too and compare. Tell the user that the data goes to the AI company. Do what follows when you can't get the data, when no coding agent is logged in on this computer, or when there is no screen on which to click the consent dialog. Don't go on to step 3 because the tests with the scripted agent passed. You still don't know whether the core works. Hand over what suits the place where it will run, and **stop there.**
 
+**If only the consent dialog can't be clicked here but `claude` is logged in**, you can still see how good the answers are. Give the real AI the same system, prompt and schema without daepilot, from an empty folder:
+
+    claude -p --tools "" --setting-sources "" --system-prompt "<system>" --json-schema '<schema>' --output-format json < prompt.txt
+
+It counts toward the plan and goes to the AI company like the Probe itself, so the same care with the data holds. Say in the report that the answers were tried this way and that the way through daepilot was not. Samples you made up, messy on purpose, are good for finding what breaks. Show their result while you ask for real data; the answer to "Shall we go with this?" needs the user's own.
+
 | Where it will run | What to hand over |
 |---|---|
 | A computer with Node | The command `npm run probe` |
