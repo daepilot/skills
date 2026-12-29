@@ -24,7 +24,7 @@ The daemon shows these, not the app, and the app can't press a button for the us
 
 | Dialog | When |
 |---|---|
-| Consent | Once, when an app first connects. Again if it wants more, or if its program moved |
+| Consent | Once, when an app first connects. Again if it wants more, or if its program is another file. It shows the name the app gives itself and, below that, the path of its program as the operating system reports it, but no signature |
 | Loose agent | The first time an app uses an agent that can't be held to every limit. Once per app and agent |
 | Approval | When an agent working in a folder wants to change a file, run a command or read outside the folder. Only Claude Code always asks; loose agents do some of this without asking. With `readOnly` it is refused, not asked |
 | Others | Installing an extension, turning on access from phones |
