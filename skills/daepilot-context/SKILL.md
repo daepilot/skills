@@ -30,7 +30,7 @@ console.log(await task.result());
 | It's a hosted API or proxy with a URL and a key | No account, no key. The daemon runs on the user's computer |
 | It's a Claude Code plugin or an MCP server | The other way round: an app calls Claude Code through daepilot. The `daepilot` plugin is only a set of skills |
 | It's free | It uses the owner's plan and its limit. If their agent runs on an API key, that key is billed |
-| Everything stays on the computer | The prompt and whatever files the agent reads go to its model provider |
+| Everything stays on the computer | daepilot and the agent's program (such as Claude Code) are installed there, but the model isn't: the prompt and whatever files the agent reads go to its model provider |
 | It's my usual Claude Code | Claude Code gets such a task without any CLAUDE.md, skills, hooks or MCP servers, neither the user's nor the project's, and without web search. House rules go into `system`. Some other agents do bring the user's own instructions |
 | It's a sandbox for untrusted apps | It limits what an app can do *through daepilot*, to what was allowed. It doesn't contain the app itself |
 
