@@ -24,7 +24,7 @@ Pick the size, and the weight and line height come with it. Use the whole token,
 - There is no smaller text. The sizes are 28, 22, 17, 15, 13, and nothing else.
 - If several things are important, rank them. Only the first is 28, and all the rest are 22. If they are all equally large, nothing stands out.
 - Don't touch letter spacing (0). Don't use italics, all caps, or a small eyebrow line above a heading.
-- Korean text does not break in the middle of a word (`word-break: keep-all`, already in the parts).
+- Korean text does not break in the middle of a word. The parts do this (`word-break: keep-all`) where `lang` is `ko`, so set `lang` on `<html>` to the language of the screen.
 - Numbers stacked in a column use `.num` (equal-width digits, right-aligned).
 
 ### Font

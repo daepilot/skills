@@ -1,6 +1,7 @@
 /* Parts. Load after tokens.css. The transparent borders are there so that shapes show in Windows high contrast mode */
 *, ::before, ::after { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-body); word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-body); overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
 h1, h2, h3, p { margin: 0; }
 h1 { font: var(--t-title); } h2, h3 { font: var(--t-head); }
 h1, h2, h3 { text-wrap: balance; }
