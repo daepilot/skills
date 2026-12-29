@@ -8,7 +8,7 @@ Checked against the source of the `dev/next` branch on 2026-12-29. Where `docs/g
 |---|---|---|
 | Answer only | `run` (the default) | No files, no commands, no tools. Everything it needs must be in the prompt |
 | Work in a folder | `run`, `folder` | Reads in the folder. Changing files, running commands and reading elsewhere need approval |
-| Read-only folder work (`readOnly`) | `run`, `folder` | Only reads and searches. Anything else is refused without asking anyone, commands included |
+| Read-only folder work (`readOnly`) | `run`, `folder` | Only reads and searches. Anything else is refused without asking anyone, commands included. So it suits work that nobody watches, such as at night: the agent reads and returns data, the app writes the file |
 
 This is exact only for a `strict` agent (next section). In particular:
 
