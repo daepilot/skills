@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { connect, DaepilotError } from "@daepilot/sdk";
 import { startTestDaemon } from "@daepilot/sdk/testing";
-import { run } from "./job.ts";
+import { grants, run } from "./folder.ts";
 
 type Agent = NonNullable<NonNullable<Parameters<typeof startTestDaemon>[0]>["agent"]>;
 
@@ -13,7 +13,7 @@ async function using(agent: Agent, f: (job: (signal?: AbortSignal) => ReturnType
   try {
     writeFileSync(join(daemon.folder, "memo.md"), "# 메모\n로고 시안은 **금요일**까지 보내기로 함\n");
     writeFileSync(join(daemon.folder, "계약.hwp"), "x");
-    const daepilot = await connect({ app: "my-app", name: "My App", grants: ["run", "folder"] });
+    const daepilot = await connect({ app: "my-app", name: "My App", grants });
     try {
       await f((signal) => run(daepilot, daemon.folder, undefined, signal));
     } finally {
@@ -24,7 +24,7 @@ async function using(agent: Agent, f: (job: (signal?: AbortSignal) => ReturnType
   }
 }
 
-test("근거가 있는 것과 지어낸 것을 가른다", async () => {
+test("지어낸 것과 빠뜨린 파일을 표시한다", async () => {
   let readOnly: boolean | undefined;
   const agent: Agent = (turn) => {
     readOnly = turn.readOnly;
@@ -38,9 +38,8 @@ test("근거가 있는 것과 지어낸 것을 가른다", async () => {
     };
   };
   await using(agent, async (job) => {
-    const { good, doubtful, unread } = await job();
-    assert.deepEqual(good.map((i) => i.what), ["로고 시안 보내기"]);
-    assert.equal(doubtful.length, 2);
+    const { items, unread } = await job();
+    assert.deepEqual(items.map((i) => !!i.doubt), [false, true, true]);
     assert.deepEqual(unread, ["계약.hwp"]);
     assert.equal(readOnly, true);
   });

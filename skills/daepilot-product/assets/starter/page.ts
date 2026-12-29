@@ -5,12 +5,21 @@ import type { Bridge, Line } from "./session.ts";
 
 const screen = document.querySelector<ConnectScreen>("daepilot-connect")!;
 const main = document.querySelector("main")!;
+const form = main.querySelector("form")!;
+const out = main.querySelector("section")!;
+const { desktop } = globalThis as { desktop?: Bridge };
 let stop = new AbortController();
 
 document.title = app.name;
 screen.app = app;
 screen.addEventListener("connect", (event) => void start((event as CustomEvent<{ chosen?: string }>).detail.chosen));
 screen.addEventListener("cancel", () => stop.abort());
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = form.querySelector("textarea")!.value;
+  if (desktop) desktop.give(text);
+  else void fetch("/give", { method: "POST", body: text });
+});
 
 async function start(chosen = "") {
   stop.abort(); // 지켜보던 것이 있으면 그만두고 새로
@@ -25,7 +34,6 @@ async function start(chosen = "") {
 
 /** 데스크톱이면 desktop/main.ts가, 브라우저면 serve.ts가 같은 것을 보내 준다 */
 async function ask(chosen: string, signal: AbortSignal, show: (line: Line) => void) {
-  const { desktop } = globalThis as { desktop?: Bridge };
   if (desktop) {
     signal.addEventListener("abort", desktop.stop);
     await desktop.start(chosen, show);
@@ -40,27 +48,26 @@ async function ask(chosen: string, signal: AbortSignal, show: (line: Line) => vo
   }
 }
 
-function show({ step, result, problem }: Line) {
+function show({ step, ask, busy, result, problem }: Line) {
   if (step) screen.step = step;
-  const working = step?.at === "ready";
-  screen.hidden = working || !step;
+  screen.hidden = !step || step.at === "ready";
   main.hidden = !screen.hidden;
-  if (working) main.textContent = "AI가 읽고 있어요.";
-  if (problem) main.textContent = `멈췄어요. ${problem}`;
+  if (step) out.replaceChildren();
+  if (ask) form.hidden = false;
+  form.querySelector("button")!.disabled = !ask;
+  if (busy) out.textContent = "AI가 읽고 있어요.";
+  if (problem) out.textContent = `멈췄어요. ${problem}`;
   if (result) {
+    // 못 믿을 것과 빠뜨린 것도 숨기지 않는다. 안 보이면 다 읽고 다 맞은 줄 안다
     const list = document.createElement("ul");
-    for (const { what, file, quote } of result.good) list.append(Object.assign(document.createElement("li"), { textContent: `${what} (${file}: ${quote})` }));
-    main.replaceChildren(result.good.length ? list : "안 끝난 일을 찾지 못했어요.");
-    more(`근거를 원문에서 못 찾은 것 ${result.doubtful.length}개`, result.doubtful.map(({ what, file }) => `${what} (${file})`));
-    more(`읽지 않은 파일 ${result.unread.length}개`, result.unread);
+    for (const { what, file, quote, doubt } of result.items) list.append(line("li", `${doubt ? `[${doubt}] ` : ""}${what} (${file ? `${file}: ` : ""}${quote})`));
+    out.replaceChildren(result.items.length ? list : "안 끝난 일을 찾지 못했어요.");
+    const { unread = [] } = result;
+    if (!unread.length) return;
+    const box = document.createElement("details");
+    box.append(line("summary", `읽지 않은 파일 ${unread.length}개`), ...unread.map((file) => line("p", file)));
+    out.append(box);
   }
 }
 
-/** 못 믿을 것과 빠뜨린 것도 숨기지 않는다. 안 보이면 다 읽고 다 맞은 줄 안다 */
-function more(title: string, lines: string[]) {
-  if (!lines.length) return;
-  const box = document.createElement("details");
-  box.append(Object.assign(document.createElement("summary"), { textContent: title }));
-  box.append(...lines.map((line) => Object.assign(document.createElement("p"), { textContent: line })));
-  main.append(box);
-}
+const line = (tag: string, textContent: string) => Object.assign(document.createElement(tag), { textContent });

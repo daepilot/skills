@@ -12,6 +12,7 @@ const bridge: Bridge = {
     heard = show;
     await ipcRenderer.invoke("start", ++last, chosen);
   },
+  give: (text) => ipcRenderer.send("give", text),
   stop: () => ipcRenderer.send("stop"),
 };
 contextBridge.exposeInMainWorld("desktop", bridge);

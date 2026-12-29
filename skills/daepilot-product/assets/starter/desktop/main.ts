@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { app as electron, BrowserWindow, dialog, ipcMain, Menu, session, shell, type IpcMainEvent, type IpcMainInvokeEvent } from "electron";
 import { app } from "../app.ts";
+import { takes } from "../job.ts";
 import { close, start } from "../session.ts";
 
 const page = join(import.meta.dirname, "index.html");
@@ -42,12 +43,22 @@ async function folder(): Promise<string | undefined> {
   return canceled ? undefined : filePaths[0];
 }
 
+let give: (text?: string) => void = () => {};
+/** 창이 글을 줄 때까지 기다린다 */
+const text = (signal: AbortSignal) =>
+  new Promise<string | undefined>((done) => {
+    give = done;
+    signal.addEventListener("abort", () => done(undefined), { once: true });
+    if (signal.aborted) done(undefined);
+  });
+
 ipcMain.handle("start", async (event, id: number, chosen: string) => {
   if (!ours(event)) return;
   stop.abort();
   const mine = (stop = new AbortController());
-  await start(String(chosen), folder, (line) => event.sender.isDestroyed() || event.sender.send("line", id, line), mine.signal, shipped);
+  await start(String(chosen), takes === "text" ? text : folder, (line) => event.sender.isDestroyed() || event.sender.send("line", id, line), mine.signal, shipped);
 });
+ipcMain.on("give", (event, text: string) => void (ours(event) && give(String(text))));
 ipcMain.on("stop", (event) => void (ours(event) && stop.abort()));
 
 // 창이 둘이면 서로의 자료를 덮어쓴다. 한 번만 켠다

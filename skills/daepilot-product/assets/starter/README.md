@@ -1,4 +1,4 @@
-연결부터 첫 결과까지 되는 뼈대. 예로 든 일은 "폴더에서 아직 안 끝난 일 찾기"이고, 폴더를 읽기만 하는 모양이다.
+연결부터 첫 결과까지 되는 뼈대. 예로 든 일은 "아직 안 끝난 일 찾기"다. 글을 붙여 넣는 것(`text.ts`)과 폴더를 읽는 것(`folder.ts`) 두 모양이 있고, 처음에는 `text.ts`가 켜져 있다.
 
 Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 확인). [daepilot 저장소](https://github.com/daepilot/daepilot)를 내려받아 빌드해 쓴다. Rust가 필요하다. 뼈대가 쓰는 기능과 설명서(`docs/guide.md`)는 아직 `dev/next` 가지에만 있다.
 
@@ -10,8 +10,8 @@ Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 �
     npm install <daepilot 폴더>/sdk
     export DAEPILOT_BIN=<daepilot 폴더의 전체 경로>/target/debug/daepilot
     npm test                    # 각본대로 답하는 AI. 한도를 쓰지 않는다
-    npm run probe -- <폴더>      # 이 PC의 진짜 AI. 사용자의 한도를 쓰고, 읽은 내용이 AI 회사로 간다
-    npm start -- <폴더>          # 같은 것을 브라우저에서. 연결 화면부터 첫 결과까지
+    npm run probe -- <글 파일>   # 이 PC의 진짜 AI. 사용자의 한도를 쓰고, 읽은 내용이 AI 회사로 간다
+    npm start                   # 같은 것을 브라우저에서. 연결 화면부터 첫 결과까지
 
 `cargo build --release`로 빌드했으면 `debug` 대신 `release`다. PowerShell에서는 `$env:DAEPILOT_BIN = "...\daepilot.exe"`.
 
@@ -19,8 +19,8 @@ Node 22.18 이상이 필요하다. daepilot은 아직 npm에 없다(2026-12-28 �
 - `onboard.ts`, `steps.ts`, `connect-screen.ts`: 연결의 자리, 말, 화면. 모든 daepilot 앱이 같은 화면을 쓴다(까닭은 `steps/3-connect.md`).
 - `session.ts`: 연결부터 첫 결과까지 잇는다. 어느 껍데기로 켜든 같다.
 - `page.ts`, `index.html`: 창 안쪽. `serve.ts`가 브라우저로, `desktop/`이 데스크톱 창으로 연다.
-- `job.ts`: 프롬프트와 답의 모양을 바꾼다. `check`(근거가 원문에 있는가)와 `unread`(안 읽은 파일)는 남긴다.
-- 재료를 앱이 모아 '답만 하기'로 맡기는 일이면 `folder`, `readOnly`, `grants`를 빼고, `check`는 보낸 글과 대조하게 바꾼다.
+- `job.ts`: 두 예 가운데 하나를 고르는 한 줄과, 답의 모양. `folder.ts`로 바꾸면 `probe`와 `start`에 `-- <폴더>`를 주고, `app.ts`의 "넣은 글"을 "읽은 내용"으로 고친다.
+- `text.ts`, `folder.ts`: 프롬프트, 권한, 근거 대조. 쓰는 쪽만 고치고 다른 쪽은 시험과 함께 지운다. `check`(근거가 원문에 있는가)와 `folder.ts`의 `unread`(안 읽은 파일)는 남긴다. 인용할 원문이 없는 답이면 `check`를 그 일에 맞는 대조로 바꾼다. 번역이면 빠진 줄과 달라진 숫자다. 의심스러운 줄도 빼지 말고 제자리에 `doubt`를 단다.
 
 ## 데스크톱 앱
 

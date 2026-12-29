@@ -1,6 +1,6 @@
 // 진짜 앱 창 + 진짜 daepilot 데몬 + 각본대로 답하는 AI로 연결의 자리를 눌러 본다. 한도를 쓰지 않는다: npm run desktop:check
 // 묶은 것도 보려면(리눅스): node desktop/build.mjs linux && node desktop/check.mjs packed. 앱에 넣은 daepilot이 스스로 설치되는지까지 본다.
-// 화면이 없는 리눅스면 앞에 xvfb-run -a. job.ts의 답 모양을 바꾸면 done도 바꾼다.
+// 화면이 없는 리눅스면 앞에 xvfb-run -a. 답의 모양을 바꾸면 done도 바꾼다.
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -8,13 +8,16 @@ import { join } from "node:path";
 import { startTestDaemon } from "@daepilot/sdk/testing";
 import { _electron } from "playwright-core";
 import { app as info } from "../app.ts";
+import { takes } from "../job.ts";
 
 const root = join(import.meta.dirname, "..");
 const packed = process.argv.includes("packed");
 const program = packed ? join(root, "release/linux-unpacked", info.id) : createRequire(import.meta.url)("electron");
 const memo = mkdtempSync(join(tmpdir(), "memo-"));
-writeFileSync(join(memo, "1202.md"), "견적서는 금요일까지 보내기로 함\n");
-const done = () => ({ read: ["1202.md"], items: [{ file: "1202.md", quote: "견적서는 금요일까지 보내기로 함", what: "견적서 보내기" }] });
+const line = "견적서는 금요일까지 보내기로 함";
+writeFileSync(join(memo, "1202.md"), `${line}\n`);
+const item = { quote: line, what: "견적서 보내기" };
+const done = () => (takes === "text" ? { items: [item] } : { read: ["1202.md"], items: [{ file: "1202.md", ...item }] });
 let bad = 0;
 
 async function go(name, options, steps) {
@@ -32,7 +35,13 @@ async function go(name, options, steps) {
     await pick(memo);
     const see = (text) => page.getByRole("heading", { name: text }).waitFor();
     const press = (text) => page.getByRole("button", { name: text }).click();
-    const result = () => page.getByText("견적서 보내기").waitFor();
+    const result = async (text = line) => {
+      if (takes === "text") {
+        await page.getByRole("textbox").fill(text);
+        await press("할 일 찾기");
+      }
+      await page.getByText("견적서 보내기").waitFor();
+    };
     await see(`${info.name} 시작하기`);
     await steps({ app, page, daemon, pick, see, press, result });
     if (errors.length) throw new Error(errors.join("\n"));
@@ -72,7 +81,17 @@ await go("거절하고 다시", {}, async ({ daemon, see, press, result }) => {
   await press("다시 시도");
   await result();
 });
-await go("폴더를 안 고르면 처음으로, 다시 하면 된다", {}, async ({ pick, page, see, press, result }) => {
+if (takes === "text") await go("실패해도 글이 남고, 다시 누르면 된다", {}, async ({ page, daemon, press, result }) => {
+  daemon.agent = () => "틀린 답";
+  await press(begin);
+  await page.getByRole("textbox").fill(line);
+  await press("할 일 찾기");
+  await page.getByText("멈췄어요").waitFor();
+  if ((await page.getByRole("textbox").inputValue()) !== line) throw new Error("글이 사라졌다");
+  daemon.agent = done;
+  await result();
+});
+else await go("폴더를 안 고르면 처음으로, 다시 하면 된다", {}, async ({ pick, page, see, press, result }) => {
   await pick("");
   await press(begin);
   await page.waitForTimeout(1500);
