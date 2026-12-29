@@ -1,5 +1,5 @@
 ---
-name: daepilot-basics
+name: daepilot-context
 description: Explains what daepilot is, what it can and can't do, and what people mean when they mention it. It is a new program, and guessing from the name goes wrong. Use it before answering whenever a conversation, code or document mentions daepilot or "@daepilot/sdk" and the answer depends on knowing it - questions such as "what is daepilot", "couldn't we just do this with daepilot?" or "does it work with Codex?", comparisons with AI APIs, and passing mentions during other work, in any language. Planning or building an app on daepilot belongs to daepilot-product, its screens to daepilot-design.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: daepilot-product
-description: Plan, build and check products that run on daepilot, the daemon and SDK that let an app use the coding agent already installed on the user's computer. Always use it, whatever language the request is in, when the user wants to make an app, MVP, tool or service with daepilot, is looking for something to build with daepilot, wants an app that does, without an API, a job an AI API used to do, or asks whether the app they made is useful or slop. Also use it for "an app that runs on my Claude Code" and for building with "@daepilot/sdk". Do not use it to explain what daepilot is (daepilot-basics does that), or to change the daepilot daemon or SDK itself.
+description: Plan, build and check products that run on daepilot, the daemon and SDK that let an app use the coding agent already installed on the user's computer. Always use it, whatever language the request is in, when the user wants to make an app, MVP, tool or service with daepilot, is looking for something to build with daepilot, wants an app that does, without an API, a job an AI API used to do, or asks whether the app they made is useful or slop. Also use it for "an app that runs on my Claude Code" and for building with "@daepilot/sdk". Do not use it to explain what daepilot is (daepilot-context does that), or to change the daepilot daemon or SDK itself.
 ---
 
 # Building a product on daepilot
