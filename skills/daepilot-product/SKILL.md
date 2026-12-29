@@ -23,6 +23,8 @@ If the product folder has a `product.md`, read it first and carry on from there.
 
 Read only the file for the current step. Do not open the next file until the "Move on when" condition is written down as met in `product.md`, unless the current one sends you there for something.
 
+**Steps 2 and 5 end with a message to the user, and your turn ends with it.** Their condition is the user's answer, which you can't write down for them. Don't read on or build on in the same turn, not even when the order is complete and you could finish the whole app in one go. The first real result is where people notice what they forgot to say, such as two rules that contradict each other. Before the screens that is one line in the prompt; after the installer everything is made again. If the user said to finish without asking, go on, and put the open answer at the top of the report.
+
 | Step | File | Move on when |
 |---|---|---|
 | 1. Gate | `steps/1-gate.md` | One job for the AI and the app form are settled. If the job can't be seen in the request, have the user choose, once only |
