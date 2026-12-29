@@ -29,6 +29,8 @@ The daemon shows these, not the app, and the app can't press a button for the us
 | Approval | When an agent working in a folder wants to change a file, run a command or read outside the folder. Only Claude Code always asks; loose agents do some of this without asking. With `readOnly` it is refused, not asked |
 | Others | Installing an extension, turning on access from phones |
 
+**What daepilot keeps out:** web pages (refused before any dialog), other users of the computer, and an app that wants more than was allowed. **What it doesn't:** a hostile program that already runs as the same user. The yes is tied to the program's path, so all scripts run by the same Node look the same, and a program replaced in its place isn't asked about again. An Electron app should turn off the fuse `RunAsNode`, which is on by default: with it any script can run as that app.
+
 ## Grants: what an app asks for
 
 | Grant | Allows |
