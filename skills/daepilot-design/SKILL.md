@@ -1,39 +1,39 @@
 ---
 name: daepilot-design
-description: 회색과 흰색, 경고색 하나로 애플처럼 차분한 화면을 만드는 팔레트, 규격, 부품, 검사기. daepilot 앱의 화면을 새로 그리거나 고칠 때, daepilot-product 스킬의 화면 단계에서, 또는 사용자가 "회색 디자인", "색 없이", "애플처럼", "이 디자인 스킬로"라고 하거나 이 스킬의 이름을 부를 때 쓴다. 색을 정해 주지 않았으면 채도 있는 색은 경고색 하나뿐이다. 이미 디자인이 있는 다른 프로젝트의 화면 일에는 부르지 않았으면 끼어들지 않는다.
+description: A palette, spec, parts, and checker for calm, Apple-like screens in gray, white, and one warning color. Use when drawing or changing the screens of a daepilot app, in the Screens step of the daepilot-product skill, or when the user says "gray design", "no color", "like Apple", or "use this design skill", or calls this skill by name. Unless the user has chosen a color, the only saturated color is the warning color. Do not step into screen work in another project that already has a design unless the user calls for this skill.
 ---
 
-# 회색으로 만드는 화면
+# Screens made of gray
 
-색은 가장 큰 목소리다. 정한 사람이 없는 색이 화면에 있으면 아무 뜻 없는 큰 소리가 된다. 그래서 여기서는 색 없이 **크기, 굵기, 간격, 밝기**로 중요한 것을 드러내고, 색은 경고할 때와 사용자가 정했을 때만 들어온다. 온통 회색이라 빨강 하나가 바로 보인다.
+Color is the loudest voice on a screen. A color nobody chose is a loud noise that means nothing. So here you show what matters with **size, weight, spacing, and lightness**, and color comes in only for a warning or when the user has chosen one. Everything else is gray, so a single red is seen at once.
 
-## 지키는 것
+## Rules
 
-1. **사용자가 색을 말하지 않았으면 채도 있는 색은 경고색(`--warn`) 하나다.** 오류, 실패, 기한이 지난 것, 되돌릴 수 없는 지우기에만 쓴다. 단추, 링크, 성공, 차트, 새것 표시, 이모지에는 색이 없다. "파란색으로", "#0a84ff", "우리 브랜드 색"은 말한 것이다. "예쁘게", "눈에 띄게", "모던하게"는 말한 것이 아니다.
-2. **값은 `assets/tokens.css`에서만 가져온다.** 비슷한 회색을 새로 만들지 않는다. 글자는 `font: var(--t-…)`로 통째로 쓴다. 700은 제목에만, 500은 단추와 이름표에, 나머지는 400이다. 맞는 값이 없으면 화면을 토큰에 맞춘다.
-3. **흰 것이 앞, 회색이 뒤다.** 바탕은 회색, 내용이 놓이는 카드는 흰색. 어두운 화면에서는 앞에 있을수록 밝다.
-4. **한 화면에 검은 단추(`solid`)는 하나다.** 가장 할 법한 일에만 쓴다. 대화 상자가 뜨면 그 안에서 따로 하나다. 지우기 같은 되돌릴 수 없는 일에는 쓰지 않는다.
-5. **상태는 말과 모양으로 알리고, 경고색은 거기에 얹는다.** "저장 못 했어요"라고 쓰고 아이콘을 붙인다. 빨강을 회색으로 바꿔도 뜻이 통해야 한다.
-6. **테두리 대신 공간과 배경.** `references/borders.md`의 7규칙.
+1. **If the user has not named a color, the only saturated color is the warning color (`--warn`).** Use it only for errors, failures, things past due, and deletions that can't be undone. Buttons, links, success, charts, and "new" marks have no color. Don't use emoji. "Make it blue", "#0a84ff", and "our brand color" name a color. "Make it pretty", "make it stand out", and "make it modern" do not.
+2. **Take values only from `assets/tokens.css`.** Do not make up similar grays. Set text with the whole token: `font: var(--t-…)`. 700 is only for headings, 500 is for buttons and labels, and 400 is for the rest. If no value fits, change the screen to fit the tokens.
+3. **White is in front, gray is behind.** The background is gray, and the cards that hold content are white. In dark mode, the closer a surface is to the front, the lighter it is.
+4. **One black button (`solid`) per screen.** Use it only for the most likely action. When a dialog opens, it gets one of its own. Do not use it for anything that can't be undone, such as deleting.
+5. **Show state with words and shape, then add the warning color on top.** Write "Couldn't save" and put an icon next to it. The meaning must survive if you turn the red into gray.
+6. **Space and background instead of borders.** Follow the 7 rules in `references/borders.md`.
 
-## 순서
+## Steps
 
-1. **이 화면에서 정하는 것 하나를 한 문장으로 쓴다.** 그것이 **가장 큰 글**이다(가장 넓은 자리는 원본이나 표가 차지해도 된다). 검은 단추가 하는 일과 달라도 된다(가장 큰 글은 "배달 실패 2건", 검은 단추는 "주문 적기"). 못 쓰겠으면 팔레트로는 못 고친다. 무엇을 만드는지부터 다시 묻는다.
-2. **색을 정했는지 본다.** 안 정했으면 묻지 말고 회색과 경고색으로 한다. 정했으면 `references/color.md`의 '색을 쓰기로 했을 때'를 따른다.
-3. **`assets/tokens.css`, `assets/parts.css`, `assets/fonts`를 프로젝트에 복사한다.** Tailwind나 React라면 `tokens.css`의 변수를 이어 쓴다. 파일 하나로 달라고 하면 `<style>`에 넣고 안 쓰는 부품과 `@font-face`는 뺀다. 값은 바꾸지 않는다. 이미 있는 디자인 체계가 있으면 복사하지 않는다.
-4. **회색 상자로 자리를 잡고 진짜 내용을 넣는다.** 부품의 모양은 `assets/sample.html`에 다 있다.
-5. **검사기를 돌린다.** `node <이 스킬 폴더>/scripts/check.mjs <화면 코드 폴더>`. 정한 색이 있으면 밝은 값과 어두운 값을 모두 넘긴다: `--allow "#0a6b4f,#60b192"`. 0이 될 때까지 고친다. 일부러 둔 것은 그 줄에 `design-ok: 까닭`을 적는다.
-6. **밝은 화면, 어두운 화면, 좁은 화면(360px)을 눈으로 본다.** 데스크톱 앱이면 좁은 화면은 창의 최소 크기다. 검사기는 틀린 값을 잡을 뿐 좋은 화면인지는 모른다. 눈을 가늘게 뜨고 봤을 때 1에서 쓴 것이 먼저 보이는지 본다.
+1. **Write, in one sentence, the one thing the person decides on this screen.** That is the **largest text** (a source document or a table may still take the widest area). It can differ from what the black button does: the largest text is "2 failed deliveries", the black button is "Add order". If you can't write the sentence, a palette won't fix the screen. Go back and ask what is being built.
+2. **Check whether a color has been chosen.** If not, don't ask. Use gray and the warning color. If so, follow "When a color has been chosen" in `references/color.md`.
+3. **Copy `assets/tokens.css`, `assets/parts.css`, and `assets/fonts` into the project.** With Tailwind or React, point the theme or components at the variables in `tokens.css`. If the user asks for a single file, put the CSS in `<style>` and leave out the parts you don't use and the `@font-face`. Don't change the values. If the project already has a design system, don't copy these.
+4. **Lay out the screen with gray boxes, then put in real content.** `assets/sample.html` shows what every part looks like.
+5. **Run the checker.** `node <this skill's folder>/scripts/check.mjs <screen code folder>`. If a color was chosen, pass both its light and dark values: `--allow "#0a6b4f,#60b192"`. Fix until it reports 0. If you leave something in on purpose, write `design-ok: reason` on that line.
+6. **Look at light mode, dark mode, and a narrow screen (360px) with your own eyes.** For a desktop app, narrow means the window's minimum size. The checker catches wrong values. It can't tell whether the screen is good. Squint, and see whether what you wrote in step 1 is what you notice first.
 
-## 필요할 때 읽는다
+## Read when needed
 
-| 파일 | 언제 |
+| File | When |
 |---|---|
-| `references/color.md` | 색을 고를 때, 경고색을 쓰기 전, 차트·선택 상태를 회색으로 나타낼 때, 정한 색을 넣을 때 |
-| `references/spec.md` | 글꼴, 글자 크기, 굵기, 줄 높이, 간격, 단추 높이, 둥글기, 그림자, 움직임 |
-| `references/borders.md` | 선이나 테두리를 그리기 전, 있는 화면의 선을 정리할 때 |
-| `references/sources.md` | 값이 어디서 왔는지, 무엇이 애플 공식이고 무엇이 이 스킬이 정한 것인지 |
+| `references/color.md` | Choosing a color, before using the warning color, showing charts or selection in gray, adding a color the user chose |
+| `references/spec.md` | Font, text sizes, weights, line height, spacing, button height, corner radius, shadow, motion |
+| `references/borders.md` | Before drawing a line or border, or when cleaning up the lines on an existing screen |
+| `references/sources.md` | Where the values come from, and which are Apple's official ones and which this skill chose |
 
-## 보고할 때
+## When you report
 
-정한 색이 있었는지, 검사기 결과, 눈으로 본 화면, 안 본 화면을 쓴다. "애플 디자인을 따랐다"고 하지 않는다. 애플의 공개된 값과 원칙을 빌렸을 뿐이고, 애플의 글꼴·아이콘·로고는 쓰지 않는다.
+Say whether a color had been chosen, what the checker reported, which screens you looked at, and which you did not. Don't say "it follows Apple's design". It only borrows values and principles Apple has published, and it doesn't use Apple's fonts, icons, or logos.

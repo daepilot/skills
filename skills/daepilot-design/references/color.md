@@ -1,77 +1,77 @@
-# 색
+# Color
 
-## 회색을 쓰는 자리
+## Where each gray goes
 
-| 토큰 | 밝게 | 어둡게 | 쓰는 자리 |
+| Token | Light | Dark | Where |
 |---|---|---|---|
-| `--bg` | `#f5f5f7` | `#09090b` | 화면 바탕, 옆 메뉴 |
-| `--card` | `#ffffff` | `#18181b` | 내용이 놓이는 면, 입력창 안 |
-| `--raised` | `#ffffff` | `#242426` | 대화 상자, 메뉴 |
-| `--fill` | `#e5e5ea` | `#3a3a3c` | 보통 단추, 배지, 고른 줄, 알림 |
-| `--fill-press` | `#d1d1d6` | `#48484a` | 마우스를 올리거나 누를 때 |
-| `--over-fill` | `#ffffff` | `#636366` | `--fill` 위에 올라온 것(하나 고르기에서 고른 쪽) |
-| `--text` | `#1c1c1e` | `#f5f5f7` | 제목, 본문, 가장 중요한 단추의 바탕 |
-| `--text-2` | `#6c6c70` | `#aeaeb2` | 설명, 날짜, 표의 머리 |
-| `--edge` | `#6c6c70` | `#8e8e93` | 입력창 테두리, 꺼진 스위치 |
-| `--line` | 검정 8% | 흰색 8% | 남은 구분선 |
-| `--warn` | `#e9152d` | `#ff6165` | 경고. 아래 참고 |
+| `--bg` | `#f5f5f7` | `#09090b` | Screen background, side menu |
+| `--card` | `#ffffff` | `#18181b` | Surface that holds content, inside of inputs |
+| `--raised` | `#ffffff` | `#242426` | Dialogs, menus |
+| `--fill` | `#e5e5ea` | `#3a3a3c` | Normal buttons, badges, selected rows, notices |
+| `--fill-press` | `#d1d1d6` | `#48484a` | On hover or press |
+| `--over-fill` | `#ffffff` | `#636366` | What sits on top of `--fill` (the chosen side of a segmented control) |
+| `--text` | `#1c1c1e` | `#f5f5f7` | Headings, body text, background of the most important button |
+| `--text-2` | `#6c6c70` | `#aeaeb2` | Descriptions, dates, table headers |
+| `--edge` | `#6c6c70` | `#8e8e93` | Input borders, switches that are off |
+| `--line` | 8% black | 8% white | The dividers that remain |
+| `--warn` | `#e9152d` | `#ff6165` | Warnings. See below |
 
-- 글자 색은 두 가지뿐이다. 더 흐린 글자가 필요하면 그 글이 필요한지부터 본다.
-- `--fill` 위의 설명 글은 `--text`로 쓴다. `--text-2`는 밝은 화면에서 4.16이라 모자란다. 그 위의 단추는 `--over-fill`이다.
-- 새하얀 바탕에 흰 카드를 놓지 않는다. 테두리를 두르게 된다.
-- 어두운 화면은 밝은 화면을 뒤집은 것이 아니다. 앞에 있을수록 밝아진다.
-- 시간표나 달력에서 이미 찬 칸은 `--fill-press`에 글을 넣는다. 회색 차이만으로는 흐려서 글이 있어야 구별된다.
-- 같은 면을 세 겹 넘게 겹치지 않는다.
+- There are only two text colors. If you need fainter text, first ask whether that text is needed at all.
+- Description text on `--fill` uses `--text`. `--text-2` has a contrast of only 4.16 there in light mode, which is not enough. A button on `--fill` is `--over-fill`.
+- Don't put white cards on a pure white background. You will end up drawing a border.
+- Dark mode is not light mode inverted. Surfaces get lighter toward the front.
+- In a timetable or calendar, fill a slot that is already taken with `--fill-press` and put text in it. The difference in gray is too faint to tell them apart without text.
+- Don't stack the same surface more than three deep.
 
-## 경고색
+## Warning color
 
-정하지 않아도 쓸 수 있는 하나뿐인 색이다. 드물어서 보인다. 아무 데나 쓰면 다시 안 보인다.
+This is the only color you can use without anyone choosing it. It gets noticed because it is rare. Use it everywhere and it disappears again.
 
-**쓰는 곳은 넷이다**
+**Use it in four places**
 
-1. 오류: 입력창 테두리와 그 아래 문구 (`aria-invalid`, `.error`)
-2. 실패, 이대로는 진행할 수 없음: 못 보냈다, 못 읽었다, 예약이 겹친다, AI가 읽은 값이 원문과 안 맞는다 (`.notice.warn`, `.tag.warn`)
-3. 이미 지나서 손해가 나고 있는 것: 기한 지남, 연체 (`.tag.warn`)
-4. 되돌릴 수 없는 지우기의 마지막 확인 (`.btn.danger`)
+1. Errors: the input border and the text under it (`aria-invalid`, `.error`)
+2. Failures, and things that can't go ahead as they are: couldn't send, couldn't read, bookings overlap, a value the AI read doesn't match the source (`.notice.warn`, `.tag.warn`)
+3. Things already past their date and doing damage: past due, payment overdue (`.tag.warn`)
+4. The final confirmation of a deletion that can't be undone (`.btn.danger`)
 
-**쓰지 않는 곳:** 새것, "오늘까지"처럼 아직 안 늦은 것, 줄어든 숫자, 필수 표시, 그대로 진행해도 되는 주의 사항, 강조하고 싶은 문장. 이런 것은 `.tag.strong`이나 글자 크기로 한다.
+**Don't use it for:** new things, things that aren't late yet such as "Due today", a number that went down, required marks, cautions that don't stop the person from going ahead, sentences you want to emphasize. Use `.tag.strong` or text size for these.
 
-- 주황이나 노랑을 더하지 않는다. 경고의 세기는 색이 아니라 말로 가른다.
-- 아이콘이나 글이 함께 있어야 한다. 빨강을 못 보는 사람이 있다.
-- 바탕을 넓게 칠하지 않는다. 가장 넓은 것이 배지다.
-- 글자로 쓰는 것은 `--card`와 `--raised` 위에서만이다. `--bg`와 `--fill` 위에서는 대비가 모자라므로 아이콘만 빨갛게 하고 글은 `--text`로 둔다.
-- 문제의 수로 세어 한 화면에 셋을 넘으면 하나하나 칠하지 않는다(입력창 오류는 고칠 칸을 찾아야 하므로 예외). "배달 실패 7건"처럼 묶은 제목 하나에만 쓴다. 하나씩 찾아 고쳐야 하는 목록이면 문제를 맨 위에 모으고, 색은 묶은 제목과 지금 보는 하나에만 둔다. 나머지는 말("합계 확인")로 알린다.
-- 사용자가 정한 색이 빨강 계열이면 경고가 묻힌다. 그렇다고 알리고, 정한 색을 단추 하나에만 쓴다.
+- Don't add orange or yellow. Words, not color, tell how serious a warning is.
+- Always put an icon or text with it. Some people can't see red.
+- Don't paint large areas. A badge is the largest thing it fills.
+- Use it as a text color only on `--card` and `--raised`. On `--bg` and `--fill` the contrast is not enough, so make only the icon red and leave the text `--text`.
+- Count the problems. When a screen has more than three, don't color each one (input errors are the exception, because the person has to find the field to fix). Color only one heading that groups them, such as "7 failed deliveries". If it is a list where the person has to find and fix them one by one, gather the problems at the top and color only the group heading and the one being looked at now. Mark the rest with words ("Check total").
+- If the color the user chose is a kind of red, warnings get lost in it. Tell the user so, and use the chosen color on one button only.
 
-## 그 밖에는 색 없이 알리기
+## Everything else is shown without color
 
-| 알릴 것 | 흔히 쓰는 색 | 여기서는 |
+| What to show | Usual color | Here |
 |---|---|---|
-| 가장 할 일 | 파란 단추 | 검은 단추(`.btn.solid`) 하나 |
-| 링크 | 파란 글자 | 밑줄 |
-| 골랐다 | 파란 바탕 | `--fill` 바탕 + `--t-label`, 필요하면 체크 표시 |
-| 켜졌다 | 초록 스위치 | 채워지고 손잡이가 오른쪽 |
-| 되돌릴 수 있는 지우기 | 빨간 단추 | 보통 단추. 지운 뒤 "되돌리기"를 준다. 묻지 않는다 |
-| 성공 | 초록 체크 | "저장했어요" 한 줄 |
-| 아직 안 늦은 급함, 새것 | 빨간 점, 주황 | 숫자나 말("오늘까지", "새 글 3"). `.tag.strong` |
-| 늘었다, 줄었다 | 초록, 빨강 | 부호와 비교 대상. "지난달보다 +12%" |
-| 진행 중 | 파란 막대 | `--text` 막대와 남은 양을 글로 |
+| The main action | Blue button | One black button (`.btn.solid`) |
+| Link | Blue text | Underline |
+| Selected | Blue background | `--fill` background + `--t-label`, and a check mark if needed |
+| On | Green switch | Filled, with the knob on the right |
+| Deletion that can be undone | Red button | Normal button. Offer "Undo" after deleting. Don't ask first |
+| Success | Green check | One line: "Saved" |
+| Urgent but not late yet, new | Red dot, orange | A number or words ("Due today", "3 new posts"). `.tag.strong` |
+| Up, down | Green, red | The sign and what it is compared with. "+12% from last month" |
+| In progress | Blue bar | A `--text` bar, with the amount left in words |
 
-## 차트
+## Charts
 
-- 말하려는 것 하나만 `--chart-1`, 나머지는 `--chart-2`. 배경이 되는 것은 `--chart-3`.
-- 회색으로 구별되는 것은 셋까지다. 넷부터는 나눠 그리거나 표로 바꾼다.
-- 범례 대신 선과 막대 옆에 이름을 바로 쓴다. 선은 굵기와 점선으로도 가른다.
+- Only the one thing you want to say gets `--chart-1`. The rest get `--chart-2`. Background elements get `--chart-3`.
+- Gray can tell at most three things apart. From four on, split the chart or turn it into a table.
+- Instead of a legend, write the name right next to the line or bar. Tell lines apart by thickness and dashes too.
 
-## 색을 쓰기로 했을 때
+## When a color has been chosen
 
-사용자가 색이나 브랜드를 말했을 때만이다. 말한 그대로를 적어 둔다(`product.md`가 있으면 거기에).
+This applies only when the user has named a color or a brand. Write down exactly what they said (in `product.md` if there is one).
 
-1. `--accent`와 `--on-accent`만 바꾼다. 회색은 그대로 둔다.
-2. 그 색이 가는 곳은 셋이다. 가장 중요한 단추, 켜지거나 고른 표시, 차트의 주인공 하나. 바탕, 카드, 글자, 아이콘에는 칠하지 않는다.
-3. 단추 글자와의 대비가 4.5:1을 넘는지 계산한다. 모자라면 정해 준 색은 바꾸지 말고 `--on-accent`를 검정이나 흰색으로 바꿔 보고, 그래도 안 되면 사용자에게 알린다.
-4. 어두운 화면에서 카드와의 대비가 3:1에 못 미치면 색상은 두고 밝기만 올린 값을 따로 만든다(OKLCH의 L만 바꾼다). `--accent: light-dark(정한 색, 올린 색)`. 올린 색은 정해 준 값이 아니라고 사용자에게 알린다.
-5. 경고에는 정한 색을 쓰지 않는다. `--warn`은 그대로 둔다.
-6. 검사기에 `--allow`로 넘긴다.
+1. Change only `--accent` and `--on-accent`. Leave the grays alone.
+2. The color goes in three places: the most important button, the marks that show something is on or selected, and the one main item in a chart. Don't paint the background, cards, text, or icons with it.
+3. Calculate whether its contrast with the button text is above 4.5:1. If not, don't change the chosen color. Try black or white for `--on-accent`, and if that still fails, tell the user.
+4. If its contrast with the card in dark mode is below 3:1, make a separate value that keeps the hue and only raises the lightness (change only the L in OKLCH). `--accent: light-dark(chosen color, lightened color)`. Tell the user that the lightened color is not the value they gave.
+5. Don't use the chosen color for warnings. Leave `--warn` as it is.
+6. Pass it to the checker with `--allow`.
 
-**세지 않는 것:** 사용자가 올린 사진, 고객의 로고, 사용자가 직접 고른 이름표 색은 화면의 색이 아니라 내용이다. 그대로 보여 준다.
+**What doesn't count:** photos the user uploaded, customers' logos, and label colors the user picked are content, not the screen's colors. Show them as they are.

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-배달 실패에만 경고색을 쓰고, 오늘 나갈 주문은 색 없이 드러낸다. 실패에는 아이콘과 글이 함께 있다.
+The warning color is used only for failed deliveries, and the orders going out today stand out without color. The failures have both an icon and text.

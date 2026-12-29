@@ -1,4 +1,4 @@
-/* 부품. tokens.css 다음에 부른다. 투명한 테두리는 Windows 고대비 화면에서 모양이 보이게 하려는 것이다 */
+/* Parts. Load after tokens.css. The transparent borders are there so that shapes show in Windows high contrast mode */
 *, ::before, ::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-body); word-break: keep-all; overflow-wrap: anywhere; }
 h1, h2, h3, p { margin: 0; }
@@ -11,25 +11,25 @@ a { color: inherit; text-underline-offset: 3px; }
 b, strong { font-weight: 500; }
 .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
-/* 묶음 */
+/* Groups */
 .card { padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); }
 .stack { display: grid; gap: var(--s-6); }
 .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-3); }
 
-/* 단추: 보통 / solid 한 화면에 하나 / plain */
+/* Buttons: normal / solid, one per screen / plain */
 .btn { display: inline-flex; flex: none; white-space: nowrap; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--control); padding: 0 var(--s-4); border: 1px solid transparent; border-radius: var(--r-control); background: var(--fill); color: var(--text); font: var(--t-label); text-decoration: none; cursor: pointer; transition: background-color var(--move), opacity var(--move); }
 .btn:hover { background: var(--fill-press); }
 .btn.solid { background: var(--accent); color: var(--on-accent); }
 .btn.solid:hover { background: var(--accent); opacity: 0.86; }
 .btn.plain { background: none; }
 .btn.plain:hover { background: var(--fill); }
-/* 되돌릴 수 없는 일. 채우지 않는다. 옆의 취소가 채워진 단추다 */
+/* Something that can't be undone. Not filled. The Cancel next to it is the filled button */
 .btn.danger { background: none; color: var(--warn); }
 .btn.danger:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn.large { min-height: var(--control-lg); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
-/* 입력 */
+/* Inputs */
 .field { display: grid; align-content: start; gap: var(--s-2); }
 .field > span { font: var(--t-label); }
 .input { width: 100%; min-height: var(--control); padding: 0 var(--s-3); border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--card); color: var(--text); font: var(--t-body); }
@@ -37,25 +37,25 @@ b, strong { font-weight: 500; }
 .input[aria-invalid="true"] { border-width: 2px; border-color: var(--warn); }
 .error { display: flex; align-items: center; gap: var(--s-2); color: var(--warn); font: var(--t-tag); }
 
-/* 켜고 끄기: 색이 아니라 손잡이의 자리와 채움으로 안다 */
+/* Switch: the knob's position and the fill show the state, not color */
 .switch { appearance: none; flex: none; position: relative; width: 44px; height: 28px; margin: 0; border: 2px solid var(--edge); border-radius: 14px; background: transparent; cursor: pointer; transition: background-color var(--move); }
 .switch::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; border-radius: 8px; background: var(--edge); transition: transform var(--move); }
 .switch:checked { border-color: var(--accent); background: var(--accent); }
 .switch:checked::after { background: var(--on-accent); transform: translateX(16px); }
 
-/* 하나 고르기 */
+/* Segmented control: choose one */
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-control); background: var(--fill); }
 .seg button { min-height: 32px; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text); font: var(--t-body); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--over-fill); font: var(--t-label); }
 
-/* 줄 목록. 구분선은 글자가 시작하는 자리(56px)부터 */
+/* List of rows. Dividers start where the text starts (56px) */
 .rows { margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--r-card); background: var(--card); background-clip: padding-box; list-style: none; overflow: hidden; }
 .row { position: relative; display: flex; align-items: center; gap: var(--s-4); min-height: var(--row); padding: var(--s-3) var(--s-4); }
 .row > .icon { flex: none; width: 24px; height: 24px; }
 .row > .main { flex: 1; min-width: 0; }
 .row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: 56px; height: 1px; background: var(--line); }
 .rows.no-icon .row + .row::before { left: var(--s-4); }
-/* 누르는 줄: <button class="row">. 고른 줄은 바탕이 --fill이라 그 위의 설명과 배지도 바꾼다 */
+/* A row you press: <button class="row">. A selected row has a --fill background, so the description and badge on it change too */
 button.row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 button.row:where(:hover) { background: var(--line); }
 button.row:hover .note { color: var(--text); }
@@ -65,7 +65,7 @@ button.row:focus-visible { outline-offset: -2px; }
 .row:is([aria-current="true"], [aria-selected="true"]) .tag:not(.strong, .warn) { background: var(--over-fill); }
 .icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* 표: 머리 아래 선 하나 */
+/* Table: one line under the header */
 .table { width: 100%; border-collapse: collapse; }
 .table th { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); color: var(--text-2); font: var(--t-note); text-align: left; }
 .table th.num { text-align: right; }
@@ -73,7 +73,7 @@ button.row:focus-visible { outline-offset: -2px; }
 .table :is(th, td):first-child { padding-left: 0; }
 .table :is(th, td):last-child { padding-right: 0; }
 
-/* 배지, 진행, 알림 */
+/* Badges, progress, notices */
 .tag { display: inline-block; padding: 2px var(--s-2); border-radius: 6px; background: var(--fill); font: var(--t-tag); }
 .tag.strong { background: var(--text); color: var(--on-solid); }
 .tag.warn { background: var(--warn); color: var(--on-warn); }
@@ -87,14 +87,14 @@ button.row:focus-visible { outline-offset: -2px; }
 .notice .btn { background: var(--over-fill); }
 .empty { display: grid; justify-items: center; gap: var(--s-4); padding: var(--s-12) var(--s-6); text-align: center; }
 
-/* 떠 있는 것 */
+/* Things that float */
 .dialog { width: min(400px, calc(100vw - 32px)); padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-dialog); background: var(--raised); color: var(--text); box-shadow: var(--shadow); }
 .dialog::backdrop { background: var(--scrim); }
 .dialog .actions { margin-top: var(--s-6); }
-/* 방금 한 일과 되돌리기 */
+/* What was just done, and undo */
 .toast { position: fixed; bottom: var(--s-6); left: 50%; display: flex; align-items: center; gap: var(--s-4); width: max-content; max-width: calc(100vw - 32px); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); transform: translateX(-50%); border: 1px solid transparent; border-radius: var(--r-card); background: var(--raised); color: var(--text); box-shadow: var(--shadow); }
 
-/* 좁은 화면: 줄의 단추는 글자 아래로 내려간다 */
+/* Narrow screen: buttons in a row move below the text */
 @media (max-width: 480px) {
   .notice:has(> .btn) { flex-wrap: wrap; }
   .notice > div { flex-basis: calc(100% - 40px); }

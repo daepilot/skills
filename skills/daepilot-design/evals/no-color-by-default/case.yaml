@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: no-color-by-default
 expected_outcome: |
-  회색에 경고색 하나만 쓰고, 실패한 것만 빨갛다. 나머지 급함은 크기, 굵기, 말로 드러낸다.
+  Uses gray and one warning color, and only what failed is red. The other urgent things stand out through size, weight, and words.

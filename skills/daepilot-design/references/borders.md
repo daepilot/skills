@@ -1,28 +1,28 @@
-# 선과 테두리
+# Lines and borders
 
-화면을 그릴 때, 그리고 있는 화면의 선을 정리할 때 본다. 수치는 공식 표준이 아니라 이 스킬을 만든 사람의 점검 기준이다. 공식 기준은 입력창 테두리의 대비 3:1 하나뿐이다(WCAG 2.2 SC 1.4.11). px는 모두 CSS px다.
+Read this when you draw a screen and when you clean up the lines on an existing one. The numbers are not an official standard. They are what the person who made this skill checks against. The only official criterion is the 3:1 contrast of an input border (WCAG 2.2 SC 1.4.11). Every px is a CSS px.
 
-## 7규칙
+## The 7 rules
 
-1. **선 대신 공간.** 그룹 사이의 1px 선은 지우고 24px 간격을 둔다.
-2. **테두리 대신 배경.** 바탕은 zinc-950(`#09090b`), 카드는 한 단계 밝은 zinc-900(`#18181b`). 카드 외곽선은 0개.
-3. **레벨당 구분선 하나.** 카드 테두리와 행 구분선을 함께 그리지 않는다. 같은 레벨에는 한 겹만.
-4. **남은 선은 투명도 8%.** 1px, `rgba(255,255,255,0.08)`. 벽이 아니라 가이드다.
-5. **행 구분선은 56px 들여쓴다.** 행의 왼쪽 끝이 아니라 아이콘을 지나 글자가 시작하는 자리에서 시작해 오른쪽 끝까지 간다.
-6. **표는 가로선만.** 세로선과 외곽선을 지우고 머리 아래 가로선 하나만 남긴다. 구조는 정렬된 열이 보여 준다.
-7. **테두리는 상태에만.** 포커스와 선택에만 쓴다. 배지와 라벨은 채운 배경으로 한다.
-   - 예외: 입력창(검색, 텍스트 필드)은 테두리를 유지한다. 다크는 zinc-500(`#71717a`) 이상, 라이트는 `#767676` 이상으로 대비가 더 큰 색을 써서 배경과 3:1을 넘긴다.
-   - 입력창이 배경 채움만으로 구분된다면 테두리는 옅어도 된다. 3:1은 알아보는 단서가 테두리뿐일 때의 기준이다.
+1. **Space instead of lines.** Remove the 1px line between groups and leave a 24px gap.
+2. **Background instead of borders.** The background is zinc-950 (`#09090b`), and cards are zinc-900 (`#18181b`), one step lighter. Cards have 0 outlines.
+3. **One divider per level.** Don't draw both a card border and row dividers. The same level gets one layer only.
+4. **The lines that remain are 8% opaque.** 1px, `rgba(255,255,255,0.08)`. They are guides, not walls.
+5. **Indent row dividers by 56px.** A divider starts not at the left edge of the row but past the icon, where the text starts, and runs to the right edge.
+6. **Tables get horizontal lines only.** Remove the vertical lines and the outline, and keep just one horizontal line under the header. The aligned columns show the structure.
+7. **Borders are only for state.** Use them only for focus and selection. Badges and labels use a filled background.
+   - Exception: inputs (search, text fields) keep their border. In dark mode use zinc-500 (`#71717a`) or a color with more contrast, and in light mode `#767676` or a color with more contrast, so that it passes 3:1 against the background.
+   - If the background fill alone sets an input apart, its border can be faint. 3:1 applies when the border is the only cue for recognizing it.
 
-계산한 대비: `#71717a`는 zinc-950 위에서 4.12, zinc-900 위에서 3.67. `#767676`은 흰색 위에서 4.54. 한 단계 어두운 zinc-600(`#52525b`)은 zinc-900 위에서 2.29라 모자란다.
+Calculated contrast: `#71717a` is 4.12 on zinc-950 and 3.67 on zinc-900. `#767676` is 4.54 on white. One step darker, zinc-600 (`#52525b`) is 2.29 on zinc-900, which is not enough.
 
-2번과 4번은 다크 값만 정해져 있다. 라이트는 `assets/tokens.css`의 값(바탕 `#f5f5f7`, 카드 `#ffffff`, 선은 검정 8%)을 쓴다. 입력창 테두리 `--edge`는 라이트 `#6c6c70`, 다크 `#8e8e93`으로 둘 다 7번의 하한보다 대비가 크다. 제품에 이미 색이 있으면 그 색을 쓴다.
+Rules 2 and 4 give only dark values. For light mode, use the values in `assets/tokens.css` (background `#f5f5f7`, card `#ffffff`, lines 8% black). The input border `--edge` is `#6c6c70` in light mode and `#8e8e93` in dark mode, and both have more contrast than the minimum in rule 7. If the product already has colors, use those.
 
-## 있는 화면을 정리할 때
+## Cleaning up an existing screen
 
-선과 테두리만 다룬다. 화면 구조, 문구, 기능, 브랜드 색, 그림자, 라운드는 그대로 두고 새로 넣지도 않는다. 확인을 기다리지 않고 코드까지 고친 뒤 이 순서로 낸다.
+Touch only lines and borders. Leave the layout, wording, features, brand colors, shadows, and corner radius as they are, and don't add new ones. Don't wait for confirmation. Change the code, then deliver in this order.
 
-0. 채도 있는 색은 이 정리에서 바꾸지 않는다. 있으면 보고에만 적는다
-1. 규칙 번호 → 바꿀 선택자(또는 클래스) → 바꿀 값
-2. 수정한 전체 코드
-3. 7규칙별로 무엇을 지웠는지 한 줄씩. 해당하는 것이 없으면 없다고 쓴다
+0. Don't change saturated colors in this cleanup. If there are any, only mention them in the report
+1. Rule number → selector (or class) to change → new value
+2. The full changed code
+3. One line for each of the 7 rules on what you removed. If a rule had nothing to remove, say so

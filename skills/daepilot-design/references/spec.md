@@ -1,75 +1,75 @@
-# 규격
+# Spec
 
-px는 CSS px다. 모든 간격은 4의 배수다(줄 높이는 빼고).
+px means CSS px. All spacing is a multiple of 4 (line height is not included).
 
-## 글자
+## Text
 
-| 토큰 | 크기/줄 | 굵기 | 쓰는 자리 |
+| Token | Size/line | Weight | Where |
 |---|---|---|---|
-| `--t-display` | 28/38 | 700 | 화면의 주인공인 숫자나 문장. 한 화면에 하나 |
-| `--t-title` | 22/30 | 700 | 화면 제목. 큰 묶음이 나란히 있으면 그 제목들 |
-| `--t-head` | 17/24 | 700 | 카드 안의 제목, 대화 상자 제목. 묶음 제목이 22면 화면 이름은 이것 |
-| `--t-label` | 15/22 | 500 | 단추, 입력창 이름, 고른 것 |
-| `--t-body` | 15/22 | 400 | 화면에 놓이는 짧은 글, 목록, 표, 입력한 글 |
-| `--t-read` | 15/24 | 400 | 세 줄 넘게 읽는 글. 부품은 `.read`(폭 640까지) |
-| `--t-tag` | 13/18 | 500 | 배지, 오류 |
-| `--t-note` | 13/18 | 400 | 설명, 날짜, 표의 머리 |
+| `--t-display` | 28/38 | 700 | The number or sentence the screen is about. One per screen |
+| `--t-title` | 22/30 | 700 | Screen title. If large groups sit side by side, their headings |
+| `--t-head` | 17/24 | 700 | Headings inside cards, dialog titles. If group headings are 22, the screen name uses this |
+| `--t-label` | 15/22 | 500 | Buttons, input labels, the selected item |
+| `--t-body` | 15/22 | 400 | Short text on a screen, lists, tables, typed text |
+| `--t-read` | 15/24 | 400 | Text that runs longer than three lines. Use the `.read` part (up to 640 wide) |
+| `--t-tag` | 13/18 | 500 | Badges, errors |
+| `--t-note` | 13/18 | 400 | Descriptions, dates, table headers |
 
-크기만 고르면 굵기와 줄 높이는 따라온다. `font: var(--t-label)`처럼 통째로 쓰고 따로 적지 않는다.
+Pick the size, and the weight and line height come with it. Use the whole token, as in `font: var(--t-label)`. Don't set them separately.
 
-**굵기는 셋이고 뜻이 다르다.** 700은 "여기부터 보세요", 500은 "누를 수 있어요, 이것의 이름이에요", 400은 나머지다. 단추까지 굵으면 제목과 서로 목소리를 높여 아무것도 먼저 안 보인다. 본문 안에서 강조할 때도 700이 아니라 500이다. 한 문단에 한 번까지.
+**There are three weights, and each means something.** 700 says "look here first". 500 says "you can press this" or "this is its name". 400 is the rest. If buttons are bold too, they shout over the headings and nothing is seen first. For emphasis inside body text, also use 500, not 700. At most once per paragraph.
 
-**줄 높이는 둘이다.** 목록과 단추의 짧은 글은 좁아야 한 덩어리로 보이고, 길게 읽는 글은 벌어져야 다음 줄을 찾는다. 13px 글이 세 줄을 넘으면 설명이 아니라 읽는 글이다. `--t-read`로 바꾸거나 줄인다.
+**There are two line heights.** Short text in lists and buttons has to be tight to look like one block. Long text has to be looser so the eye can find the next line. If 13px text runs longer than three lines, it is not a description but reading text. Change it to `--t-read` or cut it.
 
-- 이보다 작은 글자는 없다. 크기는 28, 22, 17, 15, 13이 전부다.
-- 중요한 것이 여럿이면 순서를 매긴다. 첫째만 28, 나머지는 모두 22다. 똑같이 크게 하면 아무것도 안 보인다.
-- 자간은 건드리지 않는다(0). 기울임, 전부 대문자, 작은 영어 머리말을 쓰지 않는다.
-- 한글은 낱말 중간에서 줄을 바꾸지 않는다(`word-break: keep-all`, 부품에 들어 있다).
-- 숫자가 세로로 놓이면 `.num`(폭이 같은 숫자, 오른쪽 맞춤).
+- There is no smaller text. The sizes are 28, 22, 17, 15, 13, and nothing else.
+- If several things are important, rank them. Only the first is 28, and all the rest are 22. If they are all equally large, nothing stands out.
+- Don't touch letter spacing (0). Don't use italics, all caps, or a small eyebrow line above a heading.
+- Korean text does not break in the middle of a word (`word-break: keep-all`, already in the parts).
+- Numbers stacked in a column use `.num` (equal-width digits, right-aligned).
 
-### 글꼴
+### Font
 
-Pretendard 하나다. `assets/fonts`를 `tokens.css` 옆에 폴더째 옮긴다(2MB, 인터넷 없이도 나온다). 넣지 않으면 Windows에서는 맑은 고딕으로 보이는데, 거기에는 500이 없어 단추와 본문의 굵기가 같아진다.
+Pretendard, and only that. Copy the whole `assets/fonts` folder next to `tokens.css` (2MB, works without the internet). Without it, Windows falls back to Segoe UI, and to Malgun Gothic for Korean. Neither has a 500, so buttons and body text end up the same weight.
 
-- 사용권은 OFL-1.1이다. 앱에 넣어 팔아도 되지만 `LICENSE.txt`를 함께 넣는다. 글자를 덜어 내 파일을 줄이면 고친 글꼴이 되어 Pretendard라는 이름을 쓸 수 없으니 그대로 쓴다.
-- 파일 하나로 달라고 했으면 글꼴은 못 넣는다. 보는 컴퓨터의 글꼴로 나온다고 알린다.
-- 애플의 SF 글꼴은 파일을 넣거나 웹 글꼴로 내보내지 않는다.
+- The license is OFL-1.1. You can ship the font in an app you sell, but include `LICENSE.txt` with it. Removing characters to shrink the file makes it a modified font, which can't use the name Pretendard, so use the file as it is.
+- If the user asked for a single file, the font can't go in. Tell them the screen will use the fonts on the computer it is viewed on.
+- Don't bundle Apple's SF fonts as files or serve them as web fonts.
 
-## 간격
+## Spacing
 
-| 값 | 쓰는 자리 |
+| Value | Where |
 |---|---|
-| 4 | 아이콘과 숫자처럼 한 몸인 것 |
-| 8 | 이름과 입력창, 제목과 설명 |
-| 12 | 단추와 단추, 줄의 위아래 |
-| 16 | 줄의 양옆, 아이콘과 글자 |
-| 24 | 묶음과 묶음, 카드 안쪽 |
-| 32 | 창 가장자리 (좁은 화면은 16) |
-| 48 | 큰 덩어리 사이, 빈 화면의 위아래 |
+| 4 | Things that belong together, such as an icon and its number |
+| 8 | A label and its input, a heading and its description |
+| 12 | Between buttons, top and bottom of a row |
+| 16 | Left and right of a row, between an icon and text |
+| 24 | Between groups, inside a card |
+| 32 | Window edges (16 on a narrow screen) |
+| 48 | Between large blocks, above and below an empty state |
 
-안쪽 간격은 늘 바깥 간격보다 좁다. 그래야 선 없이도 묶음이 보인다.
+Inner spacing is always smaller than outer spacing. That is what makes groups visible without lines.
 
-## 크기
+## Sizes
 
-| 것 | 값 |
+| What | Value |
 |---|---|
-| 단추, 입력창 | 높이 36. 첫 화면의 큰 단추와 손가락으로 누르는 화면은 44 |
-| 누를 수 있는 것의 최소 | 28 × 28, 서로 12 떨어지게. 시간표와 달력처럼 붙어 있어야 하는 칸은 간격 대신 높이 36 이상 |
-| 목록 한 줄 | 최소 48. 아이콘 24, 글자는 56px에서 시작(16 + 24 + 16) |
-| 아이콘 | 24 칸에 선 굵기 1.5, 글자와 같은 색. 한 가지 세트만 쓴다. 정해진 것이 없으면 Lucide(ISC, npm `lucide-static`). 뜻을 더하지 않는 아이콘은 뺀다 |
-| 옆 메뉴 | 폭 240 |
-| 내용 | 읽는 화면 640, 설정 720, 표와 대시보드 1120까지 |
-| 대화 상자 | 폭 400, 단추는 오른쪽 아래, 가장 할 법한 것이 맨 오른쪽. 지우기를 확인할 때는 취소를 채운 단추로 맨 오른쪽에 |
+| Buttons, inputs | 36 high. 44 for the large button on a first screen and for touch screens |
+| Smallest thing you can press | 28 × 28, with 12 between them. Cells that have to touch, as in timetables and calendars, get a height of 36 or more instead of the gap |
+| One list row | At least 48. Icon 24, text starts at 56px (16 + 24 + 16) |
+| Icons | 1.5 stroke on a 24 grid, same color as the text. Use one set only. If none has been chosen, use Lucide (ISC, npm `lucide-static`). Leave out icons that add no meaning |
+| Side menu | 240 wide |
+| Content | Up to 640 for reading screens, 720 for settings, 1120 for tables and dashboards |
+| Dialog | 400 wide, buttons at the bottom right, the most likely one at the far right. When confirming a deletion, Cancel is the filled button at the far right |
 
-## 둥글기, 그림자, 움직임
+## Corners, shadow, motion
 
-- 단추와 입력창 8, 카드 12, 대화 상자 16. 겹칠 때 안쪽은 바깥 값에서 사이 간격을 뺀다(최소 4).
-- 그림자는 떠 있는 것(대화 상자, 메뉴)에만. 카드에는 없다.
-- 움직임은 150ms, 색과 투명도와 위치만. 저절로 반복되는 움직임은 정말 기다리는 중일 때만.
-- 흐림 유리(Liquid Glass)는 흉내 내지 않는다. 애플 기기의 시스템이 그리는 것이라 CSS로 따라 하면 티가 나고 느려진다.
+- 8 for buttons and inputs, 12 for cards, 16 for dialogs. When they nest, the inner radius is the outer one minus the gap between them (at least 4).
+- Shadows only on things that float (dialogs, menus). Cards have none.
+- Motion is 150ms, and only for color, opacity, and position. Motion that repeats by itself is only for when the person is really waiting.
+- Don't imitate blurred glass (Liquid Glass). The system draws it on Apple devices. Copied in CSS, it looks fake and runs slowly.
 
-## 꼭 있어야 하는 상태
+## States that must exist
 
-목록과 화면마다 넷을 그린다: 비었을 때, 불러오는 중, 안 됐을 때, 아주 많을 때. 단추와 입력창에는 올렸을 때, 초점, 못 누를 때. 초점은 2px 테두리다. 문서나 사진은 내용이므로 어두운 화면에서도 뒤집지 않고, 크게 보는 길을 둔다.
+Draw four for every list and screen: empty, loading, failed, and very many items. Buttons and inputs need hover, focus, and disabled. Focus is a 2px outline. Documents and photos are content, so don't invert them in dark mode, and give a way to view them large.
 
-되돌리기는 `.toast`로 화면 아래 가운데에 띄운다. 닫거나 다음 일을 할 때까지 둔다. 저절로 사라지면 놓친 사람은 되돌리지 못한다.
+Show undo in a `.toast` at the bottom center of the screen. Keep it there until the person closes it or does the next thing. If it goes away by itself, anyone who missed it can't undo.

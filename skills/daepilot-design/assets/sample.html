@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>회색 팔레트와 규격</title>
+<title>Gray palette and spec</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="parts.css">
 <style>
@@ -48,55 +48,55 @@ h1 { font: var(--t-display); }
   <symbol id="i-round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
 </svg>
 <div class="page">
-  <h1>회색 팔레트와 규격</h1>
+  <h1>Gray palette and spec</h1>
 
-  <section><h2>화면에 쓰면</h2>
+  <section><h2>On a screen</h2>
     <div class="pane app">
-      <nav aria-label="메뉴">
-        <p>회의 할 일</p>
-        <a href="#list" aria-current="page"><svg class="icon"><use href="#i-list"/></svg>할 일</a>
-        <a href="#list"><svg class="icon"><use href="#i-note"/></svg>메모</a>
-        <a href="#list"><svg class="icon"><use href="#i-gear"/></svg>설정</a>
+      <nav aria-label="Menu">
+        <p>Meeting to-dos</p>
+        <a href="#list" aria-current="page"><svg class="icon"><use href="#i-list"/></svg>To-dos</a>
+        <a href="#list"><svg class="icon"><use href="#i-note"/></svg>Notes</a>
+        <a href="#list"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
       </nav>
       <main id="list" class="stack" style="align-content:start">
-        <div class="head"><div><p class="big">급한 일 2건</p><p class="note">메모 14개에서 찾았어요. 회사 이름과 내용은 예시예요.</p></div><button class="btn solid">새 메모 읽기</button></div>
+        <div class="head"><div><p class="big">2 urgent to-dos</p><p class="note">Found in 14 notes. The shop and the details are made up.</p></div><button class="btn solid">Read new notes</button></div>
         <ul class="rows">
-          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>명함 문구 받기</p><p class="note">박 매니저, 12월 16일 전화 메모</p></div><span class="tag strong">오늘까지</span></li>
-          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>간판 견적 확인하기</p><p class="note">김 대표, 12월 2일 첫 회의</p></div><span class="tag warn">이틀 지남</span></li>
-          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>매장 사진 다시 찍기</p><p class="note">12월 11일 회의</p></div><span class="tag">금요일</span></li>
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>Get the wording for the business cards</p><p class="note">Call with the shop manager, Dec 16</p></div><span class="tag strong">Due today</span></li>
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>Check the sign quote</p><p class="note">First meeting with the owner, Dec 2</p></div><span class="tag warn">2 days late</span></li>
+          <li class="row"><svg class="icon"><use href="#i-round"/></svg><div class="main"><p>Retake the storefront photos once the scaffolding is down</p><p class="note">Meeting, Dec 11</p></div><span class="tag">Friday</span></li>
         </ul>
-        <div class="notice warn"><svg class="icon"><use href="#i-warn"/></svg><div><p style="font:var(--t-label)">메모 1개를 못 읽었어요</p><p class="note" style="color:inherit">‘12월 정리.docx’가 다른 프로그램에서 열려 있어요. 닫고 다시 읽어 주세요.</p></div><button class="btn">다시 읽기</button></div>
+        <div class="notice warn"><svg class="icon"><use href="#i-warn"/></svg><div><p style="font:var(--t-label)">Couldn’t read 1 note</p><p class="note" style="color:inherit">“December wrap-up.docx” is open in another program. Close it and read it again.</p></div><button class="btn">Read again</button></div>
       </main>
     </div>
   </section>
 
-  <section><h2>팔레트</h2><div class="two" data-both="swatches"></div></section>
-  <section><h2>글자</h2><div class="card" id="types"></div></section>
-  <section><h2>간격</h2><div class="card space" id="spaces"></div></section>
-  <section><h2>부품</h2><div class="two" data-both="parts"></div></section>
+  <section><h2>Palette</h2><div class="two" data-both="swatches"></div></section>
+  <section><h2>Text</h2><div class="card" id="types"></div></section>
+  <section><h2>Spacing</h2><div class="card space" id="spaces"></div></section>
+  <section><h2>Parts</h2><div class="two" data-both="parts"></div></section>
 </div>
 
 <template id="parts"><div class="stack">
-  <div class="actions" style="justify-content:flex-start"><button class="btn solid">저장</button><button class="btn">미리 보기</button><button class="btn plain">취소</button><button class="btn" disabled>보내기</button></div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn solid">Save</button><button class="btn">Preview</button><button class="btn plain">Cancel</button><button class="btn" disabled>Send</button></div>
   <div class="card stack">
-    <label class="field"><span>회사 이름</span><input class="input" placeholder="예: 온누리상사"></label>
-    <div class="field"><label class="field"><span>전화번호</span><input class="input" aria-invalid="true" value="010-1234"></label><p class="error"><svg class="icon"><use href="#i-warn"/></svg>숫자가 4개 모자라요</p></div>
-    <label class="line"><span>새 메모를 저절로 읽기</span><input class="switch" type="checkbox" checked></label>
-    <label class="line"><span>끝난 일도 보이기</span><input class="switch" type="checkbox"></label>
-    <div class="line"><span>묶어 보기</span><div class="seg"><button aria-pressed="true">날짜</button><button aria-pressed="false">사람</button></div></div>
+    <label class="field"><span>Company name</span><input class="input" placeholder="e.g. Harbor Street Bakery"></label>
+    <div class="field"><label class="field"><span>Phone number</span><input class="input" aria-invalid="true" value="312-555-01"></label><p class="error"><svg class="icon"><use href="#i-warn"/></svg>2 digits are missing</p></div>
+    <label class="line"><span>Read new notes automatically</span><input class="switch" type="checkbox" checked></label>
+    <label class="line"><span>Show finished to-dos</span><input class="switch" type="checkbox"></label>
+    <div class="line"><span>Group by</span><div class="seg"><button aria-pressed="true">Date</button><button aria-pressed="false">Person</button></div></div>
   </div>
-  <div class="card"><table class="table"><thead><tr><th>달</th><th class="num">맡은 일</th><th class="num">끝낸 일</th></tr></thead><tbody><tr><td>12월</td><td class="num">31</td><td class="num">24</td></tr><tr><td>11월</td><td class="num">28</td><td class="num">28</td></tr></tbody></table></div>
-  <div class="field"><p class="line"><span>메모 읽는 중</span><span class="note">14개 중 9개</span></p><div class="bar"><i style="width:64%"></i></div></div>
-  <div class="dialog"><h3>메모 3개를 지울까요?</h3><p class="note" style="margin-top:8px">지우면 되살릴 수 없어요.</p><div class="actions"><button class="btn danger">메모 3개 지우기</button><button class="btn">취소</button></div></div>
+  <div class="card"><table class="table"><thead><tr><th>Month</th><th class="num">Assigned</th><th class="num">Finished</th></tr></thead><tbody><tr><td>December</td><td class="num">31</td><td class="num">24</td></tr><tr><td>November</td><td class="num">28</td><td class="num">28</td></tr></tbody></table></div>
+  <div class="field"><p class="line"><span>Reading notes</span><span class="note">9 of 14</span></p><div class="bar"><i style="width:64%"></i></div></div>
+  <div class="dialog"><h3>Delete 3 notes?</h3><p class="note" style="margin-top:8px">You can’t get them back.</p><div class="actions"><button class="btn danger">Delete 3 notes</button><button class="btn">Cancel</button></div></div>
 </div></template>
 
 <script>
 {
-  const swatches = [["bg", "바탕", "#f5f5f7", "#09090b"], ["card", "카드", "#ffffff", "#18181b"], ["raised", "떠 있는 면", "#ffffff", "#242426"], ["fill", "단추, 고른 줄", "#e5e5ea", "#3a3a3c"], ["fill-press", "누를 때", "#d1d1d6", "#48484a"], ["over-fill", "고른 쪽", "#ffffff", "#636366"], ["edge", "입력창 테두리", "#6c6c70", "#8e8e93"], ["text-2", "설명 글자", "#6c6c70", "#aeaeb2"], ["text", "글자, 주된 단추", "#1c1c1e", "#f5f5f7"], ["warn", "경고에만", "#e9152d", "#ff6165"]]; // design-ok: 값을 글로 보여 준다
+  const swatches = [["bg", "Background", "#f5f5f7", "#09090b"], ["card", "Card", "#ffffff", "#18181b"], ["raised", "Floating surface", "#ffffff", "#242426"], ["fill", "Button, selected row", "#e5e5ea", "#3a3a3c"], ["fill-press", "On press", "#d1d1d6", "#48484a"], ["over-fill", "Chosen side", "#ffffff", "#636366"], ["edge", "Input border", "#6c6c70", "#8e8e93"], ["text-2", "Description text", "#6c6c70", "#aeaeb2"], ["text", "Text, main button", "#1c1c1e", "#f5f5f7"], ["warn", "Warnings only", "#e9152d", "#ff6165"]]; // design-ok: shows the values as text
   const both = { swatches: (dark) => swatches.map(([n, use, l, d]) => `<div class="swatch"><i style="background:var(--${n})"></i><span>${use}<br><span class="note">--${n}</span></span><span class="note">${dark ? d : l}</span></div>`).join(""), parts: () => document.getElementById("parts").innerHTML };
   for (const el of document.querySelectorAll("[data-both]"))
     el.innerHTML = ["light", "dark"].map((t) => `<div class="pane ${t}">${both[el.dataset.both](t === "dark")}</div>`).join("");
-  document.getElementById("types").innerHTML = [["display", "오늘까지 2건", "28/38 · 700"], ["title", "화면 제목", "22/30 · 700"], ["head", "카드와 대화 상자의 제목", "17/24 · 700"], ["label", "단추, 입력창 이름, 고른 것", "15/22 · 500"], ["body", "화면에 놓이는 짧은 글", "15/22 · 400"], ["read", "세 줄 넘게 읽는 글은 줄 사이를 조금 더 벌려요. 눈이 한 줄을 끝내고 다음 줄의 처음을 찾아가야 하기 때문이에요. 목록과 단추에서는 줄 사이가 좁아야 한 덩어리로 보여요. 그래서 같은 15px이라도 줄 높이가 둘이에요.", "15/24 · 400"], ["tag", "배지와 오류", "13/18 · 500"], ["note", "날짜와 설명", "13/18 · 400"]].map(([n, t, v]) => `<div class="type"><span style="font:var(--t-${n});max-width:640px">${t}</span><span class="note">${v}</span></div>`).join("");
+  document.getElementById("types").innerHTML = [["display", "2 due today", "28/38 · 700"], ["title", "Screen title", "22/30 · 700"], ["head", "Card and dialog titles", "17/24 · 700"], ["label", "Buttons, input labels, the selected item", "15/22 · 500"], ["body", "Short text on a screen", "15/22 · 400"], ["read", "Text that runs longer than three lines gets a little more space between its lines, because the eye has to finish one line and find the start of the next. In lists and buttons the lines sit closer, so that they look like one block. That is why the same 15px has two line heights.", "15/24 · 400"], ["tag", "Badges and errors", "13/18 · 500"], ["note", "Dates and descriptions", "13/18 · 400"]].map(([n, t, v]) => `<div class="type"><span style="font:var(--t-${n});max-width:640px">${t}</span><span class="note">${v}</span></div>`).join("");
   document.getElementById("spaces").innerHTML = [4, 8, 12, 16, 24, 32, 48].map((n) => `<div><i style="width:${n}px;height:${n}px"></i><span class="note">${n}</span></div>`).join("");
 }
 </script>
