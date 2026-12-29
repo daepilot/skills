@@ -27,7 +27,7 @@ The two below don't stand alone. Add them to one of the forms above.
 | Form | Watch for | Checked with this skill |
 |---|---|---|
 | Command-line tool | The consent dialog shows the path of Node, not of the app. daepilot recognizes an app by the path of its program, so it can't tell the app from another script that runs on the same Node. Not suited to an app you give to others | On Linux |
-| Browser page | Listen only on `127.0.0.1` and check Host and Origin. Without that, any site can use the user's AI | On Linux |
+| Browser page | Consent is by the path of Node, as with a command-line tool. Listen only on `127.0.0.1` and check Host and Origin. Without that, any site can use the user's AI | On Linux |
 | Desktop app | The installer is about 110 MB. If it isn't signed, Windows warns the first time. If the install location changes, the user is asked for consent again | The window and the packaged app, on Linux. The Windows installer has only been built |
 | Editor extension | Consent is remembered by the path of the program. Inside an editor, other extensions may have the same path, so check that first | Not tried |
 | daepilot extension | It stops when the computer is off. It needs Node on the user's computer, or it has to be bundled into a program that runs by itself | Not tried with this skill |

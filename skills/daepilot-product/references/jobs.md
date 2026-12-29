@@ -4,7 +4,7 @@ daepilot's `docs/guide.md` is the authority on exact usage. The SDK may still ch
 
 | Kind | `grants` | Section in guide.md |
 |---|---|---|
-| Answer only | Leave it out (the default is `run`) | Data instead of text |
+| Answer only | `run` (the default when you leave it out) | Data instead of text |
 | Read-only folder work | `run`, `folder` | Only read |
 | Folder work with approval | `run`, `folder` (also `process`, to ask for approval in the app's window) | Work in a folder |
 | Extensions | `extension` | An extension |
@@ -35,14 +35,14 @@ This is what becomes what when you build a new app for work that was done with a
 
 ## Read-only folder work
 - The agent can only read and search files. **It can't run commands.** If you need something like `git log`, the app gets it itself and puts it in the prompt.
-- Nobody is asked anything, so this suits work that nobody watches and files that came from someone else. But do it only with an agent whose `hold` is `strict`. A `loose` agent (opencode, copilot, antigravity) may follow plugins or instructions in the folder, so don't use one on a folder that someone else filled.
+- Nobody is asked anything, so this suits work that nobody watches and files that came from someone else. Use an agent whose `hold` is `strict`. A `loose` one (opencode, copilot, antigravity) may follow plugins or instructions in the folder: only for the user's own folder, when they chose that agent, and never for one that someone else filled.
 - **Photos and PDFs are read this way too.** The app puts the files it was given in a temporary folder and hands over that folder. We checked directly that Claude Code's read tool reads PNG and PDF (2026-12-28), but haven't tried it through daepilot yet, so look at that first in the Probe.
 - Only some agents can do this. Claude Code can, and **Codex can't** (it reads by running commands). Look at `readOnly.hold` in `agents()`. If the user chose an agent that can't, tell them so.
 - What the agent read can show up in its answer.
 - With many files, start with about 10, write down the time it took and the files it left out (`unread`), and go up from there. How many it can handle depends on the agent, the plan and the files, so don't guess. If you split the work into several tasks, only the unfinished ones have to be redone after an interruption.
 
 ## Folder work with approval
-- Claude Code is the only agent that does this work within the promised limits (`strict`). Codex and others are `loose`: they run only when the app names the agent and passes `loose: true`, and the user agrees once more in a dialog.
+- Claude Code is the only agent that does this work within the promised limits (`strict`). pi can't do it at all. Codex and the others are `loose`: they run only when the app names the agent and passes `loose: true`, and the user agrees once more in a dialog.
 - Without `process`, the daemon asks in its own dialog. There is nothing to build, so start with this.
 - With `process`, the app can ask for approval in its own window, but the grant lets it run any program, and the user is told so. Ask for it only when you need it.
 - Show all of `input` on the approval screen. That is exactly what the user is allowing.
@@ -59,7 +59,7 @@ This is what becomes what when you build a new app for work that was done with a
 
 ## For all of them
 - Connect when the user has **pressed "Continue with daepilot"** on the first screen (`steps/3-connect.md`).
-- The consent dialog can be hidden behind other windows. In `onAsking`, show "Please check the consent dialog".
+- The consent dialog can be hidden behind other windows. In `onAsking`, tell the user to look for it. The connect screen does this at `asking`.
 - After a refusal, the app must not ask again by itself. Offer a button.
 - Tell errors apart by `kind`, not by the message. In Electron, `kind` is lost on the way through ipc, so return it as a value.
 - A task outlives the app. For a long one, store `task.id` and attach to it again later. Stop a short one when the window closes, if nobody will be there to see the result.

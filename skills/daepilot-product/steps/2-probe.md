@@ -27,7 +27,7 @@ If the user says no, change the AI's job or drop the idea. Dropping it here is n
 
 ## When you can't run it here
 
-If there is no real data, ask for it in the first message of this step. If there is output from doing the job by hand or with another AI, ask for that too and compare. Tell the user that the data goes to the AI company. Do what follows when you can't get the data, when daepilot isn't here, or when there is no screen on which to click the consent dialog. Don't go on to step 3 because the tests with the scripted agent passed. You still don't know whether the core works. Hand over what suits the place where it will run, and **stop there.**
+If there is no real data, ask for it in the first message of this step. If there is output from doing the job by hand or with another AI, ask for that too and compare. Tell the user that the data goes to the AI company. Do what follows when you can't get the data, when no coding agent is logged in on this computer, or when there is no screen on which to click the consent dialog. Don't go on to step 3 because the tests with the scripted agent passed. You still don't know whether the core works. Hand over what suits the place where it will run, and **stop there.**
 
 | Where it will run | What to hand over |
 |---|---|

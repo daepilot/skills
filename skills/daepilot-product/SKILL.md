@@ -19,7 +19,7 @@ If the product folder has a `product.md`, read it first and carry on from there.
 
 ## Steps
 
-Read only the file for the current step. Do not open the next file until the "Move on when" condition is written down as met in `product.md`.
+Read only the file for the current step. Do not open the next file until the "Move on when" condition is written down as met in `product.md`, unless the current one sends you there for something.
 
 | Step | File | Move on when |
 |---|---|---|
@@ -37,7 +37,7 @@ To judge whether a finished app is useful, read only 1 and 6.
 
 - `references/forms.md`: when choosing the app form
 - `references/jobs.md`: when choosing the kind of task to give daepilot
-- `references/traps.md`: before you handle money, dates, input fields, saving or Electron
+- `references/traps.md`: before you handle the AI's answers, personal data, input fields, money, dates, saving, Electron or tests
 - `assets/starter/`: the starter, with the connect screen, the Probe and tests. It runs on the command line, in a browser, and on the desktop (up to a Windows installer). The connect screen is the same in every daepilot app
 - daepilot's `docs/guide.md`: the reference for using the SDK. Where it differs from what is written here, the guide is right. If you can't see it, write down that you didn't
 
@@ -45,4 +45,4 @@ To judge whether a finished app is useful, read only 1 and 6.
 
 - Write what you assumed in `product.md`, and put it near the top when you report. If the user asked something, that answer comes first.
 - Make small decisions yourself. The user decides the AI's job. Ask one thing at a time.
-- Talk to the user, write `product.md`, and write the app's own text in the user's language, whatever language these files are in.
+- Talk to the user, write `product.md`, and write the app's own text in the user's language, whatever language these files are in. Keep the headings of `product.md` as they are, because the steps refer to them.

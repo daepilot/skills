@@ -11,7 +11,7 @@ The connect screen is **the same in every daepilot app.** Many apps use the same
 - Change only `app.ts` to suit the product: the name, the language, and one line on what leaves this computer. Make that line true. The screen has words in English and Korean; for another language, `assets/starter/README.md` says where to add them.
 - **It is as short as "Sign in with Google".** On a small card: one line of title, one button, one line of small text, and no more. Don't add explanations, lists or a progress display. The product shows what the app does, not the connect screen.
 - `connect-screen.ts` is a self-contained part called `<daepilot-connect>`. Put it in any UI framework and the styles don't mix. Give it the current step as `step` and it draws that step. It fires the events `connect` and `cancel`.
-- If something is wrong with its words or its look, don't fix it in one app only. Tell the user to report it as an [issue](https://github.com/daepilot/daepilot_skill/issues). A fix goes into apps made after the skill is updated. The connect screen is copied into each app, so apps already made don't change by themselves. In those apps, replace `connect-screen.ts`, `steps.ts` and `onboard.ts` with the new ones. It is MIT, so if the user insists on changing it, don't stop them. Even then, keep the line that says what leaves the computer, and keep the app from asking again by itself after a refusal.
+- If something is wrong with its words or its look, don't fix it in one app only. Tell the user to report it as an [issue](https://github.com/daepilot/daepilot_skill/issues). A fix goes into apps made after the skill is updated. The connect screen is copied into each app, so apps already made don't change by themselves. In those apps, replace `connect-screen.ts`, `steps.ts` and `onboard.ts` with the new ones, and carry over the words of any language you added to `steps.ts`. It is MIT, so if the user insists on changing it, don't stop them. Even then, keep the line that says what leaves the computer, and keep the app from asking again by itself after a refusal.
 
 ## Where each app form opens it
 
@@ -31,6 +31,7 @@ Delete the files for the forms you don't use. If you changed the shape of the an
 | Step | When | What to show |
 |---|---|---|
 | `intro` | At the start | Button: "Continue with daepilot". Small text: what goes to the AI company |
+| `connecting` | The button was pressed | That it is connecting |
 | `asking` | The consent dialog is up | That they should choose "Yes" in that dialog. "Cancel" |
 | `denied` | They refused | Trying again, only by a button. The app never asks again by itself |
 | `install` | There is no coding agent | A button to the official install guide. That it can't be used on the free plan |
@@ -45,7 +46,7 @@ Delete the files for the forms you don't use. If you changed the shape of the an
 - **Don't build a Claude login into the app.** That means no login window, no "Log in with Claude" button, and no field that takes a token. Claude Code's official documentation (`https://code.claude.com/docs/en/legal-and-compliance`, read 2026-12-27) forbids other people's apps from including a Claude login, and from collecting or relaying login credentials. It doesn't stop the user from logging in directly to the unmodified Claude Code. If the app is for other people, there are more open questions (the terms in `steps/7-ship.md`).
 - Don't install it for them either. Open the official guide.
 - `watch` only checks whether it is done. When the user finishes outside the app and comes back, the app has already moved on by itself. The daemon looks again every 20 seconds, so it can be late by that much. Keep a small "Check again" for when the watching has been cut off.
-- A paid plan or a Console account is needed. Say so at the `install` step.
+- Claude Code needs a paid plan or a Console account. The screen says only that the free plan won't do; say the rest in the text that introduces the app.
 
 ## Keep to these
 

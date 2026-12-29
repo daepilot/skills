@@ -28,7 +28,7 @@ Read `references/forms.md` and recommend one. Give the reason in one line. Don't
 |---|---|
 | The AI's job is in the request | Go to step 2 without asking. In two or three lines, tell the user the form you recommend and what you assumed (including values that change the result, such as the direction of a translation). If there is no real data, ask for it in the same message |
 | You can't see the AI's job | Come up with candidates and have the user choose **once** |
-| They chose, or told you to just go ahead, or told you from the start not to ask | Ask nothing more. Settle whatever is open the way you would recommend, and write it under "What I assumed" |
+| They chose, or the AI's job is clear and they told you not to ask | Ask nothing more. Settle whatever is open the way you would recommend, and write it under "What I assumed" |
 | They want it built with no job for the AI | Say that daepilot isn't needed, and end this skill. If they like, build it as a regular app |
 
 - "You decide" and "report later" are permission for small decisions. If you can't see the AI's job, have the user choose once even if they said this.
