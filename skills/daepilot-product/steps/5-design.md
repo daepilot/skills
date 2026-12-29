@@ -45,3 +45,5 @@ Take only the layout and the order. Don't take logos, pictures, text or colors. 
 | Give each screen a character of its own | Leave out the connect screen (`<daepilot-connect>`). It has to be the same in every daepilot app |
 
 Generating images can cost money, so do it only when the user says to. Make before-and-after videos, too, only when the user wants them.
+
+**Show the user pictures of the screens with their own data in them, and end your turn.** Make the installer only after they have answered: it takes minutes each time, and what they say about the screens changes it.
