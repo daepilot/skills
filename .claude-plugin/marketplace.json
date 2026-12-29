@@ -1,12 +1,12 @@
 {
   "name": "daepilot",
   "owner": { "name": "daepilot" },
-  "metadata": { "description": "daepilot으로 제품을 만드는 스킬" },
+  "metadata": { "description": "Skills for understanding daepilot and building apps on it" },
   "plugins": [
     {
       "name": "daepilot",
       "source": "./",
-      "description": "daepilot 기반 제품의 기획, 연결 화면, 디자인, 검증. 스킬 daepilot-product와 daepilot-design"
+      "description": "Know what daepilot is and build apps on it. Skills: daepilot-about, daepilot-product, daepilot-design"
     }
   ]
 }
