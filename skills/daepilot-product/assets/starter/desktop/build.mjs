@@ -1,9 +1,9 @@
-// 데스크톱 앱으로 묶는다.
-//   node desktop/build.mjs                 build/만 만든다. npx electron build 로 켠다
-//   node desktop/build.mjs win [--fast]    윈도우 설치 파일까지: release/. 리눅스에서도 된다. 몇 분 걸린다. --fast는 확인용(크기가 두 배)
-//   node desktop/build.mjs linux           release/linux-unpacked. node desktop/check.mjs packed가 이것을 본다. 남에게 주지 않는다
-// 묶을 때는 DAEPILOT_BIN이 그 운영체제용 daepilot 프로그램이어야 한다(윈도우면 daepilot.exe).
-// 설치 파일은 NSIS의 makensis가 만든다: 우분투 apt-get install nsis, 윈도우 nsis.sourceforge.io
+// Packs the desktop app.
+//   node desktop/build.mjs                 only makes build/. Start it with npx electron build
+//   node desktop/build.mjs win [--fast]    the Windows installer too: release/. Works on Linux as well. Takes a few minutes. --fast is for a look (twice the size)
+//   node desktop/build.mjs linux           release/linux-unpacked, for node desktop/check.mjs packed. Not to be given to anyone
+// For packing, DAEPILOT_BIN must be the daepilot program for that system (daepilot.exe for Windows).
+// The installer is made by makensis of NSIS: apt-get install nsis on Ubuntu, nsis.sourceforge.io on Windows
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -25,18 +25,18 @@ await bundle({ ...common, entryPoints: { page: "page.ts" }, platform: "browser",
 
 const html = readFileSync(join(root, "index.html"), "utf8");
 const script = '<script type="module" src="/page.ts"></script>';
-if (!html.includes(script)) throw new Error(`index.html에 ${script} 줄이 있어야 해요`);
+if (!html.includes(script)) throw new Error(`index.html must have the line ${script}`);
 const rules = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'" />`;
 writeFileSync(join(out, "index.html"), html.replace(script, `${rules}\n    <script defer src="page.js"></script>`));
 for (const name of readdirSync(root)) if (name.endsWith(".css") || name === "fonts") cpSync(join(root, name), join(out, name), { recursive: true });
-// productName이 자료 폴더의 이름이 된다. 나중에 바꾸면 사용자의 자료를 못 찾는다
+// productName names the folder of the user's data. Change it later and the app can't find that data
 writeFileSync(join(out, "package.json"), JSON.stringify({ name: app.id, productName: app.name, version, description: app.name, author: app.id, type: "module", main: "main.mjs" }));
 
 if (system) {
   const program = process.env.DAEPILOT_BIN;
-  if (!program || !existsSync(program) || program.endsWith(".exe") !== (system === "win")) throw new Error(`DAEPILOT_BIN에 ${system}용 daepilot 프로그램의 경로를 적어 주세요`);
+  if (!program || !existsSync(program) || program.endsWith(".exe") !== (system === "win")) throw new Error(`Set DAEPILOT_BIN to the path of the daepilot program for ${system}`);
   const icon = join(root, "icon.png");
-  if (!existsSync(icon)) console.warn("icon.png(256×256)가 없어 Electron의 기본 아이콘으로 나가요");
+  if (!existsSync(icon)) console.warn("No icon.png (256×256), so the app gets Electron's default icon");
   const { build, Platform, Arch } = await import("electron-builder");
   const electronVersion = createRequire(import.meta.url)("electron/package.json").version;
   await build({
@@ -49,9 +49,9 @@ if (system) {
       directories: { output: join(root, "release") },
       files: ["**/*"],
       extraResources: [{ from: program, to: `daepilot/daepilot${system === "win" ? ".exe" : ""}` }],
-      // runAsNode가 켜져 있으면 아무 스크립트나 이 앱인 척 사용자의 AI를 쓸 수 있다
+      // With runAsNode on, any script could pass for this app and use the user's AI
       electronFuses: { runAsNode: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: system === "linux" },
-      electronLanguages: ["ko", "en-US"],
+      electronLanguages: [...new Set(["en-US", app.language === "en" ? "en-US" : app.language])],
       npmRebuild: false,
       icon: existsSync(icon) ? icon : undefined,
       win: { signExecutable: false },
@@ -61,7 +61,7 @@ if (system) {
 }
 
 function installer(from, icon) {
-  // 지울 때는 설치하며 넣은 것만 지운다
+  // Uninstalling removes only what the installer put there
   const inside = readdirSync(from, { recursive: true, withFileTypes: true });
   const at = (e) => `"$INSTDIR\\${relative(from, join(e.parentPath, e.name)).replaceAll("/", "\\")}"`;
   const files = inside.filter((e) => !e.isDirectory()).map((e) => `Delete ${at(e)}`);
@@ -69,13 +69,13 @@ function installer(from, icon) {
   writeFileSync(join(out, "remove.nsh"), `\ufeff${[...files, ...folders.sort((a, b) => b.length - a.length)].join("\n")}\n`);
   if (icon) writeFileSync(join(out, "icon.ico"), ico(readFileSync(icon)));
   const to = join(root, "release", `${app.id}-setup-${version}.exe`);
-  const define = { NAME: app.name, ID: app.id, VERSION: version, FROM: from, OUT: to, REMOVE: join(out, "remove.nsh"), ...(process.argv.includes("--fast") && { FAST: 1 }), ...(icon && { ICON: join(out, "icon.ico") }) };
+  const define = { NAME: app.name, ID: app.id, VERSION: version, FROM: from, OUT: to, REMOVE: join(out, "remove.nsh"), LANGUAGE: app.language, ...(process.argv.includes("--fast") && { FAST: 1 }), ...(icon && { ICON: join(out, "icon.ico") }) };
   const args = ["-V2", "-INPUTCHARSET", "UTF8", ...Object.entries(define).map(([k, v]) => `-D${k}=${v}`), join(import.meta.dirname, "installer.nsi")];
   execFileSync("makensis", args, { stdio: "inherit", env: { ...process.env, ...(process.platform !== "win32" && { LC_ALL: "C.UTF-8" }) } });
   console.log(`${to} (${Math.round(statSync(to).size / 1e6)}MB)`);
 }
 
-/** PNG를 그대로 담은 ICO */
+/** An ICO that holds the PNG as it is */
 function ico(png) {
   const head = Buffer.alloc(22);
   for (const [value, where] of [[1, 2], [1, 4], [1, 10], [32, 12]]) head.writeUInt16LE(value, where);

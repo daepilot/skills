@@ -1,11 +1,11 @@
-// <daepilot-connect>: 모든 daepilot 앱이 같이 쓰는 연결 화면. 앱의 모양과 섞이지 않는다. 고치지 않고 쓴다.
+// <daepilot-connect>: the connect screen that every daepilot app shares. The look of the app doesn't mix with it. Use it unchanged.
 //   el.app = app; el.step = step;
-//   el.addEventListener("connect", (e) => …)   계속하기, 다시 확인. e.detail.chosen: 고른 에이전트의 id
-//   el.addEventListener("cancel", …)           허락 창을 두고 그만두기
+//   el.addEventListener("connect", (e) => …)   Continue, Check again. e.detail.chosen: the id of the agent they picked
+//   el.addEventListener("cancel", …)           leaves while the consent dialog is still up
 import type { App } from "./app.ts";
-import { say, waits, type Step } from "./steps.ts";
+import { say, waits, words, type Step } from "./steps.ts";
 
-// 값은 daepilot-design 스킬의 tokens.css와 같다. 앱마다 같아야 해서 앱의 색을 따르지 않고 여기 적는다. 카드에 외곽선이 없으므로 바탕은 카드보다 한 단계 어두워야 한다
+// The values are those of tokens.css in the daepilot-design skill. They stand here, not taken from the app, because the screen is the same in every app. The card has no outline, so the page behind it must be one step darker
 const css = `
 :host { --page: #fff; --text: #1c1c1e; --quiet: #6c6c70; --fill: #e5e5ea; --press: #d1d1d6;
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
@@ -41,7 +41,7 @@ function make(tag: string, text = "", name = ""): HTMLElement {
 export class ConnectScreen extends HTMLElement {
   #app: App | undefined;
   #step: Step = { at: "intro" };
-  // 화면 읽기 프로그램이 바뀐 것을 읽으려면 제목은 같은 요소로 남아 있어야 한다
+  // The title must stay the same element, or screen readers don't announce the change
   #title = make("h2");
   #mark = make("p", "daepilot", "mark");
   #note = make("p", "", "note");
@@ -70,7 +70,7 @@ export class ConnectScreen extends HTMLElement {
     const { title, note = "", button, link } = say(step, this.#app);
     this.#title.textContent = title;
     this.#note.textContent = note;
-    this.#mark.hidden = step.at === "intro"; // 단추에 이미 있다
+    this.#mark.hidden = step.at === "intro"; // the button already says it
     this.#wait.hidden = step.at !== "connecting" && step.at !== "asking" && !waits(step);
     this.#buttons.replaceChildren();
     if (button) this.#add(button, "main", "connect");
@@ -80,15 +80,15 @@ export class ConnectScreen extends HTMLElement {
       this.#buttons.append(a);
     }
     if (step.at === "loose") for (const { id, name } of step.agents) this.#add(name, "", "connect", id);
-    if (waits(step)) this.#add("다시 확인", "plain", "connect");
-    if (step.at === "asking") this.#add("취소", "plain", "cancel");
+    if (waits(step)) this.#add(words(this.#app).again, "plain", "connect");
+    if (step.at === "asking") this.#add(words(this.#app).cancel, "plain", "cancel");
     this.#buttons.hidden = !this.#buttons.childElementCount;
   }
 
   #add(text: string, look: string, event: string, chosen?: string) {
     const button = make("button", text, look);
     button.onclick = () => {
-      // 두 번 눌러도 한 번만
+      // a double click counts once
       for (const b of this.#buttons.querySelectorAll("button")) b.disabled = true;
       this.dispatchEvent(new CustomEvent(event, { detail: { chosen } }));
     };

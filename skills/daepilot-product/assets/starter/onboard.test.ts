@@ -16,7 +16,7 @@ async function on(options: Options, f: (daemon: TestDaemon, seen: string[], show
   const seen: string[] = [];
   try {
     await f(daemon, seen, (step) => {
-      assert.ok(say(step, product).title);
+      for (const language of ["en", "ko"] as const) assert.ok(say(step, { ...product, language }).title);
       seen.push(step.at);
     });
   } finally {
@@ -25,11 +25,11 @@ async function on(options: Options, f: (daemon: TestDaemon, seen: string[], show
 }
 
 for (const [name, options, at] of [
-  ["AI가 없다", { agents: [] }, "install"],
-  ["이 일을 못 맡기는 AI뿐이다", { agents: ["droid"] }, "unfit"],
-  ["로그인이 안 됐다", { loggedIn: false }, "login"],
-  ["제한을 다 못 지키는 AI뿐이다", { agents: ["copilot"] }, "loose"],
-  ["되는 AI를 알아서 고른다", { agents: ["copilot", "claude"] }, "ready"],
+  ["no agent", { agents: [] }, "install"],
+  ["only an agent that can't do this work", { agents: ["droid"] }, "unfit"],
+  ["not logged in", { loggedIn: false }, "login"],
+  ["only an agent that can't be held to all limits", { agents: ["copilot"] }, "loose"],
+  ["picks one that can by itself", { agents: ["copilot", "claude"] }, "ready"],
 ] as const satisfies [string, { agents?: string[]; loggedIn?: boolean }, string][])
   test(name, () =>
     on({ ...options } as Options, async (_daemon, seen, show) => {
@@ -44,7 +44,7 @@ for (const [name, options, at] of [
     }),
   );
 
-test("거절하면 멈추고, 다시 누르면 된다", () =>
+test("a no stops it, and pressing again works", () =>
   on({}, async (daemon, seen, show) => {
     daemon.consent = "deny";
     assert.equal((await onboard(app, "readOnly", show)).step.at, "denied");
@@ -53,13 +53,13 @@ test("거절하면 멈추고, 다시 누르면 된다", () =>
     assert.equal(step.at, "ready");
     assert.deepEqual(seen, ["connecting", "asking", "denied", "connecting", "asking", "ready"]);
     await daepilot!.close();
-    // 한 번 허락한 앱에는 다시 묻지 않는다
+    // an app that was allowed isn't asked about again
     seen.length = 0;
     await (await onboard(app, "readOnly", show)).daepilot!.close();
     assert.deepEqual(seen, ["connecting", "ready"]);
   }));
 
-test("허락 창을 두고 그만둘 수 있다", () =>
+test("can be left while the consent dialog is up", () =>
   on({}, async (daemon, _seen, show) => {
     daemon.consent = "wait";
     const stop = new AbortController();
@@ -70,23 +70,23 @@ test("허락 창을 두고 그만둘 수 있다", () =>
     assert.equal(step.at, "intro");
   }));
 
-test("daepilot을 켤 수 없다", async () => {
+test("daepilot can't be started", async () => {
   await on({}, async () => {});
   const { step } = await onboard({ ...app, program: "/none" }, "readOnly", () => {});
   assert.equal(step.at, "failed");
 });
 
-test("일을 하다 로그인이 풀리면 그 자리로 돌아간다", () => {
+test("goes back to the login step when the login is lost during work", () => {
   assert.equal(back(new DaepilotError("agent_login", "x"))?.at, "login");
   assert.equal(back(new DaepilotError("agent_limit", "x")), undefined);
 });
 
-test("설치하고 로그인하면 저절로 다음으로 간다", { skip: process.platform === "win32" }, () =>
+test("moves on by itself after an install and a login", { skip: process.platform === "win32" }, () =>
   on({ agents: [] }, async (daemon, seen, show) => {
     const { daepilot, step } = await onboard(app, "readOnly", show);
     const file = join(dirname(daemon.home), "bin", "claude");
     const loggedIn = `${file}.in`;
-    // 사용자가 앱 밖에서 하는 일
+    // what the user does outside the app
     const outside = setInterval(() => {
       if (seen.at(-1) === "install" && !existsSync(file))
         writeFileSync(file, `#!/bin/sh\n[ "$1" = auth ] && { [ -e "${loggedIn}" ] && echo '{"loggedIn":true}' || echo '{"loggedIn":false}'; } || echo "9.9.9 (Claude Code)"\n`, { mode: 0o755 });

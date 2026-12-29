@@ -1,5 +1,5 @@
-; 사용자 폴더에 설치하는 설치 마법사. 관리자 권한이 필요 없다.
-; 설치하는 자리가 늘 같아야 판을 올려도 daepilot이 허락을 다시 묻지 않는다. 그래서 폴더를 고르게 하지 않는다.
+; An installer into the user's own folder. Needs no administrator.
+; The place must stay the same, or daepilot asks for consent again after an update. So the user can't choose the folder.
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
@@ -25,14 +25,22 @@ BrandingText " "
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
+!if "${LANGUAGE}" == "ko"
 !insertmacro MUI_LANGUAGE "Korean"
+!define SETUP "${NAME} 설치"
+!define OPEN "${NAME}이(가) 켜져 있어요. 앱을 닫고 다시 시도를 눌러 주세요."
+!else
+!insertmacro MUI_LANGUAGE "English"
+!define SETUP "${NAME} Setup"
+!define OPEN "${NAME} is open. Close it, then press Retry."
+!endif
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey /LANG=1042 "ProductName" "${NAME}"
-VIAddVersionKey /LANG=1042 "FileDescription" "${NAME} 설치"
-VIAddVersionKey /LANG=1042 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=1042 "LegalCopyright" " "
+VIAddVersionKey /LANG=0 "ProductName" "${NAME}"
+VIAddVersionKey /LANG=0 "FileDescription" "${SETUP}"
+VIAddVersionKey /LANG=0 "FileVersion" "${VERSION}"
+VIAddVersionKey /LANG=0 "LegalCopyright" " "
 
-; 켜져 있으면 실행 파일을 바꿀 수 없다. 닫아 달라고 하고, 억지로 끄지 않는다.
+; While the app is open its program can't be replaced. Ask to close it; never kill it.
 !macro WaitClosed UN
 Function ${UN}WaitClosed
   again:
@@ -43,7 +51,7 @@ Function ${UN}WaitClosed
     IfSilent 0 +3
       SetErrorLevel 2
       Abort
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${NAME}이(가) 켜져 있어요. 앱을 닫고 다시 시도를 눌러 주세요." IDRETRY again
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${OPEN}" IDRETRY again
     Abort
   closed:
     FileClose $0
@@ -72,7 +80,7 @@ Section
   WriteRegDWORD HKCU "${KEY}" "EstimatedSize" $0
 SectionEnd
 
-; 앱만 지운다. 적어 둔 자료(AppData)는 남긴다. 설치 때 넣은 것만 지워서, 같은 폴더의 다른 파일은 건드리지 않는다.
+; Removes only the app. The user's data (AppData) stays. Only what the installer put there goes, so other files in the folder are safe.
 Section "Uninstall"
   Call un.WaitClosed
   !include "${REMOVE}"

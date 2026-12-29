@@ -5,7 +5,7 @@ import { startTestDaemon } from "@daepilot/sdk/testing";
 import { grants, run } from "./text.ts";
 
 type Agent = NonNullable<NonNullable<Parameters<typeof startTestDaemon>[0]>["agent"]>;
-const memo = "지난번 얘기\n로고 시안은 **금요일**까지 보내기로 함\n";
+const memo = "From last time\nAgreed to send the logo draft by **Friday**\n";
 
 async function using(agent: Agent, f: (job: (signal?: AbortSignal) => ReturnType<typeof run>) => Promise<void>) {
   const daemon = await startTestDaemon({ agent });
@@ -21,23 +21,23 @@ async function using(agent: Agent, f: (job: (signal?: AbortSignal) => ReturnType
   }
 }
 
-test("글: 순서를 지키고, 지어낸 것에 표시한다", async () => {
+test("text: keeps the order and marks what is made up", async () => {
   let asked = "";
   let folder: string | undefined = "?";
   const agent: Agent = (turn) => {
     asked = turn.prompt;
     folder = turn.folder;
-    return { items: [{ quote: "명함도 같이 보내기로 함", what: "명함 보내기" }, { quote: "로고 시안은 금요일까지 보내기로 함", what: "로고 시안 보내기" }, { quote: " ", what: "근거 없음" }] };
+    return { items: [{ quote: "Business cards go out with it", what: "Send the business cards" }, { quote: "Agreed to send the logo draft by Friday", what: "Send the logo draft" }, { quote: " ", what: "no quote" }] };
   };
   await using(agent, async (job) => {
     const { items } = await job();
-    assert.deepEqual(items.map((i) => [i.what, !!i.doubt]), [["명함 보내기", true], ["로고 시안 보내기", false], ["근거 없음", true]]);
+    assert.deepEqual(items.map((i) => [i.what, !!i.doubt]), [["Send the business cards", true], ["Send the logo draft", false], ["no quote", true]]);
     assert.ok(asked.includes(memo));
     assert.equal(folder, undefined);
   });
 });
 
-test("글: 한도를 다 쓰면 그 까닭이 온다", async () => {
+test("text: when the limit is reached, the reason comes through", async () => {
   const agent: Agent = () => {
     throw new DaepilotError("agent_limit", "resets at 3 pm");
   };
@@ -46,7 +46,7 @@ test("글: 한도를 다 쓰면 그 까닭이 온다", async () => {
   });
 });
 
-test("글: 멈추면 AI도 멈춘다", async () => {
+test("text: stopping stops the AI too", async () => {
   const stop = new AbortController();
   let stopped = false;
   const agent: Agent = ({ signal }) =>
@@ -55,7 +55,7 @@ test("글: 멈추면 AI도 멈춘다", async () => {
         stopped = true;
         done({ items: [] });
       });
-      stop.abort(); // AI가 정말 시작한 다음에 멈춘다
+      stop.abort(); // stop only once the AI has really begun
     });
   await using(agent, async (job) => {
     await assert.rejects(job(stop.signal), { kind: "cancelled" });

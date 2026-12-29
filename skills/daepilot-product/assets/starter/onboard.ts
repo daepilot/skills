@@ -1,12 +1,12 @@
-// 모든 daepilot 앱의 첫 단계. 데몬에 잇고 지금 어느 자리인지 가른다. 보일 말은 steps.ts, 화면은 connect-screen.ts.
+// The first stage of every daepilot app. Connects to the daemon and tells which step the user is at. The words are in steps.ts, the screen in connect-screen.ts.
 import { connect, DaepilotError, type ConnectOptions, type Daepilot } from "@daepilot/sdk";
 import { waits, type Step } from "./steps.ts";
 
 type Agent = Awaited<ReturnType<Daepilot["agents"]>>[number];
-/** 앱이 시킬 일의 모양. 같은 AI라도 되는 모양이 다르다 */
+/** The kind of work the app hands over. An agent may do one kind and not another */
 export type Way = "answers" | "folder" | "readOnly";
 
-/** 사용자가 '계속하기'를 눌렀을 때 부른다. chosen: 전에 고른 AI의 id */
+/** Call it when the user has pressed Continue. chosen: the id of the agent they picked before */
 export async function onboard(
   options: ConnectOptions,
   way: Way,
@@ -26,7 +26,7 @@ export async function onboard(
   return { daepilot, step };
 }
 
-/** 연결된 뒤의 자리. '다시 확인'과 AI를 고른 뒤에도 부른다 */
+/** The step once connected. Also called for Check again, and after they picked an agent */
 export async function look(daepilot: Daepilot, way: Way, chosen?: string): Promise<Step> {
   const installed = (await daepilot.agents()).filter((a) => a.installed);
   if (!installed.length) return { at: "install" };
@@ -34,7 +34,7 @@ export async function look(daepilot: Daepilot, way: Way, chosen?: string): Promi
   if (!fit.length) return { at: "unfit" };
   const picked = fit.find((a) => a.id === chosen);
   if (picked) return picked.loggedIn === false ? { at: "login", agents: names([picked]) } : ready(picked, way);
-  // null은 알 수 없다는 뜻이라 막지 않고, 확실한 것 다음에 쓴다
+  // null means it can't be told: don't stop them, but prefer one that is surely logged in
   const open = fit.filter((a) => a.loggedIn !== false);
   if (!open.length) return { at: "login", agents: names(fit) };
   const strict = open.filter((a) => a[way].hold === "strict");
@@ -43,8 +43,8 @@ export async function look(daepilot: Daepilot, way: Way, chosen?: string): Promi
 }
 
 /**
- * 설치나 로그인을 기다린다. 사용자가 앱 밖에서 끝내면 저절로 다음 자리로 간다. 됐는지만 보고, 대신 하지는 않는다.
- * 데몬이 20초마다 새로 살피므로 더 자주 물어도 빨라지지 않는다.
+ * Waits for an install or a login. Once the user is done outside the app, it moves on by itself. It only looks; it never does it for them.
+ * The daemon looks again every 20 seconds, so asking more often is no faster.
  */
 export async function watch(daepilot: Daepilot, way: Way, step: Step, show: (step: Step) => void, signal: AbortSignal): Promise<Step> {
   while (waits(step) && !signal.aborted) {
@@ -68,7 +68,7 @@ const ready = (a: Agent, way: Way): Step => ({
   use: { agent: a.id, ...(a[way].hold === "loose" && { loose: true as const }) },
 });
 
-/** 일을 하다 난 오류가 연결 문제이면 돌아갈 자리. 아니면 undefined */
+/** The step to go back to when an error during work is about the connection. Otherwise undefined */
 export function back(error: unknown): Step | undefined {
   if (!(error instanceof DaepilotError)) return undefined;
   switch (error.kind) {

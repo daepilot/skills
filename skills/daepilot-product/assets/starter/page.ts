@@ -22,17 +22,17 @@ form.addEventListener("submit", (event) => {
 });
 
 async function start(chosen = "") {
-  stop.abort(); // 지켜보던 것이 있으면 그만두고 새로
+  stop.abort(); // ends the one that is still watching, if any
   const mine = (stop = new AbortController());
   try {
     await ask(chosen, mine.signal, (line) => mine === stop && show(line));
   } catch (error) {
-    if (mine !== stop) return; // 새로 시작했다
+    if (mine !== stop) return; // a newer one has begun
     show({ step: mine.signal.aborted ? { at: "intro" } : { at: "failed", message: String(error) } });
   }
 }
 
-/** 데스크톱이면 desktop/main.ts가, 브라우저면 serve.ts가 같은 것을 보내 준다 */
+/** desktop/main.ts on the desktop and serve.ts in a browser send the same */
 async function ask(chosen: string, signal: AbortSignal, show: (line: Line) => void) {
   if (desktop) {
     signal.addEventListener("abort", desktop.stop);
@@ -55,17 +55,17 @@ function show({ step, ask, busy, result, problem }: Line) {
   if (step) out.replaceChildren();
   if (ask) form.hidden = false;
   form.querySelector("button")!.disabled = !ask;
-  if (busy) out.textContent = "AI가 읽고 있어요.";
-  if (problem) out.textContent = `멈췄어요. ${problem}`;
+  if (busy) out.textContent = "The AI is reading.";
+  if (problem) out.textContent = `It stopped. ${problem}`;
   if (result) {
-    // 못 믿을 것과 빠뜨린 것도 숨기지 않는다. 안 보이면 다 읽고 다 맞은 줄 안다
+    // Don't hide what is doubtful or was left out, or people take it that everything was read and is right
     const list = document.createElement("ul");
     for (const { what, file, quote, doubt } of result.items) list.append(line("li", `${doubt ? `[${doubt}] ` : ""}${what} (${file ? `${file}: ` : ""}${quote})`));
-    out.replaceChildren(result.items.length ? list : "안 끝난 일을 찾지 못했어요.");
+    out.replaceChildren(result.items.length ? list : "Nothing left to do was found.");
     const { unread = [] } = result;
     if (!unread.length) return;
     const box = document.createElement("details");
-    box.append(line("summary", `읽지 않은 파일 ${unread.length}개`), ...unread.map((file) => line("p", file)));
+    box.append(line("summary", `Files not read: ${unread.length}`), ...unread.map((file) => line("p", file)));
     out.append(box);
   }
 }

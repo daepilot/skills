@@ -1,4 +1,4 @@
-// 데스크톱 앱의 메인 프로세스. SDK는 여기서만 쓴다. 창은 웹 페이지라서 데몬이 받아 주지 않는다.
+// The main process of the desktop app. The SDK is used only here: the window is a web page, and the daemon turns those away.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -13,7 +13,7 @@ const same = (url: string) => url.split("#")[0] === home;
 const ours = (event: IpcMainEvent | IpcMainInvokeEvent) => event.senderFrame === event.sender.mainFrame && same(event.senderFrame?.url ?? "");
 const outside = (url: string) => void (url.startsWith("https://") && shell.openExternal(url));
 
-// 앱과 함께 설치된 daepilot. 사용자 PC에 더 새것이 있으면 SDK가 그것을 쓴다
+// The daepilot installed with the app. If the computer has a newer one, the SDK uses that
 const program = join(process.resourcesPath, "daepilot", process.platform === "win32" ? "daepilot.exe" : "daepilot");
 const shipped = electron.isPackaged && existsSync(program) ? program : undefined;
 
@@ -28,7 +28,7 @@ function open() {
     webPreferences: { preload: join(import.meta.dirname, "preload.cjs"), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
   });
   win.webContents.setWindowOpenHandler(({ url }) => (outside(url), { action: "deny" }));
-  // 파일을 창에 떨어뜨려도 앱 화면을 떠나지 않는다
+  // A file dropped on the window doesn't replace the app
   win.webContents.on("will-navigate", (event, url) => {
     if (same(url)) return;
     event.preventDefault();
@@ -39,12 +39,12 @@ function open() {
 }
 
 async function folder(): Promise<string | undefined> {
-  const { canceled, filePaths } = await dialog.showOpenDialog(win!, { title: "읽을 폴더", properties: ["openDirectory"] });
+  const { canceled, filePaths } = await dialog.showOpenDialog(win!, { title: "Folder to read", properties: ["openDirectory"] });
   return canceled ? undefined : filePaths[0];
 }
 
 let give: (text?: string) => void = () => {};
-/** 창이 글을 줄 때까지 기다린다 */
+/** Waits until the window gives a text */
 const text = (signal: AbortSignal) =>
   new Promise<string | undefined>((done) => {
     give = done;
@@ -61,21 +61,21 @@ ipcMain.handle("start", async (event, id: number, chosen: string) => {
 ipcMain.on("give", (event, text: string) => void (ours(event) && give(String(text))));
 ipcMain.on("stop", (event) => void (ours(event) && stop.abort()));
 
-// 창이 둘이면 서로의 자료를 덮어쓴다. 한 번만 켠다
+// Two windows would overwrite each other's data. Only one runs
 if (!electron.requestSingleInstanceLock()) electron.quit();
 else {
   electron.on("second-instance", () => {
     if (win?.isMinimized()) win.restore();
     win?.focus();
   });
-  electron.commandLine.appendSwitch("lang", "ko"); // 날짜 칸이 연-월-일 순서로 나오게
+  electron.commandLine.appendSwitch("lang", app.language); // date inputs take their order from this
   void electron.whenReady().then(() => {
-    // 맞춤법 사전을 인터넷에서 내려받지 않게
+    // so that no spelling dictionary is downloaded
     session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.setSpellCheckerEnabled(false);
     open();
   });
-  // 창을 닫으면 읽던 것도 그만둔다. 결과를 볼 사람이 없다
+  // Closing the window ends the work too: nobody is there to see the result
   electron.on("window-all-closed", async () => {
     stop.abort();
     await Promise.race([new Promise((done) => setTimeout(done, 300)).then(close), new Promise((done) => setTimeout(done, 1500))]);
