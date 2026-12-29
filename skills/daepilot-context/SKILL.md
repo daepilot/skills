@@ -14,7 +14,7 @@ description: Explains what daepilot is, what it can and can't do, and what peopl
 - The **daemon** runs in the background, one per user account, shared by all of that user's apps. It asks the user for consent, queues the work and runs the agent.
 - The **coding agent** does the answering, on the user's own account and usage limit.
 
-So every computer that uses the app has **two programs besides it: the coding agent, installed and logged in by its user, and daepilot**. The app brings daepilot along, one program for each operating system and processor, and `connect` installs it, so that people have only the agent to set up. The model itself isn't there: the prompt and whatever files the agent reads go to its model provider.
+So the computer that the app runs on has **two programs besides it: the coding agent, installed and logged in by its user, and daepilot**. The app brings daepilot along, one program for each operating system and processor, and `connect` installs it, so that people have only the agent to set up. If others only open the app's page in a browser, their computers need neither. The model itself isn't there: the prompt and whatever files the agent reads go to its model provider.
 
 Think of a printer. An app doesn't contain one; it hands the page to the one connected to the computer. Pages from all apps wait in one queue, the ink belongs to the owner, without a printer nothing comes out, and models differ in what they can do.
 
