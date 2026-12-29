@@ -65,7 +65,9 @@ The agent gets the environment that a new terminal of the user has (on Windows, 
 ## When the app is closed or the computer is off
 
 - A task goes on when the app is closed, and the app finds it again with `daepilot.task(id)`, or in `daepilot.tasks()`, which lists its tasks with their answers. So save the `id` when the task starts. Rely on that only for work that needs no approval: a question for approval, also one in the daemon's own dialog, ends as a no once the app has had no connection for about 30 seconds.
-- When the computer goes off or the daemon stops, running and waiting tasks fail (`interrupted`). They can't be continued, only started again.
+- When the computer goes off, or the daemon stops or crashes, running and waiting tasks fail (`interrupted`). They can't be continued, only started again. This also happens when the user stops daepilot, so an app that starts them again by itself first waits until `daepilot.state` is `connected`.
+- The SDK reconnects by itself after a restart, a crash or an update. An app calls `connect` again only after the state `ended` (`onState`), and only when the user wants something.
+- An update never cuts a task off. The daemon doesn't update itself: an app brings a newer one, which takes over once nothing runs, and until then the old one works on for all apps.
 - To start new work *by itself* while the app is closed, an app needs an extension. A paired phone can also give new work while the app on the computer is closed. Nothing runs while the computer is off.
 
 ## Where it runs
