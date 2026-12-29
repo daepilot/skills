@@ -23,6 +23,7 @@ About the answer:
 
 - Prompts are text, answers are text or JSON. Images and PDFs can lie in the folder as files to be read, but that hasn't been confirmed through daepilot yet. Codex can't look at images: daepilot turns that tool off.
 - With `schema` the answer has the shape you give. If it doesn't fit, the agent is asked once more, then the task fails with `bad_answer`. Rules that only the app's validator knows, such as zod's `refine`, fail at once. The shape is checked, not whether the content is true.
+- `run` takes a `model`, by the agent's own name for it. So a cheap and a good model for different steps still work, but with names for each agent.
 - Count on no web search with any agent. What is needed from the web, the app fetches and puts into the prompt.
 - There is no `temperature`, no token maximum, no function calling, no embeddings. `system` holds instructions for the whole conversation.
 - `task.onText` gives the text while it is written, each time all of it so far, not the new piece. Claude Code and Codex stream; some agents give it only at the end, and with a `schema` most do. For those, show that work goes on.
