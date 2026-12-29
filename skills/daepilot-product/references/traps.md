@@ -8,6 +8,7 @@ These are defects that came up when we used apps built on daepilot with a real A
 - **Two things become one.** A text that mixed the orders of two people became one order. Make the AI first say how many separate items the text holds.
 - **It picks something similar.** "One 1-liter bottle" was entered as the 500 ml item. Compare the value in the text with the value of the chosen item, in code.
 - **The checker doubts correct answers.** The rule that checked dates was weaker than the AI, and it put a warning on 3 of 4 correct dates. The code can be the one that reads it wrong, so test warnings with real text too.
+- **Right once is not right every time.** All 12 answers were right in one run. When the same questions were asked again, some answers had lost the deadline. Run the same input several times before you say it works. If a part must always be there, have code look for it.
 - **What it left out is easy to miss.** A payment the AI skipped was only in a folded line at the bottom of the screen, and the total looked complete. Say next to the total how many are missing from it.
 - **An empty value gets filled in on save.** The confirmation screen showed no date, but today's date was saved. Test that what was shown and what was saved are the same.
 - **An old answer arrives after the text has changed.** Number each request, and drop an answer that isn't for the current one.
