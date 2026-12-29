@@ -52,6 +52,7 @@ About the answer:
 | How long answers are kept | 30 days, and the last 200 per app. A conversation can be continued only that long |
 | When the plan's limit is reached | The task fails with `agent_limit`. It doesn't move to another agent |
 | When an agent is silent for 30 minutes | The task fails. Waiting for an approval doesn't count |
+| Time added to each call | Not measured, and the guide has no figure. Each task starts the agent's program anew, as `claude -p` does |
 
 Claude Code also keeps the conversation of a task in `~/.claude/projects`, where it stays when the app is removed. Don't claim that other agents keep nothing.
 
