@@ -31,7 +31,7 @@ This is what becomes what when you build a new app for work that was done with a
 | Sending photos or PDFs | They can't go in the text argument. Put the files in a temporary folder and have them read with `folder` + `readOnly` (see below) |
 | Function calling, embeddings | Not in `run`. If the work can't do without them, say that daepilot can't do it |
 | Many calls at once | Four run at a time, counting all apps together. The rest wait in line |
-| Cost | It counts against the usage limit of the user's plan |
+| Cost | It counts against the usage limit of the user's plan. But if `ANTHROPIC_API_KEY` is set in the user's environment, Claude Code uses that key and it is billed. Someone who used the API before may well have it set, so tell them to remove it from where it is set (`.zshrc`, the Windows user variables) and to run `daepilot daemon stop` |
 
 ## Read-only folder work
 - The agent can only read and search files. **It can't run commands.** If you need something like `git log`, the app gets it itself and puts it in the prompt.
