@@ -33,7 +33,7 @@ If there is no real data, ask for it in the first message of this step. If there
 
     claude -p --tools "" --setting-sources "" --system-prompt "<system>" --json-schema '<schema>' --output-format json < prompt.txt
 
-It counts toward the plan and goes to the AI company like the Probe itself, so the same care with the data holds. Say in the report that the answers were tried this way and that the way through daepilot was not. Samples you made up, messy on purpose, are good for finding what breaks. Show their result while you ask for real data; the answer to "Shall we go with this?" needs the user's own.
+It counts toward the plan and goes to the AI company like the Probe itself, so the same care with the data holds. Say in the report that the answers were tried this way and that the way through daepilot was not. Samples you made up, messy on purpose, are good for finding what breaks. Show their result and ask the user to paste a few real pieces into the conversation; the answer to "Shall we go with this?" needs those. Then you need no window and no installer in this step. Make one only if the user would rather not hand the data over here.
 
 | Where it will run | What to hand over |
 |---|---|
