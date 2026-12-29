@@ -4,7 +4,7 @@
 
 | Skill | What it does |
 |---|---|
-| [daepilot-about](skills/daepilot-about/) | Teaches Claude what daepilot is, what it can do and what it can't, so that it doesn't guess when the word comes up |
+| [daepilot-basics](skills/daepilot-basics/) | Teaches Claude what daepilot is, what it can do and what it can't, so that it doesn't guess when the word comes up |
 | [daepilot-product](skills/daepilot-product/) | Builds an app: settles the AI's job and the form of the app, tries the job with the real agent, then the connect screen, the layout, the checks and the installer |
 | [daepilot-design](skills/daepilot-design/) | A gray palette, sizes for type and spacing, parts and a checker. Also works without daepilot |
 
