@@ -15,7 +15,7 @@ This is exact only for a `strict` agent (next section). In particular:
 - Claude Code reads in the folder without asking. Codex reads by running commands, so it asks even for that, except for commands that the user's own Codex rules allow and, on macOS and Linux, those it takes for harmless.
 - `loose` agents do some things without asking. The consent dialog for each says which. Never promise "nothing happens without approval" for them.
 - An app with the `process` grant shows approvals in its own window and may answer `always`: the same tool in the same conversation isn't asked about again. The daemon's own dialog always allows one time only.
-- If the folder contains daepilot's own files, as the home folder does, even searching it needs approval, and with `readOnly` isn't possible.
+- If the folder contains daepilot's own files, as the home folder does, searching it and reading those files need approval, and with `readOnly` are refused. Any other file there is still read without asking if the agent knows its name, `~/.ssh/id_rsa` for one, with `readOnly` too.
 
 About the answer:
 
