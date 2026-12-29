@@ -11,7 +11,7 @@
 ## Install
 
 ```sh
-claude plugin marketplace add daepilot/daepilot_skill
+claude plugin marketplace add daepilot/skills
 claude plugin install daepilot@daepilot
 ```
 
@@ -44,4 +44,4 @@ One thing here is by others: the font in `skills/daepilot-design/assets/fonts` i
 
 ## Problems
 
-Please open an [issue](https://github.com/daepilot/daepilot_skill/issues).
+Please open an [issue](https://github.com/daepilot/skills/issues).
