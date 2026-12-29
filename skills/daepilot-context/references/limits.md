@@ -76,7 +76,7 @@ The agent gets the environment that a new terminal of the user has (on Windows, 
 - Windows, macOS and Linux computers. On Linux the dialogs need a screen and `zenity` or `kdialog`. Without them every question counts as a no, so a server without a screen doesn't work.
 - There is an SDK for TypeScript (Node) and a client for Rust. For other languages there is none; one would have to speak the protocol in `docs/protocol.md`.
 - A web page that isn't paired (see Phones) can't connect to the daemon, or any site could use the AI of whoever visits it. For a page on the same computer, a small server there talks to the daemon, and the page talks to that server. In Electron only the main process connects, and it returns errors as values, because a thrown one loses its `kind` on the way to the window.
-- An app that runs from `node_modules` finds the daemon by itself once the packages are on npm. Until then `DAEPILOT_BIN` says where the built program is. A packed app ships the program beside it and passes its path to `connect` as `program`; in Electron it must be unpacked from `app.asar`. The guide has the code under "Shipping it"; it wasn't tried in a packed Electron app when that was written.
+- An app that runs from `node_modules` finds the daemon by itself once the packages are on npm. Until then `DAEPILOT_BIN` says where the built program is. A packed app ships the program beside it and passes its path to `connect` as `program`; in Electron it must lie outside `app.asar`, for example through `extraResources`. The guide has code for this under "Shipping it". A packed Electron app works on Linux (tried with a scripted agent); on Windows only the installer was built, and macOS wasn't tried.
 
 ## Phones
 
