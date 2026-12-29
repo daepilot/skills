@@ -14,6 +14,8 @@ description: Explains what daepilot is, what it can and can't do, and what peopl
 - The **daemon** runs in the background, one per user account, shared by all of that user's apps. It asks the user for consent, queues the work and runs the agent.
 - The **coding agent** does the answering, on the user's own account and usage limit.
 
+So every computer that uses the app has **two programs besides it: the coding agent, installed and logged in by its user, and daepilot**, which the app brings along. The model itself isn't there: the prompt and whatever files the agent reads go to its model provider.
+
 Think of a printer. An app doesn't contain one; it hands the page to the one connected to the computer. Pages from all apps wait in one queue, the ink belongs to the owner, without a printer nothing comes out, and models differ in what they can do.
 
 ```ts
@@ -30,7 +32,7 @@ console.log(await task.result());
 | It's a hosted API or proxy with a URL and a key | No account, no key. The daemon runs on the user's computer |
 | It's a Claude Code plugin or an MCP server | The other way round: an app calls Claude Code through daepilot. The `daepilot` plugin is only a set of skills |
 | It's free | It uses the owner's plan and its limit. If their agent runs on an API key, that key is billed |
-| Everything stays on the computer | daepilot and the agent's program (such as Claude Code) are installed there, but the model isn't: the prompt and whatever files the agent reads go to its model provider |
+| Nothing leaves the computer, since it's all installed there | The programs are there, the model isn't. What the agent is given or reads goes to its provider |
 | It's my usual Claude Code | Claude Code gets such a task without any CLAUDE.md, skills, hooks or MCP servers, neither the user's nor the project's, and without web search. House rules go into `system`. Some other agents do bring the user's own instructions |
 | It's a sandbox for untrusted apps | It limits what an app can do *through daepilot*, to what was allowed. It doesn't contain the app itself |
 
