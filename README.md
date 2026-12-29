@@ -4,7 +4,7 @@
 
 | 스킬 | 하는 일 |
 |---|---|
-| [daepilot-product](skills/daepilot-product/) | 만들 만한 일인지와 앱 형태부터 정하고, 연결 화면, 화면 배치, 검증, 설치 파일까지 |
+| [daepilot-product](skills/daepilot-product/) | AI가 할 일과 앱 형태부터 정하고, 연결 화면, 화면 배치, 검증, 설치 파일까지 |
 | [daepilot-design](skills/daepilot-design/) | 회색 팔레트, 글자와 간격 규격, 부품, 검사기. daepilot 없이도 쓸 수 있다 |
 
 ## 설치
@@ -25,7 +25,7 @@ Claude Code에서 "거래처 영수증을 엑셀로 옮기는 앱을 daepilot으
 - Windows 설치 파일은 만들어지지만 실제 Windows에서 설치해 본 적은 아직 없다. 서명과 자동 업데이트는 없다.
 - **만든 앱을 남에게 나눠 줘도 되는지는 아직 확인된 답이 없다.** Claude Code의 공식 문서는 사용자를 대신해 구독 요금제로 요청을 보내는 것을 금지하고, 예고 없이 막을 수 있다고 한다. 자세한 것은 [7-ship.md](skills/daepilot-product/steps/7-ship.md)에 있다.
 - 앱이 AI를 쓰면 쓰는 사람의 AI 사용량이 줄고(API 키면 요금이 든다), 읽은 내용은 AI 회사로 간다.
-- 폴더를 읽기만 하는 일은 Claude Code로 된다. Codex는 그 일을 못 한다. 뼈대의 예가 이 일이다.
+- 폴더를 읽기만 하는 일은 Claude Code로 된다. Codex는 그 일을 못 한다. 글을 넣고 답을 받는 일에는 이 제한이 없다.
 
 ## 시험
 
