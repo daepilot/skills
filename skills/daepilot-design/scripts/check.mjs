@@ -11,7 +11,7 @@ const SKIP = new Set(["node_modules", "dist", "build", "out", "release", "covera
 /** Above this it is a color, not a gray. Apple's grays are below 0.008, zinc is below 0.0147, iPhone blue is 0.2 */
 export const MAX_CHROMA = 0.015;
 /** The colors that need no choosing: the states. Each only on the line that defines its token */
-const STATES = { warn: ["#e9152d", "#ff6165"], ok: ["#008932", "#4ad968"], caution: ["#c55300", "#ffa056"], info: ["#1e6ef4", "#5cb8ff"] };
+const STATES = { warn: ["#e9152d", "#ff6165"], ok: ["#008932", "#4ad968"], caution: ["#ff8d28", "#ff9230"], info: ["#1e6ef4", "#5cb8ff"] };
 const FONT = new Set([28, 22, 17, 15, 13]);
 const WEIGHT = new Set(["400", "500", "700", "bold"]);
 const SMALL = new Set([0, 1, 2]);

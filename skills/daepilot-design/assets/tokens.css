@@ -31,7 +31,7 @@
   /* The other states: only small marks (dot, count, switch, icon), always next to words. Not for text, buttons or surfaces */
   --ok: light-dark(#008932, #4ad968);      /* on, active, connected, done */
   --on-ok: light-dark(#ffffff, #1c1c1e);
-  --caution: light-dark(#c55300, #ffa056); /* not a problem yet: due today, almost used up, waiting for the person */
+  --caution: light-dark(#ff8d28, #ff9230); /* not a problem yet: due today, almost used up, waiting for the person */
   --info: light-dark(#1e6ef4, #5cb8ff);    /* new, unread, running now */
   --on-info: light-dark(#ffffff, #1c1c1e);
 

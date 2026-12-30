@@ -15,7 +15,7 @@
 | `--edge` | `#6c6c70` | `#8e8e93` | Input borders, switches that are off |
 | `--line` | 8% black | 8% white | The dividers that remain |
 | `--ok` | `#008932` | `#4ad968` | On, active, connected, done |
-| `--caution` | `#c55300` | `#ffa056` | Not a problem yet, but soon |
+| `--caution` | `#ff8d28` | `#ff9230` | Not a problem yet, but soon |
 | `--info` | `#1e6ef4` | `#5cb8ff` | New, unread, running now |
 | `--warn` | `#e9152d` | `#ff6165` | Errors, failures, past due, deletions that can't be undone |
 
@@ -39,7 +39,7 @@ These four are the colors you can use without anyone choosing them. Each has one
 | Number | `.count` | `.count` | `.count.info` (unread, new) | `.count.warn` (failed) |
 
 - **Small marks only:** a dot, a count, a switch, an icon. Don't use green, orange or blue for text, buttons, links, cards or headings. The words next to the mark stay `--text`.
-- **Always with words.** A green dot alone says nothing, and some people can't tell it from a red one.
+- **Always with words.** A green dot alone says nothing, and some people can't tell it from a red one. The orange is faint on white (about 2.3:1), so it must never be the only sign.
 - One mark for one thing. If a row already has a badge, don't color its icon too.
 - No state, no color. An ordinary value such as a category, a date or a person's name is a plain `.tag`.
 - Only red fills a whole badge. The others are a dot in front of the words, so that a failure stays the loudest thing in the list.

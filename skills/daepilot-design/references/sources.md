@@ -10,7 +10,8 @@ Written on 2026-12-27 from the original text of Apple's Human Interface Guidelin
 | `#1c1c1e` `#3a3a3c` `#48484a` `#636366` | Same table, dark mode, levels 6, 4, 3, 2 | color |
 | `#6c6c70` `#aeaeb2` `#242426` | Same table, increased contrast values | color |
 | `#e9152d` `#ff6165` | System red, increased contrast values | color |
-| `#008932` `#4ad968`, `#c55300` `#ffa056`, `#1e6ef4` `#5cb8ff` | System green, orange and blue, increased contrast values (read on 2026-12-30) | color |
+| `#008932` `#4ad968`, `#1e6ef4` `#5cb8ff` | System green and blue, increased contrast values (read on 2026-12-30) | color |
+| `#ff8d28` `#ff9230` | System orange, default values (read on 2026-12-30) | color |
 | Don't rely on color alone | "Avoid relying solely on color" | color |
 | Dark mode is not inverted, and the front is lighter | base and elevated | dark-mode |
 | Text sizes 28, 22, 17, 15, 13 | Title 1, Title 2, Headline, Subhead, Footnote at the iOS default size | typography |
@@ -53,6 +54,7 @@ The background `#f5f5f7`. Several places list it as the background color of appl
 ## Weakly supported
 
 - The increased contrast red is used instead of the default red (`#ff383c`). The default is 3.57 on a white card, below the 4.5 needed for small text. The chosen value is 4.56.
+- The default orange is used instead of the increased contrast one (`#c55300`), which looks brown on white. The default is only about 2.3 on a white card, below the 3 asked of marks that carry meaning alone. So the words next to it have to say everything.
 - Body text at 15px. Apple uses 17 on iOS and 13 on macOS. 15 was set between them with Korean text on Windows in mind.
 - What the weights mean (700 headings, 500 things you press, 400 the rest). Four combinations were drawn on the same screen, and this one was picked. Group headings are 700 instead of Apple's 600 to keep the weights to three.
 - Button 36, row 48, spacing steps, corner radius, shadow, motion time, screen widths.
