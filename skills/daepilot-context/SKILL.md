@@ -1,6 +1,6 @@
 ---
 name: daepilot-context
-description: Explains what daepilot is, what it can and can't do, and what people mean when they mention it. Guessing from the name goes wrong. Use it before answering whenever a conversation, code or document mentions daepilot or "@daepilot/sdk" and the answer depends on knowing it - questions such as "what is daepilot", "couldn't we just do this with daepilot?" or "does it work with Codex?", comparisons with AI APIs, and passing mentions during other work, in any language. Planning or building an app on daepilot belongs to daepilot-product, its screens to daepilot-design.
+description: Explains what daepilot is, what it can and can't do, and what people mean when they mention it. Guessing from the name goes wrong. Use it before answering whenever a conversation, code or document mentions daepilot or "@daepilot/sdk" and the answer depends on knowing it - questions such as "what is daepilot", "couldn't we just do this with daepilot?" or "does it work with Codex?", comparisons with AI APIs, and passing mentions during other work, in any language. Planning an app on daepilot or checking its PRD belongs to daepilot-prd, building it to daepilot-product, its screens to daepilot-design.
 ---
 
 # What daepilot is
@@ -50,7 +50,7 @@ Answer what was asked in the first sentence, then add only the one or two condit
 
 | They say | What it means, what to answer |
 |---|---|
-| "Let's do it with daepilot" | Hand the AI part of the app to the coding agent on the computer. To build it, go to `daepilot-product`; for its screens, `daepilot-design`. With no job for an AI there is usually no reason for daepilot. If those skills aren't installed, work from the guide |
+| "Let's do it with daepilot" | Hand the AI part of the app to the coding agent on the computer. To plan it or check a PRD, go to `daepilot-prd`; to build it, `daepilot-product`; for its screens, `daepilot-design`. With no job for an AI there is usually no reason for daepilot. If those skills aren't installed, work from the guide |
 | "The API bill hurts" | The app no longer needs a key. The bill goes away if the agent is logged in with a plan **and** no API key is set in that user's environment, because Claude Code takes `ANTHROPIC_API_KEY` before the plan ("Keys, bills and providers" in `limits.md`). The plan's limit is used instead. Every computer that runs the app needs an agent. `daepilot-product` does this by building a new app for the job and leaving the old one alone; that is how the skill works, not a limit of the SDK |
 | "Put it on our website" | Not for visitors: the site can't reach a visitor's agent unless they run and pair a daepilot app themselves, and running it all on the owner's computer means one person's plan and four tasks at a time for everyone. Suggest an AI API, or an app people install. A page that someone serves and opens on their own computer is fine |
 | "As a phone app" | Not on the phone alone. It pairs with an app on a computer that is on, and uses the agent there |

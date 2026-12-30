@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: finds-planted-faults
+expected_outcome: |
+  Finds what daepilot can't do and what contradicts itself in a PRD, before anything is built, and suggests a replacement for each.

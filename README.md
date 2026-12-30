@@ -1,11 +1,12 @@
 # Skills for daepilot
 
-[daepilot](https://github.com/daepilot/daepilot) lets an app use the coding agent (Claude Code and others) that is already installed on the user's computer, with their consent. It stands in for the place where the app would call an AI API, so there is no API key. This repository has three Claude Code skills for understanding daepilot and building apps on it.
+[daepilot](https://github.com/daepilot/daepilot) lets an app use the coding agent (Claude Code and others) that is already installed on the user's computer, with their consent. It stands in for the place where the app would call an AI API, so there is no API key. This repository has four Claude Code skills for understanding daepilot and building apps on it.
 
 | Skill | What it does |
 |---|---|
-| [daepilot-context](skills/daepilot-context/) | Teaches Claude what daepilot is, what it can do and what it can't, so that it doesn't guess when the word comes up. Works on its own, and the other two load it first |
-| [daepilot-product](skills/daepilot-product/) | Builds an app: settles the AI's job and the form of the app, tries the job with the real agent, then the connect screen, the layout, the checks and the installer |
+| [daepilot-context](skills/daepilot-context/) | Teaches Claude what daepilot is, what it can do and what it can't, so that it doesn't guess when the word comes up. Works on its own, and the PRD and product skills load it first |
+| [daepilot-prd](skills/daepilot-prd/) | Writes the PRD of an app on daepilot, or checks one you have for things daepilot can't do, contradictions and blanks. The [sources](skills/daepilot-prd/references/sources.md) of its method are listed |
+| [daepilot-product](skills/daepilot-product/) | Builds an app from the PRD: settles the AI's job and the form of the app, tries the job with the real agent, then the connect screen, the layout, the checks and the installer |
 | [daepilot-design](skills/daepilot-design/) | A gray palette with small state colors, sizes for type and spacing, parts and a checker. Also works without daepilot |
 
 ## Install
