@@ -30,7 +30,7 @@ Read only the file for the current step. Do not open the next file until the "Mo
 | 1. Gate | `steps/1-gate.md` | There is a `prd.md` with nothing in it that daepilot can't do. One job for the AI and the app form are settled. If the job can't be seen in the request, have the user choose, once only |
 | 2. Probe | `steps/2-probe.md` | The user has seen the real AI's result on real data and said to go with it |
 | 3. Onboarding | `steps/3-connect.md` | The app gets through every step of connecting and on to the first result |
-| 4. One full loop | `steps/4-loop.md` | The job works in the app from start to finish |
+| 4. Structure, then one full loop | `steps/4-structure.md`, then `steps/4-loop.md` | Every feature in `prd.md` fits the structure without converting saved data. The job works in the app from start to finish |
 | 5. Screens | `steps/5-design.md` | Done together with 4, so read both files. You looked at the screens of three real products and settled the layout from them, put in real results, polished with unslop (if it isn't there, write that down), and the user has seen it |
 | 6. Check and report | `steps/6-check.md` | You made something people can receive and use, such as an installer, and the user has done one full loop with real data |
 | 7. Grow | `steps/7-grow.md` | Every feature in `prd.md` was seen working in the app, or taken out with the user's yes |

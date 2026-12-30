@@ -6,14 +6,14 @@ Read on 2026-12-30: how ten public repositories have an agent write or check a P
 |---|---|
 | [snarktank/ai-dev-tasks](https://github.com/snarktank/ai-dev-tasks) `efbffaa` | `create-prd.md` |
 | [snarktank/ralph](https://github.com/snarktank/ralph) `6c53cb0` | `skills/prd`, `skills/ralph`, `CLAUDE.md` |
-| [github/spec-kit](https://github.com/github/spec-kit) `571736d` | `templates/commands`: specify, clarify, analyze, converge. `spec-template.md`, `tasks-template.md` |
+| [github/spec-kit](https://github.com/github/spec-kit) `571736d` | `templates/commands`: specify, clarify, plan, analyze, converge. `spec-template.md`, `tasks-template.md` |
 | [obra/superpowers](https://github.com/obra/superpowers) `522986d` | `skills/brainstorming` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) `558baad` | `grilling`, `to-spec`, `to-tickets` |
 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) `2047f07` | `docs/plan/write-a-prd.md`, `skills/method/bmad-agent-pm` |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot) `ea86873` | `skills/prd` |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) `9af7bfd` | `red-team-prd`, `strategy-red-team` |
 | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) `cda82fc` | `product-management/skills/write-spec` |
-| [smallnest/goal-workflow](https://github.com/smallnest/goal-workflow) `8e233e8` | `skills/prd` |
+| [smallnest/goal-workflow](https://github.com/smallnest/goal-workflow) `8e233e8` | `skills/prd`, `skills/spec` |
 
 ## What was taken
 
@@ -35,12 +35,14 @@ Read on 2026-12-30: how ten public repositories have an agent write or check a P
 | Reading it as a builder who can't ask back | superpowers (builder check) |
 | Nothing is built before the user agrees | superpowers, ai-dev-tasks, ralph |
 
-For step 7 of `daepilot-product` (growing):
+For steps 4 (structure) and 7 (growing) of `daepilot-product`:
 
 | Used there | From |
 |---|---|
 | Each piece goes all the way through and works by itself, and the first is already useful | spec-kit (tasks), mattpocock (to-tickets) |
 | One piece at a time, checks before the next, state kept in a file | ralph |
+| Between the PRD and the code, work out what is kept and how it is connected, and check the rules again afterwards (step 4) | spec-kit (plan, `data-model.md`) |
+| At a real fork sketch two shapes, keep each piece of state in one place, write what the rejected one would have cost (step 4) | goal-workflow (spec), superpowers |
 | At the end, compare the PRD with the app itself, not with notes about it | spec-kit (converge) |
 
 ## Where they differ, and what this skill chose

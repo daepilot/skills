@@ -31,6 +31,7 @@ What to build: `prd.md`
 
 ## 4. One full loop
 
+- What is hard to change later (from `structure.md`):
 - The moment it starts:
 - The finished state:
 
