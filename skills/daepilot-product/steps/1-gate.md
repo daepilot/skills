@@ -6,7 +6,7 @@ The person using this skill is the one **making** the app. Don't ask who will us
 
 ## The AI's job
 
-If you built this app the ordinary way, **where would you call an AI API?** daepilot takes that place. Once it does, this skill has done what it is for. Write what goes in and what comes out, in one sentence.
+If you built this app the ordinary way, **where would you call an AI API?** daepilot takes that place. Once it does, this skill has done what it is for. Write what goes in and what comes out, in one sentence. For what goes in, look at **the shape in which it reaches the person**, not only at the word in the request. Someone who says "receipt text" usually has paper receipts and photos of them. If that shape isn't in the request, take it in from the start, or say in one line that you left it out.
 
 | What you wrote | Verdict |
 |---|---|
