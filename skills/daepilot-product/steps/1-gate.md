@@ -1,8 +1,21 @@
 # 1. Gate: before you build
 
-There are two things to settle: **the AI's job** and **the app form**. Write them under "1. Gate" in `product.md`. Don't write code yet.
+There are three things to settle: **the PRD**, **the AI's job** and **the app form**. Write the last two under "1. Gate" in `product.md`. Don't write code yet.
 
 The person using this skill is the one **making** the app. Don't ask who will use it later, why they are making it, whether something like it exists, or what is installed on the computers of the people who will use it. What comes up when the app goes to other people is covered in `steps/7-ship.md`.
+
+## The PRD
+
+A PRD written without knowing daepilot easily asks for what can't be done, and it is cheaper to find that here than after the screens. **Load the `daepilot-prd` skill** (or read `../daepilot-prd/SKILL.md`, next to this skill's folder). It leaves an agreed `prd.md` in the product's folder.
+
+| What there is | What to do |
+|---|---|
+| A PRD, a spec, a list of features | Have it checked there first. Don't build from the original |
+| Several features and nothing written down | Suggest a PRD by showing a draft of it, and end your turn |
+| One job, and everything that matters is said | The five-line form. Show it and go on to step 2 in the same turn |
+| You can't see the AI's job | Ask that first, as below. The PRD comes after the answer |
+
+However many features it has, steps 2 to 6 are for **the first one**. The others wait for step 7.
 
 ## The AI's job
 
@@ -26,7 +39,7 @@ Read `references/forms.md` and recommend one. Give the reason in one line. Don't
 
 | State | What to do |
 |---|---|
-| The AI's job is in the request | Go to step 2 without asking. In two or three lines, tell the user the form you recommend and what you assumed (including values that change the result, such as the direction of a translation). If there is no real data, ask for it in the same message |
+| The AI's job is in the request, and the PRD needs no answer | Go to step 2 without asking. In two or three lines, tell the user the form you recommend and what you assumed (including values that change the result, such as the direction of a translation). If there is no real data, ask for it in the same message |
 | You can't see the AI's job | Come up with candidates and have the user choose **once** |
 | They chose, or the AI's job is clear and they told you not to ask | Ask nothing more. Settle whatever is open the way you would recommend, and write it under "What I assumed" |
 | They want it built with no job for the AI | Say that daepilot isn't needed, and end this skill. If they like, build it as a regular app |

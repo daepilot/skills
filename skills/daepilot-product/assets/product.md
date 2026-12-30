@@ -1,6 +1,7 @@
 # (product name)
 
 Current step: 1. Gate
+What to build: `prd.md`
 
 ## 1. Gate
 

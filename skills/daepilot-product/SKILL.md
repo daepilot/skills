@@ -17,17 +17,17 @@ daepilot is still in development. You can do the Gate without it, but from step 
 
 ## Where you are
 
-If the product folder has a `product.md`, read it first and carry on from there. If not, copy `assets/product.md` to start one. The conversation disappears, but this file stays. Write the result in it each time a step ends.
+Two files stay in the product's folder: `prd.md` says **what** to build, `product.md` says **how far** you are. If there is a `product.md`, read both first and carry on from there. If not, copy `assets/product.md` to start one. The conversation disappears, but these files stay. Write the result in `product.md` each time a step ends.
 
 ## Steps
 
 Read only the file for the current step. Do not open the next file until the "Move on when" condition is written down as met in `product.md`, unless the current one sends you there for something.
 
-**Steps 2 and 5 end with a message to the user, and your turn ends with it.** Their condition is the user's answer, which you can't write down for them. Don't read on or build on in the same turn, not even when the order is complete and you could finish the whole app in one go. The first real result is where people notice what they forgot to say, such as two rules that contradict each other. Before the screens that is one line in the prompt; after the installer everything is made again. If the user said to finish without asking, go on, and put the open answer at the top of the report.
+**Steps 2 and 5 end with a message to the user, and your turn ends with it**, as does step 1 when the PRD needs an answer. Their condition is the user's answer, which you can't write down for them. Don't read on or build on in the same turn, not even when the order is complete and you could finish the whole app in one go. The first real result is where people notice what they forgot to say, such as two rules that contradict each other. Before the screens that is one line in the prompt; after the installer everything is made again. If the user said to finish without asking, go on, and put the open answer at the top of the report.
 
 | Step | File | Move on when |
 |---|---|---|
-| 1. Gate | `steps/1-gate.md` | One job for the AI and the app form are settled. If the job can't be seen in the request, have the user choose, once only |
+| 1. Gate | `steps/1-gate.md` | There is a `prd.md` with nothing in it that daepilot can't do. One job for the AI and the app form are settled. If the job can't be seen in the request, have the user choose, once only |
 | 2. Probe | `steps/2-probe.md` | The user has seen the real AI's result on real data and said to go with it |
 | 3. Onboarding | `steps/3-connect.md` | The app gets through every step of connecting and on to the first result |
 | 4. One full loop | `steps/4-loop.md` | The job works in the app from start to finish |
