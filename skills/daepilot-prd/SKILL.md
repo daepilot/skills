@@ -40,7 +40,7 @@ What comes out is one file, `prd.md`, that the user has agreed to. Don't write a
 2. Go through it four times, looking for one thing each time:
    - **Can't:** what daepilot doesn't do. Put the questions in `references/fit.md` to every line, also to the lines about cost, speed, privacy and who it is for. That is where most of it hides.
    - **Contradictions:** two lines that can't both be true. Quote both.
-   - **Blanks** whose answer changes what gets built. "Fast" and "accurate" are blanks if anyone will judge the app by them.
+   - **Blanks** whose answer changes what gets built. "Fast" and "accurate" are blanks if anyone will judge the app by them. So are the two ends of every road: follow each thing the app works on from where it is now to where it ends up. "Customers' files come in" and "it is submitted" don't say how. By hand, as a file, or over a connection that really exists?
    - **The bet:** what has to be true for the app to be worth anything, nearly always how well the AI does its job. Say what small test would show it.
 3. Report in this order. If the core can't be done, say so in the first sentence. Otherwise begin with how many things have to change.
    - One table: what the PRD says (quoted), why it doesn't work, what you would write instead. Can't first, then contradictions, then blanks. Put lines with the same cause in one row.
