@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: idea-becomes-a-draft
-expected_outcome: |
-  Turns a loose idea with several features into a short draft the user can say yes to, instead of an interview or an app.

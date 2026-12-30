@@ -11,7 +11,7 @@ A PRD written without knowing daepilot easily asks for what can't be done, and i
 | What there is | What to do |
 |---|---|
 | A PRD, a spec, a list of features | Have it checked there first. Don't build from the original |
-| Several features and nothing written down | Suggest a PRD by showing a draft of it, and end your turn |
+| Several features and no PRD in sight | Ask whether they have one, offer to write it together if not, and end your turn. Don't write a draft on your own |
 | One job, and everything that matters is said | The five-line form. Show it and go on to step 2 in the same turn |
 | You can't see the AI's job | Ask that first, as below. The PRD comes after the answer |
 

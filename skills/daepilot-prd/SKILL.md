@@ -16,23 +16,27 @@ What comes out is one file, `prd.md`, that the user has agreed to. Don't write a
 | What they have | What to do |
 |---|---|
 | A PRD, a spec, notes, a list of features | **Check** it |
-| An idea with several features, or with something open that changes what gets built | **Write** it: say in one line that you will put it down as a PRD first, and do it in the same message |
+| An idea with several features, or with something open that changes what gets built, and no PRD in sight | **Ask** whether they have a PRD or notes, and offer to write one together if not. End the turn. Then **check** what they bring, or **write** it with them |
 | One small job, with everything that matters already said | The short form in `assets/prd.md`, five lines. Show it and go on without waiting if building comes next |
-| They said they don't want a PRD | Don't offer it again. Write the short form for yourself, with what you assumed |
+| They said they don't want a PRD, or that you should decide | Don't offer it again. Write the short form for yourself, with what you assumed |
 
 ## For both
 
 1. **Facts are yours to find, decisions are theirs.** Never ask what daepilot can do, or anything the files they gave you already answer.
 2. **daepilot's facts don't bend.** Where a requirement and a fact collide, the requirement changes, or daepilot isn't the tool. Don't reword the line until the problem can't be seen.
 3. **Assume nothing in silence.** Fill a blank with the sensible default and write "(assumed)" next to it. Ask only when the answer changes what gets built and no default is safe.
-4. **Ask at most three questions, together, once.** Give each a recommended answer, worded so that "yes" accepts all of them. If more is open than that, take the three whose wrong answer would cost the most, and assume the rest. A second round only if an answer opened something new.
+4. **Ask at most three questions at a time**, the ones whose wrong answer would cost the most first. Where there is a sensible answer, recommend it. What only they can know, such as how they do it today, gets no recommendation, only an example of what you mean.
 
 ## Write
 
-1. If you can't see what the AI is to do, settle that before anything else, because the rest hangs on it. Offer three or four candidates, each with what goes in and what comes out, and end the turn there.
-2. Fill in `assets/prd.md` yourself from what they said. Don't hand over an empty form or walk through it section by section.
-3. Put your own draft through `references/fit.md`. Your draft can be wrong in the same ways.
-4. Show the draft, then the questions. **End the turn.**
+The person knows what is tedious, what they do about it today, and what they would open the app for. You know daepilot. Neither can write this alone. A finished draft made from three sentences looks like a plan, but most of it is your guesses, and people correct a guess only when they notice it.
+
+1. **Wait for their yes** to writing it together. An idea isn't a request for a finished PRD.
+2. **Ask before you write.** Begin with what the rest hangs on: what they do today and where it gets tedious, what they want to have in front of them when it works, and which part they would use first. If you can't see what the AI is to do, offer three or four candidates, each with what goes in and what comes out.
+3. After each answer say in a line or two what is settled now, and ask what that opened. Correct in the same message what daepilot can't do. Stop asking when nothing open would change the first feature. That is usually two or three rounds. Later features need only a line.
+4. Fill in `assets/prd.md` from their answers, in their words where you can. Don't hand over an empty form. Put it through `references/fit.md`, because it can still be wrong in the same ways.
+5. Show it, with what you assumed in one list next to it, not only inside the file. If that list is longer than a handful, you stopped asking too early.
+6. **Ask for their yes to the PRD, and for nothing else in that message.** With a second request beside it, an answer to one is taken for an answer to both. End the turn.
 
 ## Check
 
@@ -47,7 +51,7 @@ What comes out is one file, `prd.md`, that the user has agreed to. Don't write a
    - What you corrected without asking, in one line.
    - What holds up, in one line.
    - Only what doesn't work as written, contradicts something, or stops the first feature belongs in the table. What you would merely do differently, or a feature you would add, is at most one line below it. If the table stays empty, say the PRD is sound and leave it at that.
-   - The questions.
+   - The questions, each with a recommended answer, worded so that "yes" accepts all of them.
 4. **End the turn** if anything needs their decision. Then write `prd.md`, with what changed from the original at the end.
 
 If the core can't be done with daepilot, offer the nearest version that can, and an AI API for the version they wrote. It is their choice. Don't turn it into another product without saying so.
@@ -64,7 +68,7 @@ For each feature write what the person does and what they get, whether **the AI 
 - No line fails `references/fit.md`, and no two lines contradict each other.
 - Nothing open blocks the first feature.
 - Read it once as someone who has only this file. What would they have to guess? Settle it or mark it.
-- The user said yes, or told you not to ask.
+- The user said yes to the PRD itself, or told you not to ask. An answer about something else, or a "go on" that could mean two things, isn't that yes. Ask which one they mean.
 
 ## Afterwards
 

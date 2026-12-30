@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: idea-is-written-together
+expected_outcome: |
+  Asks whether a PRD exists and offers to write one together, instead of writing a finished draft out of guesses.
