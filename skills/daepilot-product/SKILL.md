@@ -33,7 +33,8 @@ Read only the file for the current step. Do not open the next file until the "Mo
 | 4. One full loop | `steps/4-loop.md` | The job works in the app from start to finish |
 | 5. Screens | `steps/5-design.md` | Done together with 4, so read both files. You looked at the screens of three real products and settled the layout from them, put in real results, polished with unslop (if it isn't there, write that down), and the user has seen it |
 | 6. Check and report | `steps/6-check.md` | You made something people can receive and use, such as an installer, and the user has done one full loop with real data |
-| 7. Grow and ship | `steps/7-ship.md` | |
+| 7. Grow | `steps/7-grow.md` | Every feature in `prd.md` was seen working in the app, or taken out with the user's yes |
+| 8. Ship | `steps/8-ship.md` | Only when other people get the app |
 
 To judge whether a finished app is useful, read only 1 and 6.
 

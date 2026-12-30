@@ -1,8 +1,5 @@
-# 7. Grow and ship
+# 8. Ship: before you give it to other people
 
-Widen after the full loop has worked with real data. At this point it helps to compare with the official documentation of commercial products that do the same job. That is a good way to fill in missing features. It is not a way to decide what to build.
-
-Before you give it to other people:
 - **Their computers need a coding agent, too.** It has to be installed and logged in, with a paid plan or API billing. Without it, what the AI does stops. The connect screen shows how to install one, but also say this up front in whatever text introduces the app.
 - **Read the original terms again that day.** The usage limit belongs to the user, and terms change. What follows is from Claude Code's [official documentation](https://code.claude.com/docs/en/legal-and-compliance), read on 2026-12-28, and it is not legal advice. The terms of Codex and other agents have not been read yet.
   - To run Claude Code inside a product: agree to the Commercial Terms. Don't modify Claude Code, and don't block the login methods built into it. The people who receive the app use **their own account or their own API key** and pay for it themselves. Don't pay for them, and don't resell.

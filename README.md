@@ -25,7 +25,7 @@ To update: `claude plugin marketplace update daepilot && claude plugin update da
 - daepilot and these skills are still in development. To run the code of an app you have to build daepilot yourself, from its `dev/next` branch (Rust, Node 22.18 or newer).
 - The skills are written in English and talk to you in your language. The connect screen comes in English and Korean.
 - An app installed with the Windows installer has been run on one real Windows computer, from connecting to the first result. There is no code signing and no automatic update.
-- **Whether you may give others an app built this way is an open question.** The official Claude Code documentation forbids routing requests through subscription plans on behalf of users, and says that this can be enforced without notice. See [7-ship.md](skills/daepilot-product/steps/7-ship.md).
+- **Whether you may give others an app built this way is an open question.** The official Claude Code documentation forbids routing requests through subscription plans on behalf of users, and says that this can be enforced without notice. See [8-ship.md](skills/daepilot-product/steps/8-ship.md).
 - An app's AI work counts toward the usage limit of whoever runs it (with an API key, it costs money), and what the agent reads goes to its AI company.
 - Read-only work in a folder can be done with Claude Code but not with Codex. Text in, answer out works with both.
 

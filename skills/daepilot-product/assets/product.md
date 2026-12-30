@@ -50,3 +50,9 @@ What to build: `prd.md`
 - What people receive and use (installer or command; which operating system I opened it on):
 - Does it work (what I tried / what I haven't):
 - Is it the right thing (who went all the way through, with what real data):
+
+## 7. Grow
+
+| Feature (from `prd.md`) | State (waiting / building / seen working, and on what) |
+|---|---|
+| | |

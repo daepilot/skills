@@ -2,7 +2,7 @@
 
 There are three things to settle: **the PRD**, **the AI's job** and **the app form**. Write the last two under "1. Gate" in `product.md`. Don't write code yet.
 
-The person using this skill is the one **making** the app. Don't ask who will use it later, why they are making it, whether something like it exists, or what is installed on the computers of the people who will use it. What comes up when the app goes to other people is covered in `steps/7-ship.md`.
+The person using this skill is the one **making** the app. Don't ask who will use it later, why they are making it, whether something like it exists, or what is installed on the computers of the people who will use it. What comes up when the app goes to other people is covered in `steps/8-ship.md`.
 
 ## The PRD
 

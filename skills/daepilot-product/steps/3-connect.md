@@ -43,7 +43,7 @@ Delete the files for the forms you don't use. If you changed the shape of the an
 
 ## Guide installing and logging in, and only watch
 
-- **Don't build a Claude login into the app.** That means no login window, no "Log in with Claude" button, and no field that takes a token. Claude Code's official documentation (`https://code.claude.com/docs/en/legal-and-compliance`, read 2026-12-27) forbids other people's apps from including a Claude login, and from collecting or relaying login credentials. It doesn't stop the user from logging in directly to the unmodified Claude Code. If the app is for other people, there are more open questions (the terms in `steps/7-ship.md`).
+- **Don't build a Claude login into the app.** That means no login window, no "Log in with Claude" button, and no field that takes a token. Claude Code's official documentation (`https://code.claude.com/docs/en/legal-and-compliance`, read 2026-12-27) forbids other people's apps from including a Claude login, and from collecting or relaying login credentials. It doesn't stop the user from logging in directly to the unmodified Claude Code. If the app is for other people, there are more open questions (the terms in `steps/8-ship.md`).
 - Don't install it for them either. Open the official guide.
 - `watch` only checks whether it is done. When the user finishes outside the app and comes back, the app has already moved on by itself. The daemon looks again every 20 seconds, so it can be late by that much. Keep a small "Check again" for when the watching has been cut off.
 - Claude Code needs a paid plan or a Console account. The screen says only that the free plan won't do; say the rest in the text that introduces the app.
