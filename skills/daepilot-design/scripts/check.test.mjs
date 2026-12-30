@@ -19,11 +19,17 @@ test("leaves chosen colors and lines with a reason alone", () => {
   assert.deepEqual(what("color: #0a84ff; /* design-ok: the user's logo */"), []);
   assert.equal(what("color: #ff3b30;", ["#0a84ff"]).length, 1);
 });
-test("allows the warning color only on the line that defines it", () => {
+test("allows a state color only on the line that defines it", () => {
   assert.deepEqual(what("--warn: light-dark(#e9152d, #ff6165);"), []);
   assert.deepEqual(what("color: var(--warn);"), []);
   assert.equal(what("color: #e9152d;").length, 1);
   assert.equal(what("--warn: #ff9500;").length, 1);
+  for (const [name, light, dark] of [["ok", "#008932", "#4ad968"], ["caution", "#c55300", "#ffa056"], ["info", "#1e6ef4", "#5cb8ff"]]) {
+    assert.deepEqual(what(`--${name}: light-dark(${light}, ${dark});`), []);
+    assert.deepEqual(what(`background: var(--${name});`), []);
+    assert.equal(what(`background: ${light};`).length, 1);
+    assert.equal(what(`--warn: ${dark};`).length, 1);
+  }
 });
 test("catches values outside the spec", () => {
   assert.deepEqual(what("a { padding: 13px 16px; margin-top: 24px; gap: 2px }"), ["padding: 13px"]);
@@ -51,5 +57,7 @@ for (const dark of [false, true]) test(`is readable (${dark ? "dark" : "light"})
   for (const b of ["card", "raised"]) at("warn", b, 4.5);
   for (const b of ["bg", "fill"]) at("warn", b, 3);
   at("on-warn", "warn", 4.5);
+  for (const s of ["ok", "caution", "info"]) for (const b of ["bg", "card", "raised", "fill"]) at(s, b, 3);
+  for (const s of ["ok", "info"]) at(`on-${s}`, s, 4.5);
   for (const c of ["chart-1", "chart-2"]) at(c, "card", 3);
 });

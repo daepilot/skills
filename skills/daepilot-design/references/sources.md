@@ -10,6 +10,7 @@ Written on 2026-12-27 from the original text of Apple's Human Interface Guidelin
 | `#1c1c1e` `#3a3a3c` `#48484a` `#636366` | Same table, dark mode, levels 6, 4, 3, 2 | color |
 | `#6c6c70` `#aeaeb2` `#242426` | Same table, increased contrast values | color |
 | `#e9152d` `#ff6165` | System red, increased contrast values | color |
+| `#008932` `#4ad968`, `#c55300` `#ffa056`, `#1e6ef4` `#5cb8ff` | System green, orange and blue, increased contrast values (read on 2026-12-30) | color |
 | Don't rely on color alone | "Avoid relying solely on color" | color |
 | Dark mode is not inverted, and the front is lighter | base and elevated | dark-mode |
 | Text sizes 28, 22, 17, 15, 13 | Title 1, Title 2, Headline, Subhead, Footnote at the iOS default size | typography |
@@ -46,7 +47,7 @@ The background `#f5f5f7`. Several places list it as the background color of appl
 
 ## Directions this skill chose
 
-- The only saturated colors are the warning color and a color the user chose. This is not Apple's principle. Apple uses accent colors, red, and green.
+- The only saturated colors are the four state colors and a color the user chose, and a state color goes only on a small mark. Apple also gives buttons and links an accent color.
 - The 7 border rules (`borders.md`). The dark mode `#09090b`, `#18181b`, and 8% lines come from there. Apple's dark values are `#000000` and `#1c1c1e`.
 
 ## Weakly supported

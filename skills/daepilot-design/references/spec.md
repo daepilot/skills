@@ -57,7 +57,7 @@ Inner spacing is always smaller than outer spacing. That is what makes groups vi
 | Buttons, inputs | 36 high. 44 for the large button on a first screen and for touch screens |
 | Smallest thing you can press | 28 × 28, with 12 between them. Cells that have to touch, as in timetables and calendars, get a height of 36 or more instead of the gap |
 | One list row | At least 48. Icon 24, text starts at 56px (16 + 24 + 16) |
-| Icons | 1.5 stroke on a 24 grid, same color as the text. Use one set only. If none has been chosen, use Lucide (ISC, npm `lucide-static`). Leave out icons that add no meaning |
+| Icons | 1.5 stroke on a 24 grid, same color as the text, or a state color (`color.md`). Use one set only. If none has been chosen, use Lucide (ISC, npm `lucide-static`). Leave out icons that add no meaning |
 | Side menu | 240 wide |
 | Content | Up to 640 for reading screens, 720 for settings, 1120 for tables and dashboards |
 | Dialog | 400 wide, buttons at the bottom right, the most likely one at the far right. When confirming a deletion, Cancel is the filled button at the far right |

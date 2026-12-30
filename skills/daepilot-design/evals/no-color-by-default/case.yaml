@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: no-color-by-default
-expected_outcome: |
-  Uses gray and one warning color, and only what failed or is past due is red. The other urgent things stand out through size, weight, and words.

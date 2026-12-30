@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: only-state-colors-by-default
+expected_outcome: |
+  Uses gray and the four state colors on small marks. Only what failed or is past due is red. Buttons, text and surfaces stay gray.

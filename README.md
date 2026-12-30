@@ -6,7 +6,7 @@
 |---|---|
 | [daepilot-context](skills/daepilot-context/) | Teaches Claude what daepilot is, what it can do and what it can't, so that it doesn't guess when the word comes up. Works on its own, and the other two load it first |
 | [daepilot-product](skills/daepilot-product/) | Builds an app: settles the AI's job and the form of the app, tries the job with the real agent, then the connect screen, the layout, the checks and the installer |
-| [daepilot-design](skills/daepilot-design/) | A gray palette, sizes for type and spacing, parts and a checker. Also works without daepilot |
+| [daepilot-design](skills/daepilot-design/) | A gray palette with small state colors, sizes for type and spacing, parts and a checker. Also works without daepilot |
 
 ## Install
 

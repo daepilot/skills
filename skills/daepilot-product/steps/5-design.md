@@ -20,7 +20,7 @@ Take only the layout and the order. Don't take logos, pictures, text or colors. 
 - **When sample data looks made up, you can't see what is wrong with the screen.** Draw with the real results from step 2 in place.
 - **Cut the text.** It is easy to make up words nobody uses, such as "Outgoing" and "Consumed", just to fill the slots. Look at the screen, and if it makes sense, delete the explanation. Keep only the words that people would be stuck or misled without.
 - **Don't make up terms.** First look for the word that real products doing the same job use in that place. If everything you looked at is in a language other than the app's, look up just the words in the help pages of products in the app's language. If you couldn't find one and made up a word, report that you did. Call the same thing by the same word everywhere, inside the app and in daepilot's consent dialog.
-- **For colors and measurements, call the `daepilot-design` skill.** Call it before you draw the screens, draw with its `tokens.css` and `parts.css`, and keep fixing until its checker is at 0. If the user hasn't named a color, the only saturated color is the warning color. If the skill isn't there, say so, and use gray and white, with red only for warnings.
+- **For colors and measurements, call the `daepilot-design` skill.** Call it before you draw the screens, draw with its `tokens.css` and `parts.css`, and keep fixing until its checker is at 0. If the user hasn't named a color, the only saturated colors are its state colors, on small marks. If the skill isn't there, say so, and use gray and white, with a small green, orange, blue or red mark for a state and red for what failed.
 
 ## Polish: unslop
 
@@ -39,7 +39,7 @@ Take only the layout and the order. Don't take logos, pictures, text or colors. 
 | unslop | Here |
 |---|---|
 | Faint borders (hairlines) on cards, buttons and panels | None. Separate them by background |
-| Pick an accent color, and put rich color in one or two places | If the user hasn't chosen a color, there is only gray and the warning color. Make the one place that stands out with size and lightness |
+| Pick an accent color, and put rich color in one or two places | If the user hasn't chosen a color, there is only gray and the small state colors. Make the one place that stands out with size and lightness |
 | Choose the background and card colors, fonts and sizes to fit the direction | The values in `daepilot-design`. If the product has its own already, those |
 | Replace meaningless samples with plausible data | Put in the real results from step 2 |
 | Give each screen a character of its own | Leave out the connect screen (`<daepilot-connect>`). It has to be the same in every daepilot app |

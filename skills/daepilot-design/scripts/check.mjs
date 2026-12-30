@@ -10,8 +10,8 @@ const KINDS = new Set([".css", ".scss", ".less", ".html", ".htm", ".svg", ".js",
 const SKIP = new Set(["node_modules", "dist", "build", "out", "release", "coverage", ".git", ".next"]);
 /** Above this it is a color, not a gray. Apple's grays are below 0.008, zinc is below 0.0147, iPhone blue is 0.2 */
 export const MAX_CHROMA = 0.015;
-/** The only color that needs no choosing. Only on the line that defines --warn */
-const WARN = new Set(["#e9152d", "#ff6165"]);
+/** The colors that need no choosing: the states. Each only on the line that defines its token */
+const STATES = { warn: ["#e9152d", "#ff6165"], ok: ["#008932", "#4ad968"], caution: ["#c55300", "#ffa056"], info: ["#1e6ef4", "#5cb8ff"] };
 const FONT = new Set([28, 22, 17, 15, 13]);
 const WEIGHT = new Set(["400", "500", "700", "bold"]);
 const SMALL = new Set([0, 1, 2]);
@@ -62,8 +62,9 @@ export function check(text, allow = []) {
     const add = (what, why) => found.push([i + 1, what, why]);
     for (const [c, much] of colors(line)) {
       if (much <= MAX_CHROMA || ok.has(c.toLowerCase())) continue;
-      if (!WARN.has(c.toLowerCase())) add(c, "a color nobody chose");
-      else if (!/--(?:color-)?warn\s*:/.test(line)) add(c, "for the warning color, use var(--warn) instead of the value");
+      const state = Object.keys(STATES).find((name) => STATES[name].includes(c.toLowerCase()));
+      if (!state) add(c, "a color nobody chose");
+      else if (!new RegExp(`--(?:color-)?${state}\\s*:`).test(line)) add(c, `use var(--${state}) instead of the value`);
     }
     for (const [, , value] of line.matchAll(/\b(color|background|fill|stroke|border|outline|shadow|accent|caret|stop-color)[\w-]*["']?\s*[:=]\s*([^;{}]*)/gi))
       for (const [name] of value.matchAll(new RegExp(`(?<![\\w-.#$])(${NAMES})(?![\\w-(])`, "gi"))) if (!ok.has(name.toLowerCase())) add(name, "a color nobody chose");

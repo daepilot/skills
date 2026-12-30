@@ -38,11 +38,11 @@ b, strong { font-weight: 500; }
 .input[aria-invalid="true"] { border-width: 2px; border-color: var(--warn); }
 .error { display: flex; align-items: center; gap: var(--s-2); color: var(--warn); font: var(--t-tag); }
 
-/* Switch: the knob's position and the fill show the state, not color */
+/* Switch: the knob's position and the fill show the state too, not only the green */
 .switch { appearance: none; flex: none; position: relative; width: 44px; height: 28px; margin: 0; border: 2px solid var(--edge); border-radius: 14px; background: transparent; cursor: pointer; transition: background-color var(--move); }
 .switch::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; border-radius: 8px; background: var(--edge); transition: transform var(--move); }
-.switch:checked { border-color: var(--accent); background: var(--accent); }
-.switch:checked::after { background: var(--on-accent); transform: translateX(16px); }
+.switch:checked { border-color: var(--ok); background: var(--ok); }
+.switch:checked::after { background: var(--on-ok); transform: translateX(16px); }
 
 /* Segmented control: choose one */
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-control); background: var(--fill); }
@@ -63,7 +63,7 @@ button.row:hover .note { color: var(--text); }
 button.row:focus-visible { outline-offset: -2px; }
 .row:is([aria-current="true"], [aria-selected="true"]) { background: var(--fill); }
 .row:is([aria-current="true"], [aria-selected="true"]) .note { color: var(--text); }
-.row:is([aria-current="true"], [aria-selected="true"]) .tag:not(.strong, .warn) { background: var(--over-fill); }
+.row:is([aria-current="true"], [aria-selected="true"]) .tag:not(.strong, .warn, .ok, .caution, .info) { background: var(--over-fill); }
 .icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Table: one line under the header */
@@ -74,16 +74,28 @@ button.row:focus-visible { outline-offset: -2px; }
 .table :is(th, td):first-child { padding-left: 0; }
 .table :is(th, td):last-child { padding-right: 0; }
 
-/* Badges, progress, notices */
+/* Badges, counts, progress, notices */
 .tag { display: inline-block; padding: 2px var(--s-2); border-radius: 6px; background: var(--fill); font: var(--t-tag); }
 .tag.strong { background: var(--text); color: var(--on-solid); }
 .tag.warn { background: var(--warn); color: var(--on-warn); }
+/* A state: a dot in front of the words. Only a warning fills the whole badge, so it stays the loudest */
+.tag:is(.ok, .caution, .info)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--s-1); border-radius: 4px; background: currentColor; }
+.tag.ok::before { background: var(--ok); }
+.tag.caution::before { background: var(--caution); }
+.tag.info::before { background: var(--info); }
+/* How many there are. Next to the word it counts, as in "Orders 3" */
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--s-1); border-radius: 10px; background: var(--fill); color: var(--text); font: var(--t-tag); font-variant-numeric: tabular-nums; }
+.count.info { background: var(--info); color: var(--on-info); }
+.count.warn { background: var(--warn); color: var(--on-warn); }
 .bar { height: 4px; border-radius: 2px; background: var(--fill); overflow: hidden; }
 .bar > i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
 .error .icon { flex: none; width: 20px; height: 20px; }
 .notice { display: flex; align-items: flex-start; gap: var(--s-4); padding: var(--s-4); border: 1px solid transparent; border-radius: var(--r-card); background: var(--fill); }
 .notice .icon { flex: none; width: 24px; height: 24px; }
-.notice.warn .icon { color: var(--warn); }
+:is(.notice.warn .icon, .icon.warn) { color: var(--warn); }
+:is(.notice.ok .icon, .icon.ok) { color: var(--ok); }
+:is(.notice.caution .icon, .icon.caution) { color: var(--caution); }
+:is(.notice.info .icon, .icon.info) { color: var(--info); }
 .notice > div { flex: 1; min-width: 0; }
 .notice .btn { background: var(--over-fill); }
 .empty { display: grid; justify-items: center; gap: var(--s-4); padding: var(--s-12) var(--s-6); text-align: center; }
