@@ -38,7 +38,7 @@ It counts toward the plan and goes to the AI company like the Probe itself, so t
 | Where it will run | What to hand over |
 |---|---|
 | A computer with Node | The command `npm run probe` |
-| A computer without Node | An installer. `npm run installer` makes one with daepilot inside, so the computer that receives it needs only Claude Code. Tell the user that it has not yet been installed on real Windows, and that a warning may appear because it isn't signed. If it goes to someone who isn't in the same home or office as the user, look at the terms in `steps/7-ship.md` first. The screen can simply list the results. In this case, match `page.ts` to the product too |
+| A computer without Node | An installer. `npm run installer` makes one with daepilot inside, so the computer that receives it needs only Claude Code. Tell the user that Windows may show a warning because it isn't signed. If it goes to someone who isn't in the same home or office as the user, look at the terms in `steps/7-ship.md` first. The screen can simply list the results. In this case, match `page.ts` to the product too |
 | Neither works | Get a few pieces of real data and have someone who can run it do so. First ask whether you may have them |
 
 Don't hand over a command for a computer without Node. The person gets stuck there.
